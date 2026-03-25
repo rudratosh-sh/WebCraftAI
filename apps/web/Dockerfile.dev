@@ -1,0 +1,26 @@
+FROM node:20-alpine
+
+WORKDIR /app
+
+RUN npm install -g pnpm@9.0.0
+
+# Copy ALL workspace manifests first (required for frozen-lockfile to match)
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml tsconfig.json ./
+COPY apps/api/package.json ./apps/api/
+COPY apps/web/package.json ./apps/web/
+COPY packages/ai-service/package.json ./packages/ai-service/
+COPY packages/shared-types/package.json ./packages/shared-types/
+COPY packages/email-templates/package.json ./packages/email-templates/
+
+# Install with frozen lockfile — now all workspace packages are present
+RUN pnpm install --frozen-lockfile
+
+# Copy source after install
+COPY apps/web ./apps/web
+COPY packages/shared-types ./packages/shared-types
+
+WORKDIR /app/apps/web
+
+EXPOSE 3000
+
+CMD ["pnpm", "dev"]

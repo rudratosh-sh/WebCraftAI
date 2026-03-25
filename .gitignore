@@ -1,0 +1,56 @@
+# Dependencies
+node_modules
+.pnpm-store
+
+# Environment variables — never commit secrets
+.env
+.env.local
+.env.*.local
+apps/api/.env
+apps/web/.env.local
+
+# Build outputs
+dist
+.next
+out
+build
+
+# Turborepo cache
+.turbo
+
+# AI service workspaces
+storage/workspaces
+storage/logs
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode
+.idea
+*.swp
+*.swo
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# TypeScript
+*.tsbuildinfo
+
+# Prisma dev db
+prisma/migrations/dev.db
+
+# Stitch designs (design assets, not source code)
+stich_designs/
+
+# Kiro IDE specs and internal files
+.kiro/
+
+# Docs (internal planning docs)
+docs/
+
+# Structure dump
+structure.txt

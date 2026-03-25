@@ -1,0 +1,321 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.material-symbols-outlined {
+  font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+  vertical-align: middle;
+}
+
+/* Auth page mesh background */
+.mesh-bg {
+  background-color: #f9f9ff;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(99, 14, 212, 0.05) 0px, transparent 50%),
+    radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+}
+
+/* Auth card fade-in animation */
+@keyframes auth-fade-in {
+  from { opacity: 0; transform: scale(0.95) translateY(10px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+.animate-auth {
+  animation: auth-fade-in 150ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+/* ─────────────────────────────────────────────
+   PRIMITIVE COLOR RAMPS
+   These never change between light and dark mode.
+   ───────────────────────────────────────────── */
+:root {
+  /* ─── GRAY ─── */
+  --color-gray-50:  #f9fafb;
+  --color-gray-100: #f3f4f6;
+  --color-gray-200: #e5e7eb;
+  --color-gray-300: #d1d5db;
+  --color-gray-400: #9ca3af;
+  --color-gray-500: #6b7280;
+  --color-gray-600: #4b5563;
+  --color-gray-700: #374151;
+  --color-gray-800: #1f2937;
+  --color-gray-900: #111827;
+  --color-gray-950: #030712;
+
+  /* ─── VIOLET (primary brand) ─── */
+  --color-violet-50:  #f5f3ff;
+  --color-violet-100: #ede9fe;
+  --color-violet-200: #ddd6fe;
+  --color-violet-300: #c4b5fd;
+  --color-violet-400: #a78bfa;
+  --color-violet-500: #8b5cf6;
+  --color-violet-600: #7c3aed;
+  --color-violet-700: #6d28d9;
+  --color-violet-800: #5b21b6;
+  --color-violet-900: #4c1d95;
+  --color-violet-950: #2e1065;
+
+  /* ─── BLUE (informational, links) ─── */
+  --color-blue-50:  #eff6ff;
+  --color-blue-100: #dbeafe;
+  --color-blue-200: #bfdbfe;
+  --color-blue-300: #93c5fd;
+  --color-blue-400: #60a5fa;
+  --color-blue-500: #3b82f6;
+  --color-blue-600: #2563eb;
+  --color-blue-700: #1d4ed8;
+  --color-blue-800: #1e40af;
+  --color-blue-900: #1e3a8a;
+  --color-blue-950: #172554;
+
+  /* ─── EMERALD (success) ─── */
+  --color-emerald-50:  #ecfdf5;
+  --color-emerald-100: #d1fae5;
+  --color-emerald-200: #a7f3d0;
+  --color-emerald-300: #6ee7b7;
+  --color-emerald-400: #34d399;
+  --color-emerald-500: #10b981;
+  --color-emerald-600: #059669;
+  --color-emerald-700: #047857;
+  --color-emerald-800: #065f46;
+  --color-emerald-900: #064e3b;
+  --color-emerald-950: #022c22;
+
+  /* ─── AMBER (warning) ─── */
+  --color-amber-50:  #fffbeb;
+  --color-amber-100: #fef3c7;
+  --color-amber-200: #fde68a;
+  --color-amber-300: #fcd34d;
+  --color-amber-400: #fbbf24;
+  --color-amber-500: #f59e0b;
+  --color-amber-600: #d97706;
+  --color-amber-700: #b45309;
+  --color-amber-800: #92400e;
+  --color-amber-900: #78350f;
+  --color-amber-950: #451a03;
+
+  /* ─── ROSE (error / destructive) ─── */
+  --color-rose-50:  #fff1f2;
+  --color-rose-100: #ffe4e6;
+  --color-rose-200: #fecdd3;
+  --color-rose-300: #fda4af;
+  --color-rose-400: #fb7185;
+  --color-rose-500: #f43f5e;
+  --color-rose-600: #e11d48;
+  --color-rose-700: #be123c;
+  --color-rose-800: #9f1239;
+  --color-rose-900: #881337;
+  --color-rose-950: #4c0519;
+
+  /* ─────────────────────────────────────────────
+     SEMANTIC TOKENS — LIGHT MODE
+     ───────────────────────────────────────────── */
+
+  /* BACKGROUNDS */
+  --bg-canvas:          var(--color-gray-50);
+  --bg-surface:         #ffffff;
+  --bg-surface-raised:  var(--color-gray-50);
+  --bg-overlay:         rgb(0 0 0 / 0.4);
+  --bg-inverse:         var(--color-gray-900);
+
+  /* INTERACTIVE BACKGROUNDS */
+  --bg-primary:         var(--color-violet-600);
+  --bg-primary-hover:   var(--color-violet-700);
+  --bg-primary-active:  var(--color-violet-800);
+  --bg-secondary:       var(--color-gray-100);
+  --bg-secondary-hover: var(--color-gray-200);
+  --bg-danger:          var(--color-rose-600);
+  --bg-danger-hover:    var(--color-rose-700);
+
+  /* STATUS BACKGROUNDS */
+  --bg-info:    var(--color-blue-50);
+  --bg-success: var(--color-emerald-50);
+  --bg-warning: var(--color-amber-50);
+  --bg-error:   var(--color-rose-50);
+
+  /* TEXT */
+  --text-primary:    var(--color-gray-900);
+  --text-secondary:  var(--color-gray-600);
+  --text-tertiary:   var(--color-gray-400);
+  --text-disabled:   var(--color-gray-300);
+  --text-inverse:    var(--color-gray-50);
+  --text-on-primary: #ffffff;
+  --text-link:       var(--color-violet-600);
+  --text-link-hover: var(--color-violet-700);
+  --text-danger:     var(--color-rose-600);
+  --text-success:    var(--color-emerald-600);
+  --text-warning:    var(--color-amber-600);
+
+  /* BORDERS */
+  --border-default: var(--color-gray-200);
+  --border-strong:  var(--color-gray-300);
+  --border-input:   var(--color-gray-300);
+  --border-focus:   var(--color-violet-500);
+  --border-danger:  var(--color-rose-400);
+
+  /* BRAND */
+  --brand-primary:       var(--color-violet-600);
+  --brand-primary-hover: var(--color-violet-700);
+  --brand-gradient-from: var(--color-violet-500);
+  --brand-gradient-to:   var(--color-blue-500);
+
+  /* SHADOWS */
+  --shadow-xs:    0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-sm:    0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);
+  --shadow-md:    0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+  --shadow-lg:    0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+  --shadow-focus: 0 0 0 3px rgb(124 58 237 / 0.2);
+
+  /* RADIUS */
+  --radius-sm:   4px;
+  --radius-md:   8px;
+  --radius-lg:   12px;
+  --radius-xl:   16px;
+  --radius-2xl:  24px;
+  --radius-full: 9999px;
+
+  /* GRADIENT */
+  --gradient-brand: linear-gradient(135deg, var(--brand-gradient-from), var(--brand-gradient-to));
+
+  /* FONT VARIABLES */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-mono: var(--font-mono-jetbrains), ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
+
+  /* TYPE SCALE */
+  --text-xs:   0.75rem;
+  --text-sm:   0.875rem;
+  --text-base: 1rem;
+  --text-lg:   1.125rem;
+  --text-xl:   1.25rem;
+  --text-2xl:  1.5rem;
+  --text-3xl:  1.875rem;
+  --text-4xl:  2.25rem;
+  --text-5xl:  3rem;
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — Manual toggle via .dark class
+   ───────────────────────────────────────────── */
+.dark {
+  /* BACKGROUNDS */
+  --bg-canvas:          var(--color-gray-950);
+  --bg-surface:         var(--color-gray-900);
+  --bg-surface-raised:  var(--color-gray-800);
+  --bg-overlay:         rgb(0 0 0 / 0.6);
+  --bg-inverse:         var(--color-gray-50);
+
+  /* INTERACTIVE BACKGROUNDS */
+  --bg-primary:         var(--color-violet-600);
+  --bg-primary-hover:   var(--color-violet-500);
+  --bg-primary-active:  var(--color-violet-700);
+  --bg-secondary:       var(--color-gray-800);
+  --bg-secondary-hover: var(--color-gray-700);
+  --bg-danger:          var(--color-rose-600);
+  --bg-danger-hover:    var(--color-rose-500);
+
+  /* STATUS BACKGROUNDS */
+  --bg-info:    rgb(37 99 235 / 0.15);
+  --bg-success: rgb(5 150 105 / 0.15);
+  --bg-warning: rgb(217 119 6 / 0.15);
+  --bg-error:   rgb(225 29 72 / 0.15);
+
+  /* TEXT */
+  --text-primary:    var(--color-gray-50);
+  --text-secondary:  var(--color-gray-400);
+  --text-tertiary:   var(--color-gray-600);
+  --text-disabled:   var(--color-gray-700);
+  --text-inverse:    var(--color-gray-900);
+  --text-on-primary: #ffffff;
+  --text-link:       var(--color-violet-400);
+  --text-link-hover: var(--color-violet-300);
+  --text-danger:     var(--color-rose-400);
+  --text-success:    var(--color-emerald-400);
+  --text-warning:    var(--color-amber-400);
+
+  /* BORDERS */
+  --border-default: var(--color-gray-800);
+  --border-strong:  var(--color-gray-700);
+  --border-input:   var(--color-gray-700);
+  --border-focus:   var(--color-violet-400);
+  --border-danger:  var(--color-rose-500);
+
+  /* BRAND */
+  --brand-primary:       var(--color-violet-400);
+  --brand-primary-hover: var(--color-violet-300);
+
+  /* SHADOWS */
+  --shadow-xs:    0 1px 2px 0 rgb(0 0 0 / 0.2);
+  --shadow-sm:    0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+  --shadow-md:    0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+  --shadow-lg:    0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+  --shadow-focus: 0 0 0 3px rgb(167 139 250 / 0.25);
+}
+
+/* ─────────────────────────────────────────────
+   DARK MODE — System preference
+   Applies when OS is dark AND user has not manually forced light mode
+   ───────────────────────────────────────────── */
+@media (prefers-color-scheme: dark) {
+  :root:not(.light) {
+    /* BACKGROUNDS */
+    --bg-canvas:          var(--color-gray-950);
+    --bg-surface:         var(--color-gray-900);
+    --bg-surface-raised:  var(--color-gray-800);
+    --bg-overlay:         rgb(0 0 0 / 0.6);
+    --bg-inverse:         var(--color-gray-50);
+
+    /* INTERACTIVE BACKGROUNDS */
+    --bg-primary:         var(--color-violet-600);
+    --bg-primary-hover:   var(--color-violet-500);
+    --bg-primary-active:  var(--color-violet-700);
+    --bg-secondary:       var(--color-gray-800);
+    --bg-secondary-hover: var(--color-gray-700);
+    --bg-danger:          var(--color-rose-600);
+    --bg-danger-hover:    var(--color-rose-500);
+
+    /* STATUS BACKGROUNDS */
+    --bg-info:    rgb(37 99 235 / 0.15);
+    --bg-success: rgb(5 150 105 / 0.15);
+    --bg-warning: rgb(217 119 6 / 0.15);
+    --bg-error:   rgb(225 29 72 / 0.15);
+
+    /* TEXT */
+    --text-primary:    var(--color-gray-50);
+    --text-secondary:  var(--color-gray-400);
+    --text-tertiary:   var(--color-gray-600);
+    --text-disabled:   var(--color-gray-700);
+    --text-inverse:    var(--color-gray-900);
+    --text-on-primary: #ffffff;
+    --text-link:       var(--color-violet-400);
+    --text-link-hover: var(--color-violet-300);
+    --text-danger:     var(--color-rose-400);
+    --text-success:    var(--color-emerald-400);
+    --text-warning:    var(--color-amber-400);
+
+    /* BORDERS */
+    --border-default: var(--color-gray-800);
+    --border-strong:  var(--color-gray-700);
+    --border-input:   var(--color-gray-700);
+    --border-focus:   var(--color-violet-400);
+    --border-danger:  var(--color-rose-500);
+
+    /* BRAND */
+    --brand-primary:       var(--color-violet-400);
+    --brand-primary-hover: var(--color-violet-300);
+
+    /* SHADOWS */
+    --shadow-xs:    0 1px 2px 0 rgb(0 0 0 / 0.2);
+    --shadow-sm:    0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.3);
+    --shadow-md:    0 4px 6px -1px rgb(0 0 0 / 0.4), 0 2px 4px -2px rgb(0 0 0 / 0.4);
+    --shadow-lg:    0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
+    --shadow-focus: 0 0 0 3px rgb(167 139 250 / 0.25);
+  }
+}
+
+/* ─────────────────────────────────────────────
+   BASE STYLES
+   ───────────────────────────────────────────── */
+body {
+  font-family: var(--font-sans);
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
