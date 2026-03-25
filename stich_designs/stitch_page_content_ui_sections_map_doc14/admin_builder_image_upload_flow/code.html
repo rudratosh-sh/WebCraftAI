@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft Lumina - Asset Manager</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#a15100",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "outline": "#7b7487",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#c4a7ff",
+                        "on-secondary-fixed-variant": "#523787",
+                        "surface-container-highest": "#dce2f3",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface-variant": "#4a4455",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#dce2f3",
+                        "outline-variant": "#ccc3d8",
+                        "inverse-surface": "#2a313d",
+                        "inverse-primary": "#d2bbff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#6a4fa0",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-surface": "#151c27",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary": "#630ed4",
+                        "surface-tint": "#732ee4",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "primary-container": "#7c3aed",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-container": "#523787",
+                        "tertiary": "#7d3d00",
+                        "surface-dim": "#d3daea",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#713700"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .ai-flux-bar {
+            background: linear-gradient(90deg, #630ed4 0%, #d2bbff 50%, #630ed4 100%);
+            background-size: 200% 100%;
+            animation: flux 3s ease-in-out infinite;
+        }
+        @keyframes flux {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none border-b border-slate-100 dark:border-slate-800">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WebCraft Lumina</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans Inter antialiased text-sm font-medium transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans Inter antialiased text-sm font-medium transition-colors duration-200" href="#">Templates</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans Inter antialiased text-sm font-medium transition-colors duration-200" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 font-sans Inter antialiased text-sm font-medium transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">help</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 p-2 rounded-full transition-colors">notifications</button>
+<div class="h-8 w-px bg-slate-200 mx-2"></div>
+<button class="px-4 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50 rounded-lg transition-colors">Preview</button>
+<button class="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-95">Publish</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-40 flex flex-col py-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 p-3 bg-white dark:bg-slate-900 rounded-xl shadow-sm">
+<div class="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary" data-weight="fill" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h3 class="text-xs font-bold text-slate-900 dark:text-white leading-none">Landing Page</h3>
+<p class="text-[10px] font-mono text-slate-400 mt-1 uppercase tracking-wider">v1.2.0 - Editing</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-4 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-900/10 rounded-lg group transition-all duration-300" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-mono text-xs uppercase tracking-wider">Sections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-900/10 rounded-lg group transition-all duration-300" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-mono text-xs uppercase tracking-wider">Components</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-900/10 rounded-lg group transition-all duration-300" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-mono text-xs uppercase tracking-wider">Layers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-violet-600 dark:text-violet-400 font-bold border-r-2 border-violet-600 bg-violet-50/50 dark:bg-violet-900/5 translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">image</span>
+<span class="font-mono text-xs uppercase tracking-wider">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 dark:hover:bg-violet-900/10 rounded-lg group transition-all duration-300" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-mono text-xs uppercase tracking-wider">History</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-white border border-slate-200 text-slate-700 rounded-xl font-mono text-xs uppercase tracking-wider hover:bg-slate-50 transition-colors">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add Section
+            </button>
+<div class="pt-4 border-t border-slate-100 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-700 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-sm">contact_support</span> Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-700 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-sm">person</span> Account
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-8 min-h-screen">
+<div class="max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="flex items-baseline justify-between mb-12">
+<div>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Asset Library</h1>
+<p class="text-on-surface-variant font-mono text-xs uppercase tracking-widest">Global Resource Management</p>
+</div>
+<div class="flex items-center gap-3">
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">search</span>
+<input class="pl-10 pr-4 py-2 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 transition-all w-64" placeholder="Search assets..." type="text"/>
+</div>
+</div>
+</div>
+<!-- Bento Grid Assets -->
+<div class="grid grid-cols-12 gap-6 mb-12">
+<!-- Upload Trigger Card -->
+<div class="col-span-12 lg:col-span-4 bg-surface-container-highest rounded-2xl p-1 flex flex-col">
+<div class="flex-1 bg-surface-container-lowest rounded-xl border-2 border-dashed border-outline-variant flex flex-col items-center justify-center p-8 text-center group cursor-pointer hover:border-primary transition-colors duration-300">
+<div class="w-16 h-16 rounded-full bg-primary/5 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform duration-300">
+<span class="material-symbols-outlined text-3xl text-primary">cloud_upload</span>
+</div>
+<h4 class="text-lg font-bold text-on-surface">Upload New Assets</h4>
+<p class="text-sm text-on-surface-variant mt-2 mb-6">Drag and drop images or click to browse</p>
+<div class="flex gap-2">
+<span class="px-2 py-1 bg-surface-container-low rounded font-mono text-[10px] text-slate-500">JPG</span>
+<span class="px-2 py-1 bg-surface-container-low rounded font-mono text-[10px] text-slate-500">PNG</span>
+<span class="px-2 py-1 bg-surface-container-low rounded font-mono text-[10px] text-slate-500">SVG</span>
+<span class="px-2 py-1 bg-surface-container-low rounded font-mono text-[10px] text-slate-500">WEBP</span>
+</div>
+</div>
+</div>
+<!-- Active Upload Progress Card (Alive Feature) -->
+<div class="col-span-12 lg:col-span-8 bg-surface-container-highest rounded-2xl p-8 flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between mb-6">
+<h4 class="text-sm font-mono uppercase tracking-widest text-primary font-bold">Currently Processing</h4>
+<span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[10px] font-bold rounded-full uppercase">3 Tasks Active</span>
+</div>
+<!-- Progress Item 1 -->
+<div class="space-y-4">
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Abstract modern architecture detail" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5N0zjgxuihEx3K4pCSyvNg0tppEoJ8sVkpVJrcA3KC37XwGiQufz3MbZt1WxWZj8G_AAGa4VBYlj-daqmABM4-8axMm3-Aq5Y8T5ArRrMfgkFi_2jnzwmWpeHRY8NNpxRPUT1pOeEgPd8mqywtC1z7nlAvsKZFQPTahz56j04sTeiArE4mju53CmzgIczpTlgIioO24mxXI8m4cKhfBCZus6fZ35LbGFR4NvjEMidMXdMIviaWGMo2P1pQwAE833dcTyB6zl8jHc"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-bold truncate">hero-background-v2.webp</span>
+<span class="font-mono text-[10px] text-slate-500">84%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full ai-flux-bar w-[84%] rounded-full"></div>
+</div>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-error transition-colors">cancel</button>
+</div>
+<!-- Progress Item 2 -->
+<div class="bg-surface-container-lowest p-4 rounded-xl flex items-center gap-4">
+<div class="w-12 h-12 rounded-lg bg-slate-100 overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Vibrant purple mesh gradient" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBECJrjIn1XavJ6W1O1IkzXsQFnqDUAYDt2ex1BaNFKYg2zfAT5Vbz_ua6iGvs_OothADz0uXby16GiRAwzqdYdFTpZfyKCDq8_JTeSP_b_IKHEyTd2mq92o8t97rJ8JjXB1jKBzryUQO0L4GF1oZCIb9cpAYUqFIHSAN5mee7gGYk59i7eUixhzgIpicxIxy9EU1zlXvHWaPcJhZvLb2oHbFAHn10MbfaLf8eo2qk6H_f2D63PIZCe9GTfbn_hFjzTdn-XJdQbXcU"/>
+</div>
+<div class="flex-1 min-w-0">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-bold truncate">brand-gradient-mesh.png</span>
+<span class="font-mono text-[10px] text-slate-500">32%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full ai-flux-bar w-[32%] rounded-full"></div>
+</div>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-error transition-colors">cancel</button>
+</div>
+</div>
+</div>
+<div class="mt-6 flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase tracking-widest">
+<span>Optimization: 8k Ready</span>
+<span>Avg speed: 12.4 MB/s</span>
+</div>
+</div>
+</div>
+<!-- Asset Grid Gallery -->
+<div class="space-y-6">
+<div class="flex items-center justify-between">
+<h2 class="text-xl font-bold text-on-surface">Recent Uploads</h2>
+<div class="flex gap-2">
+<button class="p-2 bg-white rounded-lg border border-slate-100 material-symbols-outlined text-slate-600">grid_view</button>
+<button class="p-2 bg-slate-50 rounded-lg border border-slate-100 material-symbols-outlined text-slate-400">view_list</button>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">
+<!-- Image Card 1 -->
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Minimalist abstract shape composition" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBRgFYGqWDAyS5KS-w7-rErtsbB6nszRx45VAm-j2WiXOCn6PXKj304bxBVi9H06Deu_cXs4lzx4mLdClLvU_9-cDFBhyqZRaTfpKQfiCJs3XskpjS3AQi9rPgtyZz1i0Fj5LG2V74SzRkh9D45yP0rmkxnIbpmmj0Ca61ng1gQSn90F_cHN8zNHzZJGBDJF8IQGiynJsbw544JkVKTkYD4CoulszsmH1xS2tAArAuZb9lb5A4NYIBvLRzX2aJl6D0UbpJpuqUujD8"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">abstract-01.jpg</p>
+<p class="text-[8px] text-white/70 font-mono">1.2 MB • 2400x1600</p>
+</div>
+</div>
+<!-- Image Card 2 -->
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="3D render of code blocks" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHLdoZL0ByXkY0Up20Zq-F7bekW-5AOlkO12gE9Xz1rz-P-jqXkyIo1v4FH7js_0huXMaFmaZi4VIjPfVhpVPAmHYXbZ00ARipw8TgB3AvQ_Xka5RsTrY8_U5pBPN8Jt6R6WvBN-CXFKVKACWC1Gu2DzWPffAWbXkXEnS2HUgclE8giSDCY0LvZMcFfVhKMEGrJ-SEDu-u1dmwcltRJ4lGe-dUMRRgyf4LLugrtQTgmeV8qINLopf2ZDd6J8D0aMwrBQqRAeay4Bw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">dev-blocks.png</p>
+<p class="text-[8px] text-white/70 font-mono">856 KB • 1200x1200</p>
+</div>
+</div>
+<!-- Image Card 3 -->
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Deep blue and purple background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCHf4Vt0UFCHzzbm9mhC8L2KkXrQOi6DnobexS3QKD9vPp0O00lt6l9UlkhMlCvD2q9Fql4gNkfAF9pYk18FLaSBVAyCRk5LqmCjE3H1llk6N8KcVfRewAtL4Fs-KP4VzxvzMDmWm5gw6dAwJklH9imPw2CjfkpddJZmmpPPMs2PkSchFtukmxE6UfxEG11GagQiB4tt6IFXRwOo7zx5o7YbFnnVr_0fGVkej0tXb0HQYZITqngnWKJvtMxjL2vv4vb40Dxk1AZSa0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">cosmic-bg.webp</p>
+<p class="text-[8px] text-white/70 font-mono">2.4 MB • 3840x2160</p>
+</div>
+</div>
+<!-- Repeat for grid rhythm -->
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Geometric glass shapes" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjGhv0lE-0QkQCBHafhl7Rq631bza3x_8Q7-QfpON_waY5h_NelUlpEH_NSnnStza29KzKn82eFjT4UMhq3sNGh-TuB7xhhnP0Bq5Llh7eh062porh9qo7WxszwS590r-xQzDK8rkA5OBDlOvu6QUs2NkKRmwFtEV5EU3Kq05A1OlRASCiwct6GIzc5E8ipGSQKr9_iwdFsGbS6qKpCp5P4DrQ6Lve-3AgCnx2lqqowZPmd1qyoBI4eD6ZC8J5WMg_L6d0n4eXlAs"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">glass-icons.svg</p>
+<p class="text-[8px] text-white/70 font-mono">45 KB • Scalable</p>
+</div>
+</div>
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Dark aesthetic workstation" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6nBTT7-7AeSOF5Se7FoQVKI07b5-kOZPWSDywxRxIzWChxVqIk0zcC_-a5SU_asmOYQjQQOrfBjCeNDceUAdtK4XNA9_-_DlAPlybWABGG6sL9DtcoLd8YQ3TcodiR5epEI4grPCdiZbnR6xORp9O7hkQiWoUN_0N_16Oca-qzbqCmsJhGRJYZxuA1kvIObDHMj9wiXhXiJrM5FKJ2KLNBwUnoO0QSiuFtnNDE3EHZTD6ttEYhbSUQGM8Aw6kg4AsaE2QQH2iASw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">hero-desk.jpg</p>
+<p class="text-[8px] text-white/70 font-mono">3.1 MB • 4500x3000</p>
+</div>
+</div>
+<div class="group relative aspect-square bg-surface-container-highest rounded-xl overflow-hidden cursor-pointer hover:ring-2 ring-primary transition-all">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Fluid gold liquid abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuByrbfqYpzI4ufqk-3I8bi5Cj06SeWUmiQABnY8mkwEJTqYqCXVnkwjzDY1NVDgtDs1zJuXBmH7duIC9nQLPfZIRkDZoLPfoH2CfIcBy5U0OveMtTskl0s8RuLgGv7O22fMLsWlsmgEN0NiBEawB6b7BYxKonQNpXSv1eX6QX3A9wqywBvSvj0CB9b_8YxwskjwiMnyNeaZfy6YgRw7UqBWk3eHmzm2-2wLLVPiAXA9rYsBns4ggv1fUf-Q82s4D7NDNHOPAL9Oyt4"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent opacity-0 group-hover:opacity-100 transition-opacity p-3 flex flex-col justify-end">
+<p class="text-[10px] text-white font-mono truncate">liquid-gold.jpg</p>
+<p class="text-[8px] text-white/70 font-mono">1.8 MB • 3000x2000</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Upload Overlay (Modal Flow) -->
+<!-- This is hidden by default in real implementation, but rendered here for the 'flow' -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-6 bg-slate-900/40 backdrop-blur-sm">
+<div class="w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-2xl overflow-hidden animate-in fade-in zoom-in duration-300">
+<div class="p-6 border-b border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+<h3 class="text-lg font-bold">Upload Assets</h3>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-slate-900 transition-colors">close</button>
+</div>
+<div class="p-8">
+<!-- Drop Zone -->
+<div class="border-2 border-dashed border-primary/30 bg-primary/5 rounded-2xl p-12 text-center flex flex-col items-center group cursor-pointer hover:bg-primary/10 transition-all">
+<div class="w-20 h-20 rounded-full bg-white shadow-sm flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl text-primary">add_photo_alternate</span>
+</div>
+<p class="text-xl font-bold text-on-surface mb-2">Drop images here</p>
+<p class="text-sm text-on-surface-variant max-w-xs">Supports PNG, JPG, WEBP and SVG. Max file size 20MB.</p>
+<button class="mt-8 px-6 py-3 bg-primary text-white rounded-xl font-bold shadow-lg shadow-primary/20 hover:brightness-110 transition-all">Browse Files</button>
+</div>
+<!-- Preview Grid (Mockup for flow) -->
+<div class="mt-8 space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-xs font-mono uppercase tracking-widest text-slate-500">Selected (2)</span>
+<button class="text-xs font-bold text-primary hover:underline">Clear all</button>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-xl border border-slate-100">
+<div class="w-12 h-12 bg-slate-200 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Abstract gradient purple" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbZucH3dI8d05uHgmO7vRMRdCyX48rKGmZU1gt8IeGZDk_6TjfKKVdMkflYztfXAnCvZ2LMrGzVJ69zKSsDfUbi5GCyzCpMZEE8hewcF350LPoHpkzhIPRwvA8Ia70-Shgmr5vGv_D5BIHi4HxNL6X8hCDnh_ViEpU3n3BYFHJTncMGzeWylMd2EsuYRMn9eIbm3TK_MalOy_erJP3aiJveJEJmCNThJ5uxWd8rnK40MUwoH0QpyanJF_qN0sL8g93o_Sms7-iMMo"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate">nebula-header.png</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">1.4 MB</p>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-error text-sm">delete</button>
+</div>
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-xl border border-slate-100">
+<div class="w-12 h-12 bg-slate-200 rounded-lg overflow-hidden shrink-0">
+<img class="w-full h-full object-cover" data-alt="Abstract blue swirl" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBz5FW5nE36hYbzyIslVPKmS9sYWYM-gRDxuRrGjPGpWJ6TsQL154gKiamdEnI0389p23J-usY_D_xPEavkDRg98N2lWeVsuQUajA7eyiJ6DMBtnMDbObBCoeHn_4HfTaJrzBJZne57aW6AwOqAZzr6EWFEWugu01189aMrOXj2e9N6tWCkcr7i0TolkwwTj7KnHJVTOIps4jJU5nT5-l_Iq9Fa5v-0YVv6jKauomdORPYUqhfbMOSvm1AFRJgdmlS4UwRrbnDBlbE"/>
+</div>
+<div class="flex-1 min-w-0">
+<p class="text-sm font-bold truncate">swirl-bg-dark.jpg</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">2.1 MB</p>
+</div>
+<button class="material-symbols-outlined text-slate-400 hover:text-error text-sm">delete</button>
+</div>
+</div>
+</div>
+</div>
+<div class="p-6 bg-surface-container-low border-t border-slate-100 flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-500">
+<span class="material-symbols-outlined text-sm">info</span>
+<span class="text-[10px] font-mono uppercase tracking-tight">AI optimization enabled by default</span>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2 text-sm font-bold text-slate-600 hover:bg-white rounded-lg transition-all">Cancel</button>
+<button class="px-8 py-2 text-sm font-bold bg-primary text-white rounded-lg shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">Start Upload</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

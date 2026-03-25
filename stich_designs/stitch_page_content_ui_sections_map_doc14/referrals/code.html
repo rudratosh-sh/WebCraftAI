@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Referral Dashboard | WebCraft AI</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-primary": "#d2bbff",
+              "tertiary-container": "#a15100",
+              "secondary-container": "#c4a7ff",
+              "on-tertiary-fixed": "#301400",
+              "primary-fixed-dim": "#d2bbff",
+              "on-secondary-fixed": "#25005a",
+              "on-tertiary": "#ffffff",
+              "on-primary": "#ffffff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#dce2f3",
+              "on-surface": "#151c27",
+              "surface-container": "#e7eefe",
+              "surface": "#f9f9ff",
+              "surface-variant": "#dce2f3",
+              "surface-bright": "#f9f9ff",
+              "background": "#f9f9ff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary": "#7d3d00",
+              "surface-container-high": "#e2e8f8",
+              "on-background": "#151c27",
+              "inverse-surface": "#2a313d",
+              "on-secondary-fixed-variant": "#523787",
+              "on-tertiary-container": "#ffe0cd",
+              "tertiary-fixed": "#ffdcc6",
+              "error-container": "#ffdad6",
+              "surface-tint": "#732ee4",
+              "surface-dim": "#d3daea",
+              "on-surface-variant": "#4a4455",
+              "on-primary-container": "#ede0ff",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "surface-container-lowest": "#ffffff",
+              "on-secondary-container": "#523787",
+              "on-secondary": "#ffffff",
+              "outline-variant": "#ccc3d8",
+              "on-primary-fixed": "#25005a",
+              "secondary": "#6a4fa0",
+              "primary": "#630ed4",
+              "on-primary-fixed-variant": "#5a00c6",
+              "primary-container": "#7c3aed",
+              "surface-container-low": "#f0f3ff",
+              "on-tertiary-fixed-variant": "#713700",
+              "secondary-fixed": "#eaddff",
+              "primary-fixed": "#eaddff",
+              "on-error": "#ffffff",
+              "tertiary-fixed-dim": "#ffb784",
+              "secondary-fixed-dim": "#d2bbff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-effect {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Execution from JSON) -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-950 py-6 px-4 gap-8 z-50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">auto_awesome</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">WebCraft AI</h1>
+<p class="text-[10px] font-mono text-violet-600 dark:text-violet-400 uppercase tracking-widest">Pro Plan</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-xs font-mono">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="text-xs font-mono">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-xs font-mono">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-xs font-mono">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-violet-700 dark:text-violet-300 font-bold border-r-2 border-violet-600 dark:border-violet-400 bg-violet-50/50 dark:bg-violet-900/20 active:scale-[0.98] transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-xs font-mono">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-mono">Settings</span>
+</a>
+</nav>
+<div class="flex flex-col gap-4 mt-auto">
+<div class="bg-violet-600/10 p-4 rounded-2xl">
+<p class="text-[10px] font-mono text-violet-600 uppercase mb-2">Workspace</p>
+<p class="text-xs font-semibold text-slate-900 mb-3 leading-tight">Share the craft with your friends</p>
+<button class="w-full py-2 bg-violet-600 text-white text-[10px] font-mono rounded-lg hover:bg-violet-700 transition-colors">Upgrade Plan</button>
+</div>
+<div class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="text-xs font-mono">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+<span class="text-xs font-mono">Documentation</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-[240px] min-h-screen">
+<!-- TopNavBar (Execution from JSON) -->
+<header class="fixed top-0 right-0 left-[240px] h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 z-40 flex justify-between items-center px-8 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-6">
+<span class="text-lg font-bold text-violet-600 dark:text-violet-400">Builder</span>
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg group-focus-within:text-violet-500 transition-colors">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-surface-container-low border-none rounded-full text-sm focus:ring-2 focus:ring-violet-500/30 w-64 transition-all" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<nav class="flex gap-6">
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Drafts</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Published</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-900 dark:text-slate-50 border-b-2 border-violet-600 pb-1" href="#">History</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:text-slate-900 transition-colors">notifications</button>
+<div class="flex items-center gap-3 pl-4 border-l border-slate-200">
+<img alt="User Profile" class="w-8 h-8 rounded-full bg-slate-200" data-alt="User profile avatar photo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBKkMeJl_LvUsKa5flUkWsMxRC3f03U6arUHlfjwgTedj0bvQeo4ha1kpir_FRhI9I4RfTX1Wp4OG22Sfxm7LYDqaFHyI1EWXBGFuNPbZz9EtqLydDLkhUCeLiqE0rBewuwKPXmpEM1vfcR0aCKWsxle3MXT7DbSjUywtJqeEl5oSqYIwkM1F455wB2Xq4k6hrHMPCvqMVSVg_BwN1LmIKPD71VaJ1nxF4LxytF2p6oaNLstu3Rpzijn5qxk0Rm4qgfb8Z319_qMfM"/>
+<button class="bg-violet-600 text-white px-4 py-1.5 rounded-lg text-xs font-bold hover:bg-violet-700 transition-colors">Deploy</button>
+</div>
+</div>
+</div>
+</header>
+<!-- Referral Content Page -->
+<div class="pt-24 px-10 pb-12">
+<!-- Page Header -->
+<div class="mb-10 flex items-end justify-between">
+<div>
+<span class="text-[10px] font-mono text-violet-600 uppercase tracking-widest block mb-2">Rewards &amp; Growth</span>
+<h2 class="text-4xl font-black text-on-surface -tracking-wide">Referral Dashboard</h2>
+</div>
+<div class="flex gap-3">
+<button class="px-6 py-2.5 rounded-xl bg-surface-container-highest text-on-surface font-semibold text-sm hover:bg-surface-container-high transition-all">View Payout History</button>
+</div>
+</div>
+<!-- Referral Link Top Card (High Intensity Action) -->
+<section class="mb-8 relative overflow-hidden rounded-2xl bg-gradient-to-br from-primary to-primary-container p-1 shadow-lg">
+<div class="bg-white/5 backdrop-blur-sm rounded-[calc(1rem-2px)] p-8 flex flex-col md:flex-row items-center justify-between gap-8">
+<div class="flex-1">
+<h3 class="text-white text-2xl font-bold mb-2">Give 20%, Get $50 Credit</h3>
+<p class="text-on-primary-container/80 text-sm max-w-lg leading-relaxed">For every friend who signs up using your unique link and upgrades to a Pro Plan, we'll add $50 to your workspace balance.</p>
+</div>
+<div class="w-full md:w-auto flex items-center gap-2 p-2 bg-white/10 rounded-2xl border border-white/20">
+<div class="px-4 py-2 font-mono text-sm text-white bg-white/10 rounded-lg">
+                            webcraft.ai/ref/alex_dev_99
+                        </div>
+<button class="flex items-center gap-2 px-6 py-2.5 bg-white text-primary font-bold text-sm rounded-xl hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">content_copy</span>
+                            Copy link
+                        </button>
+</div>
+</div>
+</section>
+<!-- Stats Bento Grid -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+<!-- Clicks -->
+<div class="bg-surface-container-low rounded-2xl p-6 hover:bg-surface-container-high transition-colors group">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-violet-100 flex items-center justify-center text-violet-600">
+<span class="material-symbols-outlined">ads_click</span>
+</div>
+<span class="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12%</span>
+</div>
+<p class="text-[11px] font-mono text-slate-500 uppercase tracking-widest">Total Clicks</p>
+<p class="text-3xl font-black text-on-surface mt-1">1,284</p>
+</div>
+<!-- Sign-ups -->
+<div class="bg-surface-container-low rounded-2xl p-6 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-600">
+<span class="material-symbols-outlined">person_add</span>
+</div>
+<span class="text-[10px] font-mono text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+4%</span>
+</div>
+<p class="text-[11px] font-mono text-slate-500 uppercase tracking-widest">Sign-ups</p>
+<p class="text-3xl font-black text-on-surface mt-1">142</p>
+</div>
+<!-- Conversions -->
+<div class="bg-surface-container-low rounded-2xl p-6 hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-primary-container/20 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">verified</span>
+</div>
+<span class="text-[10px] font-mono text-rose-600 bg-rose-50 px-2 py-1 rounded-full">-2%</span>
+</div>
+<p class="text-[11px] font-mono text-slate-500 uppercase tracking-widest">Conversions</p>
+<p class="text-3xl font-black text-on-surface mt-1">18</p>
+</div>
+<!-- Credit Balance -->
+<div class="bg-surface-container-low rounded-2xl p-6 border-2 border-primary-container/30">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">account_balance_wallet</span>
+</div>
+<span class="text-[10px] font-mono text-primary font-bold">LIFETIME</span>
+</div>
+<p class="text-[11px] font-mono text-slate-500 uppercase tracking-widest">Credit Balance</p>
+<p class="text-3xl font-black text-emerald-600 mt-1">$900.00</p>
+</div>
+</section>
+<!-- Lower Section: Table & Info -->
+<div class="flex flex-col lg:flex-row gap-8 items-start">
+<!-- Referred Users Table -->
+<div class="flex-[2] w-full bg-surface-container-lowest rounded-2xl p-1 shadow-sm border border-slate-100/50 overflow-hidden">
+<div class="p-6 border-b border-slate-100">
+<h3 class="text-lg font-bold">Recent Referrals</h3>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="text-[10px] font-mono text-slate-400 uppercase tracking-widest border-b border-slate-50">
+<th class="px-6 py-4 font-normal">User</th>
+<th class="px-6 py-4 font-normal">Joined Date</th>
+<th class="px-6 py-4 font-normal">Status</th>
+<th class="px-6 py-4 font-normal text-right">Commission</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-violet-100 flex items-center justify-center text-violet-600 text-[10px] font-bold">SC</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Sarah Chen</p>
+<p class="text-[10px] text-slate-500">sarah.c@design.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">Oct 24, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">ACTIVE PRO</span>
+</td>
+<td class="px-6 py-4 text-right text-xs font-bold text-emerald-600">$50.00</td>
+</tr>
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-100 flex items-center justify-center text-blue-600 text-[10px] font-bold">MK</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Marcus Knight</p>
+<p class="text-[10px] text-slate-500">m.knight@web.dev</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">Oct 22, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-slate-100 text-slate-500">PENDING</span>
+</td>
+<td class="px-6 py-4 text-right text-xs font-bold text-slate-300">$0.00</td>
+</tr>
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-100 flex items-center justify-center text-amber-600 text-[10px] font-bold">JL</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Jordan Lee</p>
+<p class="text-[10px] text-slate-500">lee.j@studio.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">Oct 18, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">ACTIVE PRO</span>
+</td>
+<td class="px-6 py-4 text-right text-xs font-bold text-emerald-600">$50.00</td>
+</tr>
+<tr class="group hover:bg-slate-50 transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-rose-100 flex items-center justify-center text-rose-600 text-[10px] font-bold">PT</div>
+<div>
+<p class="text-xs font-bold text-on-surface leading-none">Priya T.</p>
+<p class="text-[10px] text-slate-500">priya@techlink.co</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-xs font-mono text-slate-500">Oct 15, 2023</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-bold bg-emerald-100 text-emerald-700">ACTIVE PRO</span>
+</td>
+<td class="px-6 py-4 text-right text-xs font-bold text-emerald-600">$50.00</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- How it Works Card -->
+<div class="flex-1 w-full bg-violet-900 text-white rounded-2xl p-8 relative overflow-hidden">
+<!-- Decor -->
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-violet-500/20 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-primary-container/20 rounded-full blur-3xl"></div>
+<h3 class="text-xl font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-fixed-dim">info</span>
+                        How it works
+                    </h3>
+<div class="space-y-6 relative z-10">
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono">01</div>
+<div>
+<p class="text-sm font-bold mb-1">Share Link</p>
+<p class="text-xs text-on-primary-container/70 leading-relaxed">Send your unique referral link to friends or share on social media.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono">02</div>
+<div>
+<p class="text-sm font-bold mb-1">They Sign Up</p>
+<p class="text-xs text-on-primary-container/70 leading-relaxed">Your friend signs up and receives a 20% discount for their first 3 months.</p>
+</div>
+</div>
+<div class="flex gap-4">
+<div class="flex-shrink-0 w-6 h-6 rounded-full bg-white/10 border border-white/20 flex items-center justify-center text-[10px] font-mono">03</div>
+<div>
+<p class="text-sm font-bold mb-1">Get Reward</p>
+<p class="text-xs text-on-primary-container/70 leading-relaxed">Once they upgrade, we credit your account with $50 instantly.</p>
+</div>
+</div>
+</div>
+<div class="mt-10 pt-6 border-t border-white/10">
+<a class="text-xs font-mono flex items-center gap-2 text-primary-fixed-dim hover:text-white transition-colors" href="#">
+                            READ PROGRAM TERMS 
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</a>
+</div>
+</div>
+</div>
+<!-- Signature AI Flux-Bar -->
+<div class="mt-20 flex flex-col items-center">
+<div class="w-full max-w-md h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary via-primary-container to-primary-fixed-dim w-1/3 rounded-full shadow-[0_0_10px_rgba(124,58,237,0.5)]"></div>
+</div>
+<p class="text-[10px] font-mono text-slate-400 mt-3 uppercase tracking-widest">Syncing Referral Network Data...</p>
+</div>
+</div>
+</main>
+</body></html>

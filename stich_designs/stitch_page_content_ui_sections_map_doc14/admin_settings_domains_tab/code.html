@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - System Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#ebf1ff",
+              "on-error": "#ffffff",
+              "outline-variant": "#ccc3d8",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary-container": "#ffe0cd",
+              "tertiary-container": "#a15100",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "surface-container-low": "#f0f3ff",
+              "surface-bright": "#f9f9ff",
+              "primary-fixed": "#eaddff",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed": "#25005a",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d3daea",
+              "on-primary-container": "#ede0ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "tertiary-fixed-dim": "#ffb784",
+              "tertiary": "#7d3d00",
+              "secondary-fixed": "#eaddff",
+              "on-tertiary-fixed": "#301400",
+              "inverse-primary": "#d2bbff",
+              "surface-container": "#e7eefe",
+              "surface-tint": "#732ee4",
+              "primary": "#630ed4",
+              "on-surface-variant": "#4a4455",
+              "inverse-surface": "#2a313d",
+              "error": "#ba1a1a",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e2e8f8",
+              "primary-container": "#7c3aed",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary-container": "#523787",
+              "secondary": "#6a4fa0",
+              "background": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-fixed": "#25005a",
+              "secondary-container": "#c4a7ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#dce2f3",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-primary">
+<!-- TopNavBar -->
+<header class="w-full border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none flex justify-between items-center max-w-full px-8 sticky top-0 z-50 py-3 font-sans Inter antialiased">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">WebCraft AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-0 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-0 transition-colors duration-200" href="#">Users</a>
+<a class="text-violet-600 dark:text-violet-400 font-semibold border-b-2 border-violet-600 pb-0" href="#">Settings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-0 transition-colors duration-200" href="#">Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Portrait of a professional male administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8_wr2Y-w5hSTAVN6cdgRkTDtHVRWreGpzAsRbnGZ5IHTfAARUwuihyfSSltEsasEqLoUqE8my13nKX-BHbuFFCzMCSoxAKhEUCIbqv4sgf-YtKNG7bvHCHypRZ0EvNx5OJA4eIkTs_cjs5Ywz3YjT-ImPIg0AOr3Lg2dlafXx6mt0-c46WMUjZz_z-nDftNI-bfGrGUAfjh_ID5RCeqOGoBWKkUlsifrJoEWWOAJONBfMmn08dxfJbPaDnYZWSe4orstNlX21Y1g"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-[calc(100vh-64px)]">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 flex-col fixed left-0 top-16 border-r border-slate-100 bg-slate-50 flex flex-col p-4 gap-2 font-mono text-xs uppercase tracking-wider">
+<div class="px-2 py-4 mb-4 flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h2 class="font-bold text-violet-600 block leading-none">System Admin</h2>
+<span class="text-[10px] text-slate-400">v2.4.0-stable</span>
+</div>
+</div>
+<nav class="flex-1 flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">mail</span> Email
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span> AI Settings
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">payments</span> Billing
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">lock_open</span> Auth
+                </a>
+<!-- Active Tab: Domains -->
+<a class="flex items-center gap-3 px-3 py-2 bg-white text-violet-600 shadow-sm rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined text-lg">language</span> Domains
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">policy</span> GDPR
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">group_add</span> Referral
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 rounded-lg hover:translate-x-1 transition-transform duration-200" href="#">
+<span class="material-symbols-outlined text-lg">extension</span> Integrations
+                </a>
+</nav>
+<div class="mt-auto pt-4 flex flex-col gap-1 border-t border-slate-200">
+<button class="w-full text-left flex items-center gap-3 px-3 py-2 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors mb-4">
+<span class="material-symbols-outlined text-lg">refresh</span> Clear System Cache
+                </button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-100 rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">contact_support</span> Support
+                </a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-400 hover:bg-slate-100 rounded-lg" href="#">
+<span class="material-symbols-outlined text-lg">menu_book</span> Documentation
+                </a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 ml-72 p-10 bg-surface">
+<!-- Header Section -->
+<div class="max-w-5xl mx-auto mb-10">
+<div class="flex items-end justify-between">
+<div>
+<span class="font-mono text-[10px] text-primary tracking-widest uppercase mb-2 block">Network Infrastructure</span>
+<h1 class="text-4xl font-black text-on-surface tracking-tight leading-none">Domain Management</h1>
+</div>
+<div class="flex gap-3">
+<button class="px-4 py-2 text-sm font-semibold text-outline hover:bg-surface-container-high rounded-lg transition-all">Discard Changes</button>
+<button class="px-6 py-2 bg-primary text-white text-sm font-bold rounded-lg shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">Save Configuration</button>
+</div>
+</div>
+</div>
+<!-- Configuration Grid -->
+<div class="max-w-5xl mx-auto grid grid-cols-12 gap-8">
+<!-- Column 1: Core Networking -->
+<div class="col-span-7 flex flex-col gap-8">
+<!-- Primary Domain Card -->
+<section class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">dns</span>
+<h3 class="text-lg font-bold text-on-surface">Primary Domain Configuration</h3>
+</div>
+<div class="space-y-6">
+<div>
+<label class="block text-xs font-mono text-slate-400 uppercase tracking-tighter mb-2">Root Domain</label>
+<div class="relative">
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 transition-all font-medium text-on-surface" type="text" value="webcraft-ai.io"/>
+<span class="absolute right-4 top-3.5 text-emerald-500 material-symbols-outlined text-sm">verified</span>
+</div>
+<p class="mt-2 text-xs text-slate-400">The primary identity for this system instance. Changes take up to 24h to propagate.</p>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div>
+<label class="block text-xs font-mono text-slate-400 uppercase tracking-tighter mb-2">Static Server IP</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 transition-all font-mono text-on-surface" type="text" value="142.250.190.46"/>
+</div>
+<div>
+<label class="block text-xs font-mono text-slate-400 uppercase tracking-tighter mb-2">Protocol</label>
+<select class="w-full bg-surface-container-low border-none rounded-xl py-3 px-4 focus:ring-2 focus:ring-primary/20 transition-all font-medium text-on-surface">
+<option>HTTPS (Port 443)</option>
+<option>HTTP (Port 80)</option>
+</select>
+</div>
+</div>
+</div>
+</section>
+<!-- Subdomain Rules Bento -->
+<section class="bg-surface-container-highest/30 p-8 rounded-2xl border border-white">
+<h3 class="text-lg font-bold text-on-surface mb-6">Routing Rules</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-primary-fixed rounded-lg text-primary">
+<span class="material-symbols-outlined">alt_route</span>
+</div>
+<div>
+<p class="font-bold text-sm">Wildcard Subdomains</p>
+<p class="text-xs text-slate-500">Allow *.webcraft-ai.io resolution</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="flex items-center justify-between p-4 bg-white rounded-xl shadow-sm">
+<div class="flex items-center gap-4">
+<div class="p-2 bg-amber-50 rounded-lg text-amber-600">
+<span class="material-symbols-outlined">link_off</span>
+</div>
+<div>
+<p class="font-bold text-sm">Strict WWW Redirect</p>
+<p class="text-xs text-slate-500">Force non-www to www prefix</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+</div>
+<!-- Column 2: Security & Certificates -->
+<div class="col-span-5 flex flex-col gap-8">
+<!-- SSL Card -->
+<section class="bg-inverse-surface text-white p-8 rounded-2xl relative overflow-hidden">
+<!-- Abstract Background Texture -->
+<div class="absolute inset-0 opacity-10" data-alt="Subtle dot pattern on dark background" style="background-image: radial-gradient(circle at 2px 2px, white 1px, transparent 0); background-size: 24px 24px;"></div>
+<div class="relative z-10">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary-fixed-dim">verified_user</span>
+<h3 class="text-lg font-bold">SSL Security</h3>
+</div>
+<div class="bg-white/5 border border-white/10 rounded-xl p-5 mb-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-xs font-mono text-primary-fixed-dim uppercase tracking-widest">Active Certificate</p>
+<p class="text-xl font-bold mt-1">Let's Encrypt R3</p>
+</div>
+<span class="px-2 py-1 bg-emerald-500/20 text-emerald-400 text-[10px] font-bold rounded uppercase">Valid</span>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-xs">
+<span class="text-slate-400">Expires in</span>
+<span class="font-mono">72 Days</span>
+</div>
+<div class="w-full bg-white/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-emerald-500 h-full w-[78%]"></div>
+</div>
+</div>
+</div>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Auto-Provisioning</span>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-white/20 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary-container"></div>
+</label>
+</div>
+<p class="text-xs text-slate-400 leading-relaxed">Automatically generate and renew TLS certificates for all custom domains and subdomains.</p>
+</div>
+<button class="w-full mt-6 py-3 bg-white/10 hover:bg-white/20 rounded-xl text-sm font-bold transition-all border border-white/10">
+                                Force Certificate Renewal
+                            </button>
+</div>
+</section>
+<!-- Custom Domains List -->
+<section class="bg-surface-container p-8 rounded-2xl">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-on-surface">Custom Domains</h3>
+<button class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span>
+</button>
+</div>
+<div class="space-y-3">
+<div class="bg-white p-3 rounded-xl flex items-center justify-between group shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-sm">language</span>
+<span class="text-sm font-medium">api.webcraft.tech</span>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-300 hover:text-rose-500 transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+<div class="bg-white p-3 rounded-xl flex items-center justify-between group shadow-sm border border-emerald-100">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-sm">language</span>
+<span class="text-sm font-medium">app.internal.cloud</span>
+</div>
+<button class="opacity-0 group-hover:opacity-100 p-1 text-slate-300 hover:text-rose-500 transition-all">
+<span class="material-symbols-outlined text-sm">delete</span>
+</button>
+</div>
+<div class="p-3 border-2 border-dashed border-slate-200 rounded-xl text-center text-slate-400 text-xs font-medium">
+                                No more connected domains
+                            </div>
+</div>
+</section>
+</div>
+</div>
+<!-- AI Insight Status Bar -->
+<div class="max-w-5xl mx-auto mt-12 p-1 rounded-full bg-slate-100 flex items-center gap-4 pr-6">
+<div class="h-10 w-10 rounded-full bg-primary-container flex items-center justify-center text-white shrink-0">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div class="flex-1 text-xs font-mono text-slate-500 truncate">
+<span class="text-primary font-bold">AI Insight:</span> Network health is optimal. Certificate renewal successfully scheduled for October 12, 2024.
+                </div>
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">System Live</span>
+</div>
+</div>
+</main>
+</div>
+</body></html>

@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "inverse-surface": "#2a313d",
+              "on-background": "#151c27",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "secondary-fixed": "#eaddff",
+              "tertiary": "#7d3d00",
+              "secondary-container": "#c4a7ff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary-fixed": "#ffdcc6",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-highest": "#dce2f3",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#ede0ff",
+              "on-surface-variant": "#4a4455",
+              "background": "#f9f9ff",
+              "tertiary-container": "#a15100",
+              "on-tertiary-container": "#ffe0cd",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#25005a",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e7eefe",
+              "primary-container": "#7c3aed",
+              "outline-variant": "#ccc3d8",
+              "primary": "#630ed4",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#d2bbff",
+              "primary-fixed": "#eaddff",
+              "surface-container-low": "#f0f3ff",
+              "primary-fixed-dim": "#d2bbff",
+              "surface-container-high": "#e2e8f8",
+              "on-tertiary-fixed": "#301400",
+              "on-primary": "#ffffff",
+              "outline": "#7b7487",
+              "on-secondary-container": "#523787",
+              "surface-bright": "#f9f9ff",
+              "inverse-primary": "#d2bbff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-secondary-fixed": "#25005a",
+              "on-secondary-fixed-variant": "#523787"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ai-flux-bar {
+            background: linear-gradient(90deg, #630ed4, #d2bbff, #630ed4);
+            background-size: 200% 100%;
+            animation: flux 3s ease-in-out infinite;
+        }
+        @keyframes flux {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-white">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen sticky left-0 w-72 flex flex-col bg-slate-50 border-r border-slate-200/50 p-4 space-y-2 justify-between z-50">
+<div class="space-y-6">
+<!-- Brand Anchor -->
+<div class="px-4 py-2 flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-violet-600 tracking-tight">WebCraft AI</h1>
+<p class="font-mono text-[11px] uppercase text-slate-500 tracking-wider">Enterprise Tier</p>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="rocket_launch">rocket_launch</span>
+<span class="font-medium">Prototype Viewer</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="widgets">widgets</span>
+<span class="font-medium">Component Library</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="hub">hub</span>
+<span class="font-medium">Team Management</span>
+</a>
+<!-- Active State: Site Analytics -->
+<a class="flex items-center gap-3 bg-violet-50 text-violet-700 font-semibold rounded-xl px-4 py-3 active:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" data-icon="analytics" style="font-variation-settings: 'FILL' 1;">analytics</span>
+<span class="font-medium">Site Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-medium">System Settings</span>
+</a>
+</nav>
+<div class="px-4">
+<button class="w-full bg-primary text-white py-3 px-4 rounded-xl font-semibold flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span>
+                        Create New Asset
+                    </button>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-200/50 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-sm font-medium">Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-sm font-medium">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-w-0 bg-surface">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-black tracking-tight text-slate-900">Analytics Deep-Dive</h2>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:text-slate-900 transition-all font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-slate-900 transition-all font-medium" href="#">Projects</a>
+<a class="text-slate-500 hover:text-slate-900 transition-all font-medium" href="#">Gallery</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<input class="bg-slate-100 border-none rounded-full px-5 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search insights..." type="text"/>
+<span class="material-symbols-outlined absolute right-3 top-2 text-slate-400 text-lg">search</span>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all active:scale-95">
+<span class="material-symbols-outlined" data-icon="history_edu">history_edu</span>
+</button>
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden ml-2 ring-2 ring-white shadow-sm cursor-pointer">
+<img alt="Lead Designer Profile" class="w-full h-full object-cover" data-alt="Professional portrait of a male lead designer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJWrFquWwLqBgFlbkByQUwNMjlnulvfsutFL8pncnUHq2O15JZGtUSQymUL7hZ_4I-57BoRn7IYRwbIvB0FZjStxauOvWY0v1jZchyWehG45Ict20z7CYTIM0mxlsWJVutfSia2KxiGgKm_FHj9roxBRwo_9hjvtj4yhe4uXvdQOiBILdmlaxjyT33I_9OpJVoqCD_hcvv8zYnJr5gF8fC4rUvKmOC6RZGsu0zlRLNBOkBTD01ziKgRkOK1WWDXarFhUvWjXY_G2g"/>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-[1600px] mx-auto space-y-8">
+<!-- Header Actions -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<div class="flex items-center gap-3 mb-1">
+<span class="font-mono text-xs uppercase tracking-widest text-primary font-bold">Project: Quantum Portfolio</span>
+<div class="h-[2px] w-8 ai-flux-bar rounded-full"></div>
+</div>
+<h3 class="text-4xl font-extrabold text-on-surface tracking-tight">Performance Overview</h3>
+</div>
+<div class="flex items-center gap-3">
+<div class="bg-surface-container-low px-4 py-2 rounded-xl flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400 text-lg">calendar_today</span>
+<span class="text-sm font-semibold">Oct 1, 2023 - Oct 31, 2023</span>
+<span class="material-symbols-outlined text-slate-400 text-lg">expand_more</span>
+</div>
+<button class="bg-surface-container-highest text-on-surface font-semibold px-4 py-2 rounded-xl hover:bg-surface-variant transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">file_download</span>
+                            Export
+                        </button>
+</div>
+</div>
+<!-- Bento Grid: Stats Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Unique Visitors -->
+<div class="bg-surface-container-highest p-6 rounded-2xl relative overflow-hidden group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-mono uppercase text-slate-500 tracking-tight">Unique Visitors</p>
+<h4 class="text-3xl font-black mt-1">42,891</h4>
+</div>
+<div class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                12.5%
+                            </div>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full opacity-60" viewbox="0 0 100 20">
+<path d="M0 15 Q 10 5, 20 12 T 40 10 T 60 18 T 80 5 T 100 12" fill="none" stroke="#630ed4" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Page Views -->
+<div class="bg-surface-container-highest p-6 rounded-2xl group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-mono uppercase text-slate-500 tracking-tight">Page Views</p>
+<h4 class="text-3xl font-black mt-1">128,402</h4>
+</div>
+<div class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_up</span>
+                                8.2%
+                            </div>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full opacity-60" viewbox="0 0 100 20">
+<path d="M0 10 Q 15 15, 30 5 T 50 12 T 70 8 T 100 15" fill="none" stroke="#630ed4" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Avg Session -->
+<div class="bg-surface-container-highest p-6 rounded-2xl group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-mono uppercase text-slate-500 tracking-tight">Avg. Session</p>
+<h4 class="text-3xl font-black mt-1">4m 32s</h4>
+</div>
+<div class="bg-rose-100 text-rose-700 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span>
+                                2.1%
+                            </div>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full opacity-60" viewbox="0 0 100 20">
+<path d="M0 5 Q 20 15, 40 10 T 60 12 T 80 18 T 100 5" fill="none" stroke="#630ed4" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+<!-- Bounce Rate -->
+<div class="bg-surface-container-highest p-6 rounded-2xl group">
+<div class="flex justify-between items-start mb-4">
+<div>
+<p class="text-sm font-mono uppercase text-slate-500 tracking-tight">Bounce Rate</p>
+<h4 class="text-3xl font-black mt-1">32.4%</h4>
+</div>
+<div class="bg-emerald-100 text-emerald-700 text-xs font-bold px-2 py-1 rounded-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">trending_down</span>
+                                4.7%
+                            </div>
+</div>
+<div class="h-12 w-full mt-2">
+<svg class="w-full h-full opacity-60" viewbox="0 0 100 20">
+<path d="M0 18 Q 25 10, 50 15 T 75 8 T 100 12" fill="none" stroke="#630ed4" stroke-width="2"></path>
+</svg>
+</div>
+</div>
+</div>
+<!-- Main Chart Container -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm space-y-6">
+<div class="flex items-center justify-between">
+<div>
+<h4 class="text-xl font-bold tracking-tight">Traffic Trends</h4>
+<p class="text-sm text-slate-500">Daily breakdown of visitors and page views</p>
+</div>
+<div class="flex items-center gap-4 text-xs font-bold uppercase tracking-widest font-mono">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span>Unique Visitors</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary-container opacity-40"></div>
+<span>Page Views</span>
+</div>
+</div>
+</div>
+<div class="h-80 w-full relative">
+<!-- Simulated Chart Grid -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-5">
+<div class="border-t border-on-surface w-full"></div>
+<div class="border-t border-on-surface w-full"></div>
+<div class="border-t border-on-surface w-full"></div>
+<div class="border-t border-on-surface w-full"></div>
+<div class="border-t border-on-surface w-full"></div>
+</div>
+<!-- Line Graph Path -->
+<svg class="w-full h-full drop-shadow-xl" viewbox="0 0 1000 300">
+<defs>
+<lineargradient id="grad1" x1="0%" x2="0%" y1="0%" y2="100%">
+<stop offset="0%" style="stop-color:rgba(99, 14, 212, 0.2);stop-opacity:1"></stop>
+<stop offset="100%" style="stop-color:rgba(99, 14, 212, 0);stop-opacity:1"></stop>
+</lineargradient>
+</defs>
+<!-- Fill Area -->
+<path d="M 0 250 Q 50 200, 100 220 T 200 150 T 300 180 T 400 100 T 500 130 T 600 80 T 700 110 T 800 40 T 900 70 T 1000 30 V 300 H 0 Z" fill="url(#grad1)"></path>
+<!-- Main Line -->
+<path d="M 0 250 Q 50 200, 100 220 T 200 150 T 300 180 T 400 100 T 500 130 T 600 80 T 700 110 T 800 40 T 900 70 T 1000 30" fill="none" stroke="#630ed4" stroke-linecap="round" stroke-width="4"></path>
+<!-- Page Views Line (Dotted) -->
+<path d="M 0 280 Q 50 240, 100 260 T 200 190 T 300 220 T 400 140 T 500 170 T 600 120 T 700 150 T 800 80 T 900 110 T 1000 70" fill="none" stroke="#c4a7ff" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="2"></path>
+</svg>
+<!-- X Axis Labels -->
+<div class="flex justify-between mt-4 px-2 font-mono text-[10px] text-slate-400 uppercase">
+<span>Oct 01</span>
+<span>Oct 07</span>
+<span>Oct 14</span>
+<span>Oct 21</span>
+<span>Oct 28</span>
+<span>Nov 01</span>
+</div>
+</div>
+</div>
+<!-- Secondary Distribution Section -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+<!-- Top Referrers -->
+<div class="bg-surface-container-high p-8 rounded-2xl flex flex-col">
+<div class="mb-8">
+<h4 class="text-xl font-bold">Top Referrers</h4>
+<p class="text-sm text-slate-500">Origin of traffic</p>
+</div>
+<div class="space-y-5 flex-1">
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Google Search</span>
+<span>45%</span>
+</div>
+<div class="w-full h-2 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[45%] rounded-full"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Twitter (X)</span>
+<span>28%</span>
+</div>
+<div class="w-full h-2 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[28%] rounded-full opacity-80"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>Direct Traffic</span>
+<span>15%</span>
+</div>
+<div class="w-full h-2 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[15%] rounded-full opacity-60"></div>
+</div>
+</div>
+<div class="space-y-2">
+<div class="flex justify-between text-sm font-medium">
+<span>LinkedIn</span>
+<span>12%</span>
+</div>
+<div class="w-full h-2 bg-white/50 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[12%] rounded-full opacity-40"></div>
+</div>
+</div>
+</div>
+<button class="mt-8 text-primary font-bold text-sm flex items-center gap-2 group">
+                            Full report
+                            <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+<!-- Device Breakdown -->
+<div class="bg-surface-container-high p-8 rounded-2xl flex flex-col items-center justify-between text-center">
+<div class="w-full text-left mb-6">
+<h4 class="text-xl font-bold">Devices</h4>
+<p class="text-sm text-slate-500">Access point distribution</p>
+</div>
+<div class="relative w-48 h-48 flex items-center justify-center">
+<!-- SVG Donut -->
+<svg class="w-full h-full -rotate-90">
+<circle cx="50%" cy="50%" fill="transparent" r="40%" stroke="white" stroke-opacity="0.3" stroke-width="24"></circle>
+<circle cx="50%" cy="50%" fill="transparent" r="40%" stroke="#630ed4" stroke-dasharray="251" stroke-dashoffset="62" stroke-linecap="round" stroke-width="24"></circle>
+<circle cx="50%" cy="50%" fill="transparent" r="40%" stroke="#c4a7ff" stroke-dasharray="251" stroke-dashoffset="200" stroke-linecap="round" stroke-width="24"></circle>
+</svg>
+<div class="absolute inset-0 flex flex-col items-center justify-center">
+<span class="text-2xl font-black">75%</span>
+<span class="text-[10px] font-mono uppercase text-slate-500">Desktop</span>
+</div>
+</div>
+<div class="w-full grid grid-cols-3 gap-2 mt-8">
+<div>
+<p class="text-[10px] font-mono uppercase text-slate-500">Desktop</p>
+<p class="font-bold">75.2%</p>
+</div>
+<div>
+<p class="text-[10px] font-mono uppercase text-slate-500">Mobile</p>
+<p class="font-bold">21.8%</p>
+</div>
+<div>
+<p class="text-[10px] font-mono uppercase text-slate-500">Tablet</p>
+<p class="font-bold">3.0%</p>
+</div>
+</div>
+</div>
+<!-- Geographic Map -->
+<div class="bg-surface-container-high p-8 rounded-2xl flex flex-col">
+<div class="mb-6 flex justify-between items-start">
+<div>
+<h4 class="text-xl font-bold">Geography</h4>
+<p class="text-sm text-slate-500">Top active countries</p>
+</div>
+<span class="material-symbols-outlined text-slate-400">public</span>
+</div>
+<div class="flex-1 bg-white/40 rounded-xl overflow-hidden relative group">
+<img alt="Global Heatmap" class="w-full h-full object-cover grayscale opacity-50 transition-all duration-500 group-hover:grayscale-0 group-hover:scale-105" data-alt="Abstract world map heatmap showing traffic density" data-location="world_map" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4K8-5Fh5tZbR_2pHBDFna081ZSadAB-TE4bN-eeP3zm-MRq3p2xXWNMww98CaXwHFgS1pbtu-rKetz7DxcAF0X5j41-CSgpKkT55udQWEIhN-7p6nve26hKcafrG_raOGWvyzlmQlucpY6Hn7FMdrp0028yUrEQQoQdk-gQbmOlw4Usyk2qToB7W8QAZBPOalY5IXCelcCla5PzZDDFqmzCX5eKQ2qTF0SaEf8XbGu05G2gIq7mhVtyWFSCKYfgg_dU179UmxlMg"/>
+<div class="absolute inset-0 bg-gradient-to-t from-primary/10 to-transparent"></div>
+<!-- Heatmap Pulse Points -->
+<div class="absolute top-1/4 left-1/3 w-3 h-3 bg-primary rounded-full animate-ping"></div>
+<div class="absolute top-1/2 left-1/4 w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+<div class="absolute top-1/3 left-2/3 w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+</div>
+<div class="mt-6 space-y-3">
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary"></div>
+<span class="font-medium">United States</span>
+</div>
+<span class="font-mono text-xs">12.4k</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary/60"></div>
+<span class="font-medium">United Kingdom</span>
+</div>
+<span class="font-mono text-xs">8.2k</span>
+</div>
+<div class="flex justify-between items-center text-sm">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-primary/30"></div>
+<span class="font-medium">Germany</span>
+</div>
+<span class="font-mono text-xs">5.1k</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Signature -->
+<footer class="mt-12 px-8 py-10 border-t border-slate-200/50">
+<div class="max-w-[1600px] mx-auto flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4">
+<span class="text-xl font-black text-slate-300">WebCraft AI</span>
+<div class="h-1 w-12 bg-slate-200 rounded-full"></div>
+<p class="text-sm text-slate-400 font-mono">INSIGHTS ENGINE V2.4.0</p>
+</div>
+<div class="flex gap-8 text-sm font-medium text-slate-500">
+<a class="hover:text-primary transition-colors" href="#">Privacy Protocol</a>
+<a class="hover:text-primary transition-colors" href="#">Data Transparency</a>
+<a class="hover:text-primary transition-colors" href="#">Contact Engineering</a>
+</div>
+</div>
+</footer>
+</main>
+</div>
+</body></html>

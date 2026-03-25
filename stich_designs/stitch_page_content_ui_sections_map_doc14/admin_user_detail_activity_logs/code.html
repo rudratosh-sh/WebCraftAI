@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "background": "#f9f9ff",
+                        "primary-container": "#7c3aed",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#d2bbff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "surface-dim": "#d3daea",
+                        "on-primary-container": "#ede0ff",
+                        "on-surface-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#c4a7ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#25005a",
+                        "on-surface": "#151c27",
+                        "tertiary-container": "#a15100",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "tertiary": "#7d3d00",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#6a4fa0",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline": "#7b7487",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#732ee4",
+                        "primary": "#630ed4"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface">
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-64 h-screen border-r-0 bg-slate-50 flex flex-col py-6 px-4 shrink-0 sticky top-0">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-black tracking-tight text-slate-900">WebCraft AI</span>
+<span class="mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">Enterprise Admin</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="mono text-sm">Overview</span>
+</div>
+<!-- Active Item: Users -->
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-violet-700 font-bold border-r-2 border-violet-600 bg-slate-200/50 transition-all duration-300 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="mono text-sm">Users</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="mono text-sm">Roles</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="mono text-sm">Plans</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="mono text-sm">Subscriptions</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="mono text-sm">Transactions</span>
+</div>
+<div class="pt-4 pb-2">
+<span class="px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">Platform</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="architecture">architecture</span>
+<span class="mono text-sm">Builders</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings_input_component">settings_input_component</span>
+<span class="mono text-sm">Providers</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="mono text-sm">Templates</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="mono text-sm">Settings</span>
+</div>
+</nav>
+<div class="mt-auto space-y-1">
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="mono text-sm">Documentation</span>
+</div>
+<div class="flex items-center gap-3 px-3 py-2.5 rounded-lg transition-colors text-slate-500 font-medium hover:bg-slate-200/50 hover:text-slate-900 cursor-pointer">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="mono text-sm">Logout</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 min-h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full h-16 flex justify-between items-center px-8 sticky top-0 z-40 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-6">
+<div class="flex gap-4">
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer text-sm font-medium">Dashboard</span>
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer text-sm font-medium">Analytics</span>
+<span class="text-slate-500 hover:text-slate-900 transition-colors cursor-pointer text-sm font-medium">System Health</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-sm" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-100 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/30 w-64 transition-all" placeholder="Search resources..." type="text"/>
+</div>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer" data-icon="notifications">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer" data-icon="help_outline">help_outline</span>
+<img alt="Admin User Avatar" class="w-8 h-8 rounded-full object-cover ring-2 ring-slate-100" data-alt="Close up portrait of a professional male administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4_WJog9H0UbKyLUE7EsvBBWaU_f0LGGvarYpF9-XJmRrOh541ieyIScgvyk5GoEUAhAYUKtco8wKKtxOVguV5LX4ORBCHknDBkrx6zOUUDOLLvjjudOJ2ar1exKNFS_xVSiTYwbdc9FZRL2b3MIy1Lv1paaKshTTHZEvoNANzY5Z967_ZqV2FI6BZJq8ZYPwMNqFBwR-Ce3wCSYrbI49tHr6QCA3OZ8urAsjyAXYg9xmPPXXUINjkVuwcONxUhixqk_ijICWN93I"/>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-8 max-w-6xl w-full mx-auto">
+<!-- Breadcrumbs -->
+<nav class="flex items-center gap-2 mb-8 mono text-xs text-slate-400 font-semibold uppercase tracking-wider">
+<span class="hover:text-primary cursor-pointer transition-colors">Users</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-slate-900">User Details</span>
+<span class="material-symbols-outlined text-[10px]" data-icon="chevron_right">chevron_right</span>
+<span class="text-slate-400">#WC-88219</span>
+</nav>
+<!-- User Profile Header Section -->
+<div class="relative mb-12 flex flex-col md:flex-row items-end md:items-center gap-8">
+<div class="relative shrink-0">
+<div class="w-32 h-32 rounded-2xl bg-surface-container-highest overflow-hidden p-1 shadow-lg ring-4 ring-white">
+<img alt="User Avatar" class="w-full h-full object-cover rounded-xl" data-alt="Portrait of a smiling professional tech user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCgw9mSy_9Qm9j6_mbmA4Dv4iORkcjqUt6r_niLrPZ0weQ-CA-L7CKtG64xTpCPWsWeEVavljaombW0CLECfgJSOo4LyXogYyRc1LfB0lssp1f13jk5Zz1gH0nRT3yRMKLd5_czLs2M6llxDMAdjpg4Ob6FGqOHQPz2kkvtZyXoKghGlgAB9vnCZOFaAiYjZki29xTovUM4F0VILamkYKD1DcVdWr2RthAMDJUoc5_yLKTqtpCPbs95wehhiO7FWg-BD51JobSAI3g"/>
+</div>
+<div class="absolute -bottom-2 -right-2 w-8 h-8 bg-emerald-500 rounded-full border-4 border-white flex items-center justify-center shadow-md">
+<div class="w-2 h-2 rounded-full bg-white animate-pulse"></div>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex flex-wrap items-center gap-3 mb-2">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Alex Rivera</h1>
+<span class="px-3 py-1 bg-violet-100 text-violet-700 text-[10px] mono font-bold uppercase rounded-full">Pro Plus</span>
+<span class="px-3 py-1 bg-emerald-100 text-emerald-700 text-[10px] mono font-bold uppercase rounded-full">Active</span>
+</div>
+<p class="text-slate-500 font-medium mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+                            alex.rivera@craftflow.io
+                        </p>
+<div class="flex flex-wrap gap-2">
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all hover:bg-primary-container active:scale-95 shadow-md shadow-primary/20">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+                                Edit User
+                            </button>
+<button class="bg-surface-container-highest text-on-surface px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all hover:bg-surface-container-high active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="personal_video">personal_video</span>
+                                Impersonate
+                            </button>
+<button class="bg-rose-50 text-rose-600 px-5 py-2.5 rounded-xl font-bold flex items-center gap-2 transition-all hover:bg-rose-100 active:scale-95">
+<span class="material-symbols-outlined text-sm" data-icon="block">block</span>
+                                Suspend Account
+                            </button>
+</div>
+</div>
+</div>
+<!-- Tab Navigation -->
+<div class="flex border-b border-slate-200 mb-8 overflow-x-auto">
+<button class="px-6 py-4 text-sm font-medium text-slate-400 hover:text-slate-600 border-b-2 border-transparent transition-all whitespace-nowrap">Profile Details</button>
+<button class="px-6 py-4 text-sm font-bold border-b-2 border-primary text-primary transition-all whitespace-nowrap">Activity Logs</button>
+<button class="px-6 py-4 text-sm font-medium text-slate-400 hover:text-slate-600 border-b-2 border-transparent transition-all whitespace-nowrap">Build Projects</button>
+<button class="px-6 py-4 text-sm font-medium text-slate-400 hover:text-slate-600 border-b-2 border-transparent transition-all whitespace-nowrap">Billing History</button>
+<button class="px-6 py-4 text-sm font-medium text-slate-400 hover:text-slate-600 border-b-2 border-transparent transition-all whitespace-nowrap">Connected Plugins</button>
+</div>
+<!-- Activity Logs Content Area -->
+<div class="space-y-6">
+<div class="flex justify-between items-center mb-4">
+<h2 class="text-xl font-extrabold text-on-surface">Recent System Activities</h2>
+<div class="flex gap-2">
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="filter_list">filter_list</span>
+                        Filter
+                    </button>
+<button class="flex items-center gap-2 px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold rounded-lg transition-colors">
+<span class="material-symbols-outlined text-sm" data-icon="download">download</span>
+                        Export CSV
+                    </button>
+</div>
+</div>
+<!-- DataTable Section -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-slate-100">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50 border-b border-slate-100">
+<th class="px-6 py-4 mono text-[10px] font-bold text-slate-400 uppercase tracking-widest">Action</th>
+<th class="px-6 py-4 mono text-[10px] font-bold text-slate-400 uppercase tracking-widest">Performed By</th>
+<th class="px-6 py-4 mono text-[10px] font-bold text-slate-400 uppercase tracking-widest w-1/3">Details</th>
+<th class="px-6 py-4 mono text-[10px] font-bold text-slate-400 uppercase tracking-widest">Date</th>
+<th class="px-6 py-4 mono text-[10px] font-bold text-slate-400 uppercase tracking-widest text-right">Reference</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="personal_video">personal_video</span>
+</div>
+<span class="text-sm font-bold text-slate-900 capitalize">impersonate</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4_WJog9H0UbKyLUE7EsvBBWaU_f0LGGvarYpF9-XJmRrOh541ieyIScgvyk5GoEUAhAYUKtco8wKKtxOVguV5LX4ORBCHknDBkrx6zOUUDOLLvjjudOJ2ar1exKNFS_xVSiTYwbdc9FZRL2b3MIy1Lv1paaKshTTHZEvoNANzY5Z967_ZqV2FI6BZJq8ZYPwMNqFBwR-Ce3wCSYrbI49tHr6QCA3OZ8urAsjyAXYg9xmPPXXUINjkVuwcONxUhixqk_ijICWN93I"/>
+</div>
+<span class="text-sm font-medium text-slate-700">Admin Sarah K.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-500 leading-relaxed">
+                                {"session_id": "sess_8k2l", "reason": "debug_billing_mismatch"}
+                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">24 mins ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="mono text-[10px] text-slate-400 font-bold">#LOG-44921</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="add_card">add_card</span>
+</div>
+<span class="text-sm font-bold text-slate-900 capitalize">credits_adjust</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">System Automator</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-500 leading-relaxed">
+                                {"amount": +5000, "type": "monthly_bonus", "status": "success"}
+                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">3 hours ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="mono text-[10px] text-slate-400 font-bold">#LOG-44882</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-rose-50 text-rose-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="block">block</span>
+</div>
+<span class="text-sm font-bold text-slate-900 capitalize">suspend</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">Head Admin James</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-500 leading-relaxed">
+                                {"duration": "24h", "violation_id": "TOS-992", "silent": true}
+                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">2 days ago</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="mono text-[10px] text-slate-400 font-bold">#LOG-43710</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="edit">edit</span>
+</div>
+<span class="text-sm font-bold text-slate-900 capitalize">role_update</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">Admin Sarah K.</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-500 leading-relaxed">
+                                {"old_role": "viewer", "new_role": "member", "approved_by": "HR"}
+                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">Oct 21, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="mono text-[10px] text-slate-400 font-bold">#LOG-42115</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" data-icon="key">key</span>
+</div>
+<span class="text-sm font-bold text-slate-900 capitalize">reset_2fa</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="text-sm font-medium text-slate-700">Support Lead</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="mono text-[11px] bg-slate-50 p-2 rounded-lg border border-slate-100 text-slate-500 leading-relaxed">
+                                {"request_channel": "email", "ticket_ref": "TIC-882", "verified": true}
+                            </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs font-medium text-slate-500">Oct 15, 2023</span>
+</td>
+<td class="px-6 py-4 text-right">
+<span class="mono text-[10px] text-slate-400 font-bold">#LOG-40992</span>
+</td>
+</tr>
+</tbody>
+</table>
+<div class="px-6 py-4 border-t border-slate-50 flex items-center justify-between">
+<span class="text-xs text-slate-500 font-medium">Showing 1-5 of 128 activities</span>
+<div class="flex gap-1">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-100 text-slate-400 hover:bg-slate-50 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-100 text-slate-600 hover:bg-slate-50 text-xs font-bold">2</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-100 text-slate-600 hover:bg-slate-50 text-xs font-bold">3</button>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg border border-slate-100 text-slate-400 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_right">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Statistics Summary for Activity -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-slate-100">
+<span class="mono text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Total Actions (30d)</span>
+<span class="text-2xl font-black text-slate-900">1,248</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-slate-100">
+<span class="mono text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Admin Overrides</span>
+<span class="text-2xl font-black text-slate-900">14</span>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl border border-slate-100">
+<span class="mono text-[10px] font-bold text-slate-400 uppercase tracking-widest block mb-2">Failed Attempts</span>
+<span class="text-2xl font-black text-rose-600">3</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

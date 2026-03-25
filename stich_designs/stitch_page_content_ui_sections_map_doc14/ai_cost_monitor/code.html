@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Token Monitor</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "on-primary-fixed-variant": "#5a00c6",
+                "primary": "#630ed4",
+                "on-tertiary-fixed-variant": "#713700",
+                "on-background": "#151c27",
+                "outline": "#7b7487",
+                "tertiary-fixed-dim": "#ffb784",
+                "tertiary-container": "#a15100",
+                "on-surface": "#151c27",
+                "tertiary": "#7d3d00",
+                "surface-container": "#e7eefe",
+                "on-tertiary": "#ffffff",
+                "primary-fixed": "#eaddff",
+                "on-secondary-fixed": "#25005a",
+                "on-surface-variant": "#4a4455",
+                "surface": "#f9f9ff",
+                "secondary-fixed-dim": "#d2bbff",
+                "secondary-fixed": "#eaddff",
+                "on-error": "#ffffff",
+                "error": "#ba1a1a",
+                "outline-variant": "#ccc3d8",
+                "surface-container-highest": "#dce2f3",
+                "on-secondary-fixed-variant": "#523787",
+                "on-error-container": "#93000a",
+                "secondary": "#6a4fa0",
+                "primary-container": "#7c3aed",
+                "on-tertiary-fixed": "#301400",
+                "primary-fixed-dim": "#d2bbff",
+                "on-tertiary-container": "#ffe0cd",
+                "on-secondary-container": "#523787",
+                "surface-container-lowest": "#ffffff",
+                "on-primary": "#ffffff",
+                "background": "#f9f9ff",
+                "secondary-container": "#c4a7ff",
+                "on-primary-container": "#ede0ff",
+                "surface-container-low": "#f0f3ff",
+                "inverse-surface": "#2a313d",
+                "on-primary-fixed": "#25005a",
+                "surface-tint": "#732ee4",
+                "surface-variant": "#dce2f3",
+                "surface-dim": "#d3daea",
+                "inverse-on-surface": "#ebf1ff",
+                "on-secondary": "#ffffff",
+                "surface-bright": "#f9f9ff",
+                "surface-container-high": "#e2e8f8",
+                "tertiary-fixed": "#ffdcc6",
+                "error-container": "#ffdad6",
+                "inverse-primary": "#d2bbff"
+              },
+              fontFamily: {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["JetBrains Mono"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .chart-gradient-primary {
+            background: linear-gradient(180deg, rgba(99, 14, 212, 0.1) 0%, rgba(99, 14, 212, 0) 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Authority: JSON) -->
+<aside class="fixed left-0 h-full w-64 z-40 border-r border-slate-200/50 bg-slate-50 flex flex-col h-full p-4 space-y-2">
+<div class="px-2 py-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fluid</span>
+</div>
+<div>
+<h1 class="text-lg font-bold text-slate-900 leading-tight">WebCraft Admin</h1>
+<p class="text-[10px] font-mono uppercase tracking-widest text-slate-500">System Control</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">dashboard</span>
+<span class="font-mono text-xs uppercase tracking-widest">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">list_alt</span>
+<span class="font-mono text-xs uppercase tracking-widest">Activity Logs</span>
+</a>
+<!-- Active State: Token Metrics -->
+<a class="flex items-center gap-3 px-3 py-2 bg-violet-50 text-violet-700 rounded-lg font-bold transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+<span class="font-mono text-xs uppercase tracking-widest">Token Metrics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">admin_panel_settings</span>
+<span class="font-mono text-xs uppercase tracking-widest">User Access</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">build</span>
+<span class="font-mono text-xs uppercase tracking-widest">Maintenance</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200/50 space-y-1">
+<button class="w-full flex items-center justify-center gap-2 py-3 bg-primary text-white rounded-xl text-xs font-bold uppercase tracking-wider mb-4 hover:bg-primary-container transition-colors active:scale-95 duration-200">
+<span>Generate Report</span>
+</button>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="font-mono text-xs uppercase tracking-widest">Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-rose-500 hover:bg-rose-50 transition-transform duration-300 hover:translate-x-1 group" href="#">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+<span class="font-mono text-xs uppercase tracking-widest">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar (Authority: JSON) -->
+<header class="fixed top-0 left-64 right-0 h-16 z-50 bg-white/80 backdrop-blur-xl border-b border-slate-200/50 flex items-center justify-between px-8">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-black tracking-tighter text-slate-900">Token Monitor</h2>
+<nav class="hidden lg:flex items-center gap-6">
+<a class="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors duration-200" href="#">Audit Log</a>
+<a class="text-violet-600 border-b-2 border-violet-600 pb-1 font-medium text-sm transition-colors duration-200" href="#">Token Monitor</a>
+<a class="text-slate-500 hover:text-slate-900 font-medium text-sm transition-colors duration-200" href="#">Support</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:scale-90">
+<span class="material-symbols-outlined">settings</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<img alt="Administrator Profile" class="w-8 h-8 rounded-full border border-slate-200 shadow-sm" data-alt="Administrator profile picture in a circular frame" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEN4tScnXx8zPevRWU3lp1IfuoTFF-6WHXSzjwFhExrs3FnH0sTBwdYP-t9eb71Bz6VbFIlbWwTjmpFmS_Ysn0g-RZNQ6W5a4fjKlnscoyM-iP1TqcHXIc995gOPWZI9i3HGLng1tOvmov7xLEk09ipNgOUq1vxx6A5h9tday3IkrYHDUJHD8wQ2V0211f5-mLWSMEMiIfyR1WyQHHsFVF8OGzg_o0f2UyG_5yIXQwHnCE1gkCt4xDjU9jNzMtDZL5-WGlWd333SI"/>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-24 px-8 pb-12">
+<!-- Dashboard Header -->
+<div class="mb-10 flex items-end justify-between">
+<div class="space-y-1">
+<p class="font-mono text-[10px] text-primary uppercase tracking-[0.2em] font-bold">Real-time Economics</p>
+<h3 class="text-4xl font-extrabold text-on-background tracking-tight">System Liquidity &amp; Token Burn</h3>
+</div>
+<div class="flex gap-3">
+<div class="bg-surface-container-high px-4 py-2 rounded-xl flex items-center gap-3">
+<div class="flex -space-x-2">
+<div class="w-6 h-6 rounded-full bg-slate-900 flex items-center justify-center text-[10px] text-white font-bold ring-2 ring-surface">O</div>
+<div class="w-6 h-6 rounded-full bg-violet-600 flex items-center justify-center text-[10px] text-white font-bold ring-2 ring-surface">A</div>
+</div>
+<span class="text-xs font-mono font-medium text-on-surface-variant uppercase tracking-wider">Multi-Model Active</span>
+</div>
+</div>
+</div>
+<!-- Stat Cards Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-violet-50 text-primary rounded-lg">
+<span class="material-symbols-outlined">payments</span>
+</div>
+<span class="font-mono text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">+12.4%</span>
+</div>
+<p class="text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-1">Avg. Cost per Build</p>
+<h4 class="text-3xl font-bold text-on-surface">$1.42</h4>
+<div class="mt-4 w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[65%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-blue-50 text-blue-600 rounded-lg">
+<span class="material-symbols-outlined">toll</span>
+</div>
+<span class="font-mono text-[10px] font-bold text-on-surface-variant bg-slate-100 px-2 py-0.5 rounded">Steady</span>
+</div>
+<p class="text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-1">Total Tokens Consumed</p>
+<h4 class="text-3xl font-bold text-on-surface">12.8M</h4>
+<div class="mt-4 w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-blue-500 w-[82%]"></div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100">
+<div class="flex justify-between items-start mb-4">
+<div class="p-2 bg-emerald-50 text-emerald-600 rounded-lg">
+<span class="material-symbols-outlined">trending_up</span>
+</div>
+<span class="font-mono text-[10px] font-bold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded">Optimal</span>
+</div>
+<p class="text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-1">Net Profitability %</p>
+<h4 class="text-3xl font-bold text-on-surface">64.2%</h4>
+<div class="mt-4 w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-emerald-500 w-[64%]"></div>
+</div>
+</div>
+</div>
+<!-- Main Chart Section -->
+<div class="bg-surface-container-lowest rounded-2xl p-8 mb-8 shadow-sm border border-slate-100">
+<div class="flex items-center justify-between mb-10">
+<div>
+<h5 class="text-xl font-bold text-on-surface">Economics Over Time</h5>
+<p class="text-sm text-on-surface-variant">Daily operational cost vs total infrastructure revenue</p>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-primary"></div>
+<span class="text-xs font-mono font-medium">Revenue</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="w-3 h-3 rounded-full bg-slate-200"></div>
+<span class="text-xs font-mono font-medium">AI Cost</span>
+</div>
+<select class="bg-surface-container-low border-none text-xs font-bold rounded-lg px-4 py-2 focus:ring-primary">
+<option>Last 30 Days</option>
+<option>Last Quarter</option>
+</select>
+</div>
+</div>
+<!-- Fake Line Chart -->
+<div class="relative h-80 w-full">
+<!-- Grid Lines -->
+<div class="absolute inset-0 flex flex-col justify-between opacity-50">
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-100 w-full h-0"></div>
+<div class="border-b border-slate-200 w-full h-0"></div>
+</div>
+<!-- SVG Area Chart -->
+<svg class="absolute inset-0 w-full h-full preserve-3d" preserveaspectratio="none" viewbox="0 0 1000 300">
+<!-- Revenue Path (Primary) -->
+<path d="M0,220 C100,210 200,150 300,160 C400,170 500,110 600,100 C700,90 800,130 900,80 L1000,60 L1000,300 L0,300 Z" fill="rgba(99, 14, 212, 0.05)"></path>
+<path d="M0,220 C100,210 200,150 300,160 C400,170 500,110 600,100 C700,90 800,130 900,80 L1000,60" fill="none" stroke="#630ed4" stroke-linecap="round" stroke-width="4"></path>
+<!-- Cost Path (Grey) -->
+<path d="M0,260 C100,250 200,220 300,240 C400,245 500,210 600,220 C700,215 800,230 900,200 L1000,190" fill="none" stroke="#cbd5e1" stroke-dasharray="8 4" stroke-linecap="round" stroke-width="3"></path>
+<!-- Interactive Points -->
+<circle cx="600" cy="100" fill="#630ed4" r="6" stroke="white" stroke-width="2"></circle>
+<circle cx="900" cy="80" fill="#630ed4" r="6" stroke="white" stroke-width="2"></circle>
+</svg>
+<!-- Tooltip Mockup -->
+<div class="absolute left-[580px] top-[20px] bg-slate-900 text-white p-3 rounded-xl shadow-xl z-10 border border-slate-700 backdrop-blur-md bg-opacity-90">
+<p class="font-mono text-[10px] uppercase opacity-60 mb-1">Oct 14, 2023</p>
+<div class="flex items-center justify-between gap-6">
+<span class="text-xs">Revenue</span>
+<span class="text-xs font-bold text-emerald-400">+$12,402.10</span>
+</div>
+<div class="flex items-center justify-between gap-6">
+<span class="text-xs">AI Cost</span>
+<span class="text-xs font-bold text-rose-400">-$3,105.42</span>
+</div>
+</div>
+</div>
+<div class="mt-6 flex justify-between px-2">
+<span class="text-[10px] font-mono font-bold text-slate-400">01 OCT</span>
+<span class="text-[10px] font-mono font-bold text-slate-400">08 OCT</span>
+<span class="text-[10px] font-mono font-bold text-slate-400">15 OCT</span>
+<span class="text-[10px] font-mono font-bold text-slate-400">22 OCT</span>
+<span class="text-[10px] font-mono font-bold text-slate-400">30 OCT</span>
+</div>
+</div>
+<!-- Breakdown Table -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm border border-slate-100 overflow-hidden">
+<div class="p-6 border-b border-slate-50 flex items-center justify-between">
+<h5 class="text-lg font-bold text-on-surface">Model Distribution</h5>
+<button class="text-xs font-mono font-bold text-primary flex items-center gap-1">
+<span class="material-symbols-outlined text-sm">download</span> EXPORT CSV
+                </button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-slate-50/50">
+<tr>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Provider / Model</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Tokens In/Out</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 text-right">Raw Cost</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 text-right">Avg. Latency</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 text-right">Efficiency</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-white font-bold text-xs">O</div>
+<div>
+<p class="text-sm font-bold text-slate-900">gpt-4o-2024-05-13</p>
+<p class="text-[10px] font-mono text-slate-500">OpenAI Provider</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400">In: 4.2M</span>
+<span class="text-slate-400">Out: 1.8M</span>
+</div>
+<div class="w-32 h-1 bg-slate-100 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full w-[70%]"></div>
+<div class="bg-primary-container h-full w-[30%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sm font-bold text-on-surface">$2,410.20</td>
+<td class="px-6 py-5 text-right text-sm text-slate-500">420ms</td>
+<td class="px-6 py-5 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-600">98.4%</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-violet-600 flex items-center justify-center text-white font-bold text-xs">A</div>
+<div>
+<p class="text-sm font-bold text-slate-900">claude-3.5-sonnet</p>
+<p class="text-[10px] font-mono text-slate-500">Anthropic Provider</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400">In: 5.1M</span>
+<span class="text-slate-400">Out: 0.9M</span>
+</div>
+<div class="w-32 h-1 bg-slate-100 rounded-full overflow-hidden flex">
+<div class="bg-violet-400 h-full w-[85%]"></div>
+<div class="bg-violet-200 h-full w-[15%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sm font-bold text-on-surface">$1,105.00</td>
+<td class="px-6 py-5 text-right text-sm text-slate-500">680ms</td>
+<td class="px-6 py-5 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-amber-50 text-amber-600">92.1%</span>
+</td>
+</tr>
+<tr class="hover:bg-slate-50/50 transition-colors group">
+<td class="px-6 py-5">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-slate-900 flex items-center justify-center text-white font-bold text-xs">O</div>
+<div>
+<p class="text-sm font-bold text-slate-900">gpt-3.5-turbo-0125</p>
+<p class="text-[10px] font-mono text-slate-500">OpenAI Provider</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-5">
+<div class="space-y-1">
+<div class="flex justify-between text-[10px] font-mono">
+<span class="text-slate-400">In: 12.4M</span>
+<span class="text-slate-400">Out: 8.2M</span>
+</div>
+<div class="w-32 h-1 bg-slate-100 rounded-full overflow-hidden flex">
+<div class="bg-primary h-full w-[60%]"></div>
+<div class="bg-primary-container h-full w-[40%]"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right font-mono text-sm font-bold text-on-surface">$412.05</td>
+<td class="px-6 py-5 text-right text-sm text-slate-500">120ms</td>
+<td class="px-6 py-5 text-right">
+<span class="inline-flex items-center px-2 py-0.5 rounded text-[10px] font-mono font-bold bg-emerald-50 text-emerald-600">99.8%</span>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</main>
+<!-- Contextual FAB (Admin) -->
+<button class="fixed bottom-8 right-8 w-14 h-14 bg-slate-900 text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-105 active:scale-95 transition-all z-50">
+<span class="material-symbols-outlined text-[28px]">smart_toy</span>
+</button>
+</body></html>

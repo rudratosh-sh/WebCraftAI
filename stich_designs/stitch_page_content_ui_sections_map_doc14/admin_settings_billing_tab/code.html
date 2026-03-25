@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Admin System Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#ebf1ff",
+              "on-error": "#ffffff",
+              "outline-variant": "#ccc3d8",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary-container": "#ffe0cd",
+              "tertiary-container": "#a15100",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "surface-container-low": "#f0f3ff",
+              "surface-bright": "#f9f9ff",
+              "primary-fixed": "#eaddff",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed": "#25005a",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d3daea",
+              "on-primary-container": "#ede0ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "tertiary-fixed-dim": "#ffb784",
+              "tertiary": "#7d3d00",
+              "secondary-fixed": "#eaddff",
+              "on-tertiary-fixed": "#301400",
+              "inverse-primary": "#d2bbff",
+              "surface-container": "#e7eefe",
+              "surface-tint": "#732ee4",
+              "primary": "#630ed4",
+              "on-surface-variant": "#4a4455",
+              "inverse-surface": "#2a313d",
+              "error": "#ba1a1a",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e2e8f8",
+              "primary-container": "#7c3aed",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary-container": "#523787",
+              "secondary": "#6a4fa0",
+              "background": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-fixed": "#25005a",
+              "secondary-container": "#c4a7ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#dce2f3",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopNavBar Shell -->
+<header class="flex justify-between items-center max-w-full px-8 sticky top-0 z-50 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none font-sans Inter antialiased border-b border-slate-100 dark:border-slate-800 h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">WebCraft AI</span>
+<nav class="hidden md:flex gap-6 items-center pt-4">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4 transition-colors duration-200" href="#">Users</a>
+<a class="text-violet-600 dark:text-violet-400 font-semibold border-b-2 border-violet-600 pb-4" href="#">Settings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4 transition-colors duration-200" href="#">Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-all active:scale-95">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden bg-surface-container ml-2">
+<img alt="Admin Profile" data-alt="Admin user profile picture portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuClUyVKVVc4gsTr3STaQAtsui-KCEUu5o-nvDPs9flPCaMA-6wUMVpeTewKOdzgPzPtBH15XJ4ukv8dhlVRL-e5qJh7iZQ6YYJX5sTugDNDbCTwbskmDFQwz09eXSM1rmHDJ8G3WH-C79PMR0K3k_eOm7GZUA2JRvkbOscw2e6v5ytrMId6uNx25A3LH27mDHYIkZ3ABC4kvYlcDGm-vB3JVMrKBRnf6NCFTSXiSVJtMOVQbRToxQ9mqCepzST8n_ePIevdSMPdxbI"/>
+</div>
+</div>
+</header>
+<div class="flex">
+<!-- SideNavBar Shell -->
+<aside class="h-screen w-72 flex flex-col fixed left-0 top-16 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800 p-4 gap-2 font-mono text-xs uppercase tracking-wider">
+<div class="mb-6 px-2 py-4 flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">psychology</span>
+</div>
+<div>
+<div class="font-bold text-violet-600">System Admin</div>
+<div class="text-[10px] text-slate-400 lowercase font-sans">v2.4.0-stable</div>
+</div>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">mail</span>
+<span>Email</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">psychology</span>
+<span>AI Settings</span>
+</a>
+<a class="flex items-center gap-3 p-3 bg-white text-violet-600 shadow-sm rounded-lg font-bold" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">payments</span>
+<span>Billing</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">lock_open</span>
+<span>Auth</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">language</span>
+<span>Domains</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">policy</span>
+<span>GDPR</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">group_add</span>
+<span>Referral</span>
+</a>
+<a class="flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span>Integrations</span>
+</a>
+</div>
+<div class="mt-auto pt-4 border-t border-slate-200 space-y-1">
+<button class="w-full text-left flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-[10px]">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</button>
+<button class="w-full text-left flex items-center gap-3 p-3 text-slate-500 hover:bg-slate-100 rounded-lg transition-all text-[10px]">
+<span class="material-symbols-outlined">menu_book</span>
+<span>Documentation</span>
+</button>
+<button class="mt-4 w-full py-3 px-4 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-lg font-bold text-[10px] transition-all active:scale-[0.98]">
+                    Clear System Cache
+                </button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 flex-1 min-h-[calc(100vh-64px)] bg-surface-bright p-12">
+<div class="max-w-5xl mx-auto">
+<!-- Page Header -->
+<div class="mb-12">
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Billing &amp; Subscription</h1>
+<p class="text-on-surface-variant font-medium opacity-80">Configure your global financial engine and tax parameters.</p>
+</div>
+<!-- Settings Container -->
+<div class="space-y-10">
+<!-- Form Section: Currency & General -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-10">
+<div class="lg:col-span-1">
+<h2 class="text-xl font-bold text-on-surface mb-1">General Commerce</h2>
+<p class="text-sm text-on-surface-variant leading-relaxed">Fundamental settings for how your system handles monetary transactions and user trials.</p>
+</div>
+<div class="lg:col-span-2 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-on-surface uppercase tracking-widest">Currency selection</label>
+<select class="w-full h-12 px-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all text-on-surface shadow-sm">
+<option>USD ($) United States Dollar</option>
+<option>EUR (€) Euro</option>
+<option>GBP (£) British Pound</option>
+<option>JPY (¥) Japanese Yen</option>
+</select>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-on-surface uppercase tracking-widest">Free Trial Days</label>
+<input class="w-full h-12 px-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all text-on-surface shadow-sm" type="number" value="14"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Section: Tax & Invoicing -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-10 pt-10">
+<div class="lg:col-span-1">
+<h2 class="text-xl font-bold text-on-surface mb-1">Compliance &amp; Compliance</h2>
+<p class="text-sm text-on-surface-variant leading-relaxed">Manage your tax obligations and the visual identity of generated PDF invoices.</p>
+</div>
+<div class="lg:col-span-2 space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-on-surface uppercase tracking-widest">Global Tax Rate (%)</label>
+<div class="relative">
+<input class="w-full h-12 px-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all text-on-surface shadow-sm" type="text" value="20.00"/>
+<span class="absolute right-4 top-3 text-slate-400 font-mono">%</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-on-surface uppercase tracking-widest">Invoice Prefix</label>
+<input class="w-full h-12 px-4 bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary/30 transition-all text-on-surface shadow-sm" type="text" value="WC-2024-"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Form Section: Billing Logic -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-10 pt-10">
+<div class="lg:col-span-1">
+<h2 class="text-xl font-bold text-on-surface mb-1">Billing Cycles</h2>
+<p class="text-sm text-on-surface-variant leading-relaxed">Determine how plans are offered and displayed to the end-user.</p>
+</div>
+<div class="lg:col-span-2 space-y-4">
+<!-- Toggle Card -->
+<div class="p-6 bg-surface-container-lowest rounded-2xl flex items-center justify-between group hover:bg-white transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-primary-fixed rounded-xl text-primary">
+<span class="material-symbols-outlined">calendar_month</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Yearly Billing toggles</h4>
+<p class="text-xs text-on-surface-variant">Enable discounted annual payment options during checkout.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="p-6 bg-surface-container-lowest rounded-2xl flex items-center justify-between group hover:bg-white transition-colors shadow-sm">
+<div class="flex items-center gap-4">
+<div class="p-3 bg-secondary-container/20 rounded-xl text-secondary">
+<span class="material-symbols-outlined">receipt_long</span>
+</div>
+<div>
+<h4 class="font-bold text-on-surface">Auto-Renew Subscriptions</h4>
+<p class="text-xs text-on-surface-variant">Automatically charge payment methods at the end of cycles.</p>
+</div>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full rtl:peer-checked:after:-translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:start-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Footer Action Bar -->
+<div class="pt-12 border-t border-slate-200/60 flex justify-end gap-4">
+<button class="px-6 py-3 font-mono text-xs font-bold text-slate-500 hover:bg-surface-container-high rounded-xl transition-all">
+                            Discard Changes
+                        </button>
+<button class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container hover:-translate-y-1 transition-all active:scale-95">
+                            Save Configurations
+                        </button>
+</div>
+<!-- Signature AI Status Component -->
+<div class="mt-8 p-1 rounded-full bg-surface-container-low overflow-hidden">
+<div class="h-1 bg-gradient-to-r from-primary via-primary-fixed-dim to-primary w-full animate-pulse rounded-full opacity-50"></div>
+</div>
+<div class="text-[10px] font-mono text-slate-400 text-center uppercase tracking-widest mt-2">
+                        System ready. AI billing engine in idle state.
+                    </div>
+</div>
+</div>
+</main>
+</div>
+</body></html>

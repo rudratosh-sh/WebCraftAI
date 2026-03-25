@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft Lumina - AI Copy Generator</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#a15100",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "outline": "#7b7487",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#c4a7ff",
+                        "on-secondary-fixed-variant": "#523787",
+                        "surface-container-highest": "#dce2f3",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface-variant": "#4a4455",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#dce2f3",
+                        "outline-variant": "#ccc3d8",
+                        "inverse-surface": "#2a313d",
+                        "inverse-primary": "#d2bbff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#6a4fa0",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-surface": "#151c27",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary": "#630ed4",
+                        "surface-tint": "#732ee4",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "primary-container": "#7c3aed",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-container": "#523787",
+                        "tertiary": "#7d3d00",
+                        "surface-dim": "#d3daea",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#713700"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .ai-flux-bar {
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, #630ed4 0%, #d2bbff 50%, #630ed4 100%);
+            background-size: 200% 100%;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WebCraft Lumina</span>
+<nav class="hidden md:flex items-center gap-6 font-sans Inter antialiased text-sm font-medium">
+<a class="text-violet-600 dark:text-violet-400 border-b-2 border-violet-600 pb-2" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Templates</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">help</span></button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors"><span class="material-symbols-outlined">notifications</span></button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<button class="px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50 rounded-lg transition-colors">Preview</button>
+<button class="px-4 py-2 text-sm font-medium bg-primary text-white rounded-lg hover:bg-primary-container transition-colors active:scale-95 duration-150">Publish</button>
+</div>
+</header>
+<!-- SideNavBar (Left) -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-40 flex flex-col py-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800 font-mono text-xs uppercase tracking-wider">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_awesome_motion</span>
+</div>
+<div>
+<div class="font-bold text-slate-900 dark:text-white">Landing Page</div>
+<div class="text-[10px] text-slate-400">v1.2.0 - Editing</div>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-violet-600 dark:text-violet-400 font-bold border-r-2 border-violet-600 translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span>Sections</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:bg-violet-50 dark:hover:bg-violet-900/10 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span>Components</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:bg-violet-50 dark:hover:bg-violet-900/10 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Layers</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:bg-violet-50 dark:hover:bg-violet-900/10 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">image</span>
+<span>Assets</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:bg-violet-50 dark:hover:bg-violet-900/10 hover:text-slate-700 dark:hover:text-slate-200 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+</nav>
+<div class="px-6 mt-auto space-y-4">
+<button class="w-full py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-lg text-slate-600 dark:text-slate-400 hover:bg-slate-50 font-bold flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">add</span>
+                Add Section
+            </button>
+<div class="flex flex-col gap-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+<a class="flex items-center gap-3 text-slate-400 hover:text-slate-600" href="#">
+<span class="material-symbols-outlined text-sm">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 text-slate-400 hover:text-slate-600" href="#">
+<span class="material-symbols-outlined text-sm">person</span>
+<span>Account</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 mr-80 pt-16 min-h-screen bg-surface-container-low p-8">
+<!-- Canvas Header -->
+<div class="mb-8 flex items-end justify-between">
+<div>
+<span class="font-mono text-[10px] text-primary uppercase tracking-[0.2em] mb-2 block">Project Preview</span>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight">Hero Section</h1>
+</div>
+<div class="flex gap-2">
+<div class="p-2 bg-surface-container-highest rounded-lg flex gap-1">
+<button class="p-1.5 bg-white shadow-sm rounded-md"><span class="material-symbols-outlined text-sm">desktop_windows</span></button>
+<button class="p-1.5 text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined text-sm">tablet_mac</span></button>
+<button class="p-1.5 text-slate-400 hover:text-slate-600"><span class="material-symbols-outlined text-sm">smartphone</span></button>
+</div>
+</div>
+</div>
+<!-- Editor Canvas Surface -->
+<div class="bg-white rounded-[2rem] shadow-xl shadow-slate-200/50 overflow-hidden min-h-[600px] relative group">
+<div class="absolute inset-0 border-4 border-transparent group-hover:border-primary/10 pointer-events-none transition-colors duration-500"></div>
+<!-- Dummy Page Content -->
+<div class="p-20 text-center max-w-3xl mx-auto">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 text-primary text-xs font-bold font-mono tracking-wider mb-8">
+<span class="material-symbols-outlined text-xs" style="font-variation-settings: 'FILL' 1;">bolt</span>
+                    NEW VERSION READY
+                </div>
+<h2 class="text-6xl font-black text-slate-900 tracking-tighter mb-6 leading-[0.9]">Elevate Your Digital Craft.</h2>
+<p class="text-lg text-slate-500 leading-relaxed mb-10">Construct pixel-perfect landing pages with the precision of a code editor and the fluidity of a design studio.</p>
+<div class="flex items-center justify-center gap-4">
+<button class="px-8 py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20">Start Building</button>
+<button class="px-8 py-4 bg-slate-100 text-slate-900 font-bold rounded-xl">View Demo</button>
+</div>
+</div>
+<!-- Visual Placeholder for Background -->
+<div class="absolute bottom-0 left-0 w-full h-1/2 bg-gradient-to-t from-slate-50 to-transparent -z-10 opacity-50"></div>
+</div>
+</main>
+<!-- Right Side Panel: AI Copy Generator (The "Precise" Tool) -->
+<aside class="fixed right-0 top-16 bottom-0 w-80 z-40 glass-panel border-l border-slate-100 flex flex-col">
+<div class="p-6 border-b border-slate-100">
+<div class="flex items-center justify-between mb-2">
+<h3 class="font-bold text-slate-900 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                    AI Copy Generator
+                </h3>
+<span class="text-[10px] font-mono px-2 py-0.5 bg-primary/10 text-primary rounded-full">BETA</span>
+</div>
+<p class="text-xs text-slate-400">Transform your product vision into high-converting copy in seconds.</p>
+</div>
+<div class="flex-1 overflow-y-auto p-6 space-y-6">
+<!-- Input: Product Description -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<label class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">Product Context</label>
+<span class="text-[10px] text-slate-300">0/200</span>
+</div>
+<textarea class="w-full h-32 p-4 bg-surface-container-low border-none rounded-xl text-sm focus:ring-2 focus:ring-primary/20 transition-all placeholder:text-slate-400 resize-none" placeholder="Describe what you are building... e.g. A meditation app for software engineers."></textarea>
+</div>
+<!-- Input: Tone Selector -->
+<div class="space-y-2">
+<label class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">Brand Voice</label>
+<div class="grid grid-cols-2 gap-2">
+<button class="p-3 text-xs border border-primary/20 bg-primary/5 text-primary rounded-lg font-medium text-left flex items-center justify-between">
+                        Professional
+                        <span class="material-symbols-outlined text-xs">check_circle</span>
+</button>
+<button class="p-3 text-xs border border-slate-100 bg-white text-slate-500 rounded-lg font-medium text-left hover:border-slate-200 transition-colors">Editorial</button>
+<button class="p-3 text-xs border border-slate-100 bg-white text-slate-500 rounded-lg font-medium text-left hover:border-slate-200 transition-colors">Friendly</button>
+<button class="p-3 text-xs border border-slate-100 bg-white text-slate-500 rounded-lg font-medium text-left hover:border-slate-200 transition-colors">Minimalist</button>
+</div>
+</div>
+<!-- Generate Button -->
+<button class="w-full py-4 bg-primary text-white font-bold rounded-xl flex items-center justify-center gap-2 hover:bg-primary-container transition-all shadow-lg shadow-primary/20 group relative overflow-hidden">
+<span class="relative z-10">Generate Variations</span>
+<span class="material-symbols-outlined text-sm relative z-10 transition-transform group-hover:rotate-12">colors_spark</span>
+</button>
+<!-- AI Flux Bar (Loading State Placeholder) -->
+<div class="ai-flux-bar opacity-0"></div>
+<!-- Output: Results Area -->
+<div class="space-y-4 pt-4">
+<div class="flex items-center justify-between">
+<label class="font-mono text-[10px] uppercase tracking-wider text-slate-500 font-bold">Suggested Headlines</label>
+<button class="text-primary hover:underline text-[10px] font-bold">Refresh</button>
+</div>
+<!-- Result Card 1 -->
+<div class="p-4 bg-white border border-slate-100 rounded-xl space-y-3 group hover:border-primary/30 transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono text-slate-400">Option 01</span>
+<button class="opacity-0 group-hover:opacity-100 text-primary transition-opacity"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+</div>
+<p class="text-sm font-bold text-slate-900 leading-tight">Master the Inner Game of Performance.</p>
+<p class="text-[11px] text-slate-500 leading-relaxed">High-performance coding meets deep-focused calm.</p>
+<button class="w-full py-2 text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/10 rounded hover:bg-primary/5 transition-colors">Insert into Section</button>
+</div>
+<!-- Result Card 2 -->
+<div class="p-4 bg-white border border-slate-100 rounded-xl space-y-3 group hover:border-primary/30 transition-colors cursor-pointer">
+<div class="flex justify-between items-start">
+<span class="text-[10px] font-mono text-slate-400">Option 02</span>
+<button class="opacity-0 group-hover:opacity-100 text-primary transition-opacity"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+</div>
+<p class="text-sm font-bold text-slate-900 leading-tight">Code with Clarity. Live with Balance.</p>
+<p class="text-[11px] text-slate-500 leading-relaxed">The only mindfulness companion built for developers.</p>
+<button class="w-full py-2 text-[10px] font-bold uppercase tracking-widest text-primary border border-primary/10 rounded hover:bg-primary/5 transition-colors">Insert into Section</button>
+</div>
+</div>
+</div>
+<div class="p-4 bg-surface-container-low mt-auto">
+<div class="flex items-center gap-3 p-3 bg-white rounded-lg border border-slate-100">
+<div class="w-8 h-8 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">electric_bolt</span>
+</div>
+<div>
+<div class="text-[10px] font-bold text-slate-900">AI Credits</div>
+<div class="w-32 h-1 bg-slate-100 rounded-full mt-1 overflow-hidden">
+<div class="w-3/4 h-full bg-emerald-500"></div>
+</div>
+</div>
+<div class="ml-auto text-[10px] font-mono text-slate-400">75/100</div>
+</div>
+</div>
+</aside>
+</body></html>

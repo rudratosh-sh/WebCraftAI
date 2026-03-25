@@ -1,0 +1,200 @@
+
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Register | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#dce2f3",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-secondary-fixed": "#25005a",
+                        "outline": "#7b7487",
+                        "on-error": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "on-primary-container": "#ede0ff",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-primary": "#ffffff",
+                        "inverse-surface": "#2a313d",
+                        "on-tertiary": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary-container": "#c4a7ff",
+                        "on-surface-variant": "#4a4455",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "tertiary-container": "#a15100",
+                        "on-surface": "#151c27",
+                        "secondary": "#6a4fa0",
+                        "surface-container-lowest": "#ffffff",
+                        "surface": "#f9f9ff",
+                        "secondary-fixed": "#eaddff",
+                        "tertiary": "#7d3d00",
+                        "primary": "#630ed4",
+                        "surface-dim": "#d3daea",
+                        "on-tertiary-container": "#ffe0cd",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-container": "#e7eefe",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "error": "#ba1a1a",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "background": "#f9f9ff",
+                        "on-secondary-container": "#523787",
+                        "outline-variant": "#ccc3d8",
+                        "surface-container-high": "#e2e8f8",
+                        "primary-fixed-dim": "#d2bbff",
+                        "primary-container": "#7c3aed",
+                        "surface-tint": "#732ee4",
+                        "on-background": "#151c27",
+                        "surface-container-low": "#f0f3ff",
+                        "on-primary-fixed": "#25005a",
+                        "inverse-primary": "#d2bbff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .mono-label {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .mesh-bg {
+            background-color: #f9f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 14, 212, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+        }
+        /* Hide scrollbar for cleaner look if content fits */
+        @media (min-height: 850px) {
+            body { overflow: hidden; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface h-screen mesh-bg flex flex-col overflow-x-hidden">
+<main class="flex-grow flex items-center justify-center px-6 py-4">
+<div class="w-full max-w-[400px] flex flex-col gap-6">
+<!-- Branding Header -->
+<div class="flex flex-col items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-on-primary-container text-xl" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<div class="text-center">
+<h1 class="text-xl font-bold text-on-surface tracking-tight">Create your account</h1>
+<p class="text-xs text-secondary mt-1">Start building AI-powered websites today</p>
+</div>
+</div>
+<!-- Registration Card -->
+<div class="bg-surface border-default rounded-xl p-6 shadow-md border border-outline-variant/15">
+<form class="space-y-4">
+<!-- Full Name -->
+<div class="space-y-1">
+<label class="mono-label text-[10px] uppercase tracking-widest text-on-surface-variant font-medium ml-1">Full Name</label>
+<input class="w-full h-10 px-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/30 transition-all duration-200 placeholder:text-outline/40 text-sm" placeholder="Alex Johnson" type="text"/>
+</div>
+<!-- Email -->
+<div class="space-y-1">
+<label class="mono-label text-[10px] uppercase tracking-widest text-on-surface-variant font-medium ml-1">Email Address</label>
+<input class="w-full h-10 px-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/30 transition-all duration-200 placeholder:text-outline/40 text-sm" placeholder="you@example.com" type="email"/>
+</div>
+<!-- Password -->
+<div class="space-y-1.5">
+<label class="mono-label text-[10px] uppercase tracking-widest text-on-surface-variant font-medium ml-1">Password</label>
+<input class="w-full h-10 px-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/30 transition-all duration-200 placeholder:text-outline/40 text-sm" placeholder="Min. 8 characters" type="password"/>
+<!-- Password Strength Indicator -->
+<div class="flex gap-1 mt-2 px-1">
+<div class="h-1 flex-1 rounded-full bg-primary/20"></div>
+<div class="h-1 flex-1 rounded-full bg-outline-variant/20"></div>
+<div class="h-1 flex-1 rounded-full bg-outline-variant/20"></div>
+<div class="h-1 flex-1 rounded-full bg-outline-variant/20"></div>
+</div>
+<p class="text-[10px] text-outline ml-1">Must be at least 8 characters</p>
+</div>
+<!-- Referral Code -->
+<div class="space-y-1">
+<label class="mono-label text-[10px] uppercase tracking-widest text-on-surface-variant font-medium ml-1">Referral Code <span class="text-[9px] opacity-60">(Optional)</span></label>
+<input class="w-full h-10 px-4 bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary/30 transition-all duration-200 placeholder:text-outline/40 text-sm" placeholder="Enter code" type="text"/>
+</div>
+<!-- Submit Button -->
+<button class="w-full h-10 bg-primary hover:bg-primary-container text-on-primary text-sm font-semibold rounded-lg transition-all duration-200 scale-100 active:scale-95 shadow-lg shadow-primary/10 mt-2" type="submit">
+                        Create account
+                    </button>
+</form>
+<!-- OAuth Divider -->
+<div class="relative my-6">
+<div class="absolute inset-0 flex items-center">
+<div class="w-full border-t border-outline-variant/20"></div>
+</div>
+<div class="relative flex justify-center text-xs uppercase">
+<span class="bg-surface px-4 mono-label text-outline text-[9px] tracking-widest font-medium">Or continue with</span>
+</div>
+</div>
+<!-- Google Button -->
+<button class="w-full h-10 bg-surface-container-lowest border border-outline-variant/30 text-on-surface text-sm font-medium rounded-lg flex items-center justify-center gap-3 hover:bg-surface-container-high transition-all duration-200 active:scale-[0.98]" type="button">
+<svg class="w-4 h-4" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"></path>
+<path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"></path>
+<path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"></path>
+<path d="M12 5.38c1.62 0 3.06.56 4.21 1.66l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 12-4.53z" fill="#EA4335"></path>
+</svg>
+<span>Google</span>
+</button>
+</div>
+<!-- Bottom Link -->
+<div class="text-center">
+<p class="text-xs text-on-surface-variant">
+                    Already have an account? 
+                    <a class="text-primary font-bold hover:underline ml-1 transition-all" href="#">Sign in</a>
+</p>
+</div>
+</div>
+</main>
+<!-- Footer (Compact) -->
+<footer class="bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm py-6 border-t border-slate-200/50 dark:border-slate-800/50">
+<div class="flex flex-col md:flex-row justify-between items-center w-full px-8 max-w-7xl mx-auto gap-4">
+<div class="flex flex-col gap-0.5">
+<span class="text-base font-bold text-slate-900 dark:text-slate-50">WebCraft AI</span>
+<p class="text-slate-500 dark:text-slate-400 font-body text-[11px]">© 2024 WebCraft AI. Precision Engineered.</p>
+</div>
+<div class="flex gap-4">
+<a class="text-slate-500 dark:text-slate-400 font-body text-[11px] hover:text-primary transition-all duration-300" href="#">Privacy</a>
+<a class="text-slate-500 dark:text-slate-400 font-body text-[11px] hover:text-primary transition-all duration-300" href="#">Terms</a>
+<a class="text-slate-500 dark:text-slate-400 font-body text-[11px] hover:text-primary transition-all duration-300" href="#">Support</a>
+</div>
+<div class="flex items-center gap-2 mono-label text-[9px] uppercase tracking-widest text-slate-400">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Systems Operational
+            </div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - GDPR Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#ebf1ff",
+              "on-error": "#ffffff",
+              "outline-variant": "#ccc3d8",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary-container": "#ffe0cd",
+              "tertiary-container": "#a15100",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "surface-container-low": "#f0f3ff",
+              "surface-bright": "#f9f9ff",
+              "primary-fixed": "#eaddff",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed": "#25005a",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d3daea",
+              "on-primary-container": "#ede0ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "tertiary-fixed-dim": "#ffb784",
+              "tertiary": "#7d3d00",
+              "secondary-fixed": "#eaddff",
+              "on-tertiary-fixed": "#301400",
+              "inverse-primary": "#d2bbff",
+              "surface-container": "#e7eefe",
+              "surface-tint": "#732ee4",
+              "primary": "#630ed4",
+              "on-surface-variant": "#4a4455",
+              "inverse-surface": "#2a313d",
+              "error": "#ba1a1a",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e2e8f8",
+              "primary-container": "#7c3aed",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary-container": "#523787",
+              "secondary": "#6a4fa0",
+              "background": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-fixed": "#25005a",
+              "secondary-container": "#c4a7ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#dce2f3",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+      .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+      .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+      .custom-scrollbar::-webkit-scrollbar-thumb { background: #e2e8f8; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-72 flex-col fixed left-0 top-0 border-r border-slate-100 bg-slate-50 flex z-40">
+<div class="p-6">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h1 class="font-bold text-violet-600 font-mono text-sm tracking-tight">System Admin</h1>
+<p class="text-[10px] text-slate-500 font-mono">v2.4.0-stable</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">mail</span> Email
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">psychology</span> AI Settings
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">payments</span> Billing
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">lock_open</span> Auth
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">language</span> Domains
+                </a>
+<!-- Active Tab: GDPR -->
+<a class="flex items-center gap-3 px-4 py-3 bg-white text-violet-600 shadow-sm rounded-lg font-bold font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">policy</span> GDPR
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">group_add</span> Referral
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-transform duration-200 hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined text-lg">extension</span> Integrations
+                </a>
+</nav>
+</div>
+<div class="mt-auto p-4 border-t border-slate-100">
+<button class="w-full py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 font-mono text-[10px] uppercase tracking-widest rounded-md transition-all active:scale-[0.98]">
+                Clear System Cache
+            </button>
+<div class="flex flex-col gap-1 mt-4">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg font-mono text-xs" href="#">
+<span class="material-symbols-outlined text-base">contact_support</span> Support
+                </a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg font-mono text-xs" href="#">
+<span class="material-symbols-outlined text-base">menu_book</span> Documentation
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-72 min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="flex justify-between items-center max-w-full px-8 sticky top-0 z-30 bg-white/80 backdrop-blur-md h-16">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tight text-slate-900">WebCraft AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-semibold py-5" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-semibold py-5" href="#">Users</a>
+<a class="text-violet-600 font-semibold border-b-2 border-violet-600 py-5" href="#">Settings</a>
+<a class="text-slate-500 hover:text-slate-800 transition-colors font-semibold py-5" href="#">Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+</div>
+<span class="material-symbols-outlined text-slate-500 p-2 hover:bg-slate-50 rounded-full cursor-pointer">help_outline</span>
+<div class="w-8 h-8 rounded-full overflow-hidden ml-2 border border-slate-200">
+<img alt="Admin Profile" data-alt="Professional headshot of a smiling male administrator" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtkXUlRoq8fSwTvgUDihdews2TK3YsLAJ9RR5ifSbO_8WQPt5jf8Sz_YnQQRYM_UtXmsxVKIkYXlWPV6aB5WUwmEZ8Mt4ePCDj0MWvETZCqHUoZSf3cmexQRfRbP9bcCkNfRspn3d5B43YUkXMJJq0uV33YC-k3BhiS5vDZmjQIN2CpdPZp1HsMd9X801dxeMUwHp_7CbUhTes5VBssYBc68ZgM2eyx3PFfWUofSuObXtHU-UUrNOq2DWigj9SltH64a31Xql-a-8"/>
+</div>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-10 max-w-6xl mx-auto">
+<!-- Header Section -->
+<div class="mb-10">
+<h2 class="text-3xl font-extrabold text-on-surface tracking-tight mb-2">GDPR &amp; Privacy Compliance</h2>
+<p class="text-on-surface-variant flex items-center gap-2">
+<span class="font-mono text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded uppercase tracking-tighter">Status: Compliant</span>
+                    Manage data protection policies, cookie consents, and retention rules.
+                </p>
+</div>
+<!-- Bento Grid Layout -->
+<div class="grid grid-cols-12 gap-6">
+<!-- Cookie Consent Form (Left Column - 7/12) -->
+<div class="col-span-12 lg:col-span-7 flex flex-col gap-6">
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">cookie</span>
+<h3 class="text-xl font-bold tracking-tight">Cookie Consent Management</h3>
+</div>
+<div class="space-y-6">
+<!-- Toggle Row -->
+<div class="flex items-center justify-between p-4 rounded-xl bg-surface-container-low transition-colors hover:bg-surface-container">
+<div>
+<p class="font-semibold text-on-surface">Enable Consent Banner</p>
+<p class="text-sm text-on-surface-variant">Display the legal notice to all first-time visitors.</p>
+</div>
+<label class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<!-- Banner Text Editor -->
+<div>
+<label class="block text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Banner Message Content</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/30 p-4 text-sm resize-none" placeholder="Enter your cookie consent text here..." rows="4">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. Learn more in our Privacy Policy.</textarea>
+</div>
+<!-- Policy Link -->
+<div>
+<label class="block text-xs font-mono uppercase tracking-widest text-on-surface-variant mb-2 ml-1">Privacy Policy URL</label>
+<div class="relative">
+<span class="absolute inset-y-0 left-0 pl-4 flex items-center text-slate-400">
+<span class="material-symbols-outlined text-sm">link</span>
+</span>
+<input class="w-full pl-11 bg-surface-container-low border-none rounded-xl focus:ring-2 focus:ring-primary/30 h-12 text-sm" type="text" value="https://webcraft.ai/legal/privacy-policy"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Retention Section -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex items-center gap-3 mb-6">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_delete</span>
+<h3 class="text-xl font-bold tracking-tight">Data Retention &amp; Pruning</h3>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="p-4 rounded-xl bg-surface-container-low">
+<label class="block text-[10px] font-mono uppercase tracking-widest text-on-surface-variant mb-1">Log Retention</label>
+<select class="w-full bg-transparent border-none p-0 text-sm font-semibold focus:ring-0">
+<option>30 Days</option>
+<option selected="">90 Days</option>
+<option>180 Days</option>
+<option>1 Year</option>
+</select>
+</div>
+<div class="p-4 rounded-xl bg-surface-container-low">
+<label class="block text-[10px] font-mono uppercase tracking-widest text-on-surface-variant mb-1">Inactivity Deletion</label>
+<select class="w-full bg-transparent border-none p-0 text-sm font-semibold focus:ring-0">
+<option>Disabled</option>
+<option>6 Months</option>
+<option selected="">12 Months</option>
+<option>2 Years</option>
+</select>
+</div>
+</div>
+<div class="mt-6 p-4 rounded-xl border border-dashed border-outline-variant flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-amber-500">warning</span>
+<div>
+<p class="text-xs font-bold uppercase tracking-wide">Manual Data Pruning</p>
+<p class="text-[11px] text-on-surface-variant">Irreversibly delete all orphaned metadata from storage.</p>
+</div>
+</div>
+<button class="bg-white text-rose-600 border border-rose-100 px-4 py-2 rounded-lg text-xs font-bold hover:bg-rose-50 transition-colors">
+                                Execute Pruning
+                            </button>
+</div>
+</section>
+</div>
+<!-- Right Column (5/12) - Secondary Settings & Summary -->
+<div class="col-span-12 lg:col-span-5 flex flex-col gap-6">
+<!-- Preview Card -->
+<div class="bg-inverse-surface rounded-2xl p-6 text-white shadow-xl relative overflow-hidden group">
+<div class="absolute -top-12 -right-12 w-48 h-48 bg-primary/20 rounded-full blur-3xl group-hover:bg-primary/30 transition-all duration-500"></div>
+<h4 class="text-sm font-mono uppercase tracking-widest text-slate-400 mb-6 flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+                            Live Banner Preview
+                        </h4>
+<div class="bg-white/10 backdrop-blur-md rounded-xl p-4 border border-white/10">
+<p class="text-sm mb-4 leading-relaxed">We use cookies to enhance your experience. By continuing to visit this site you agree to our use of cookies. Learn more in our <span class="text-primary-fixed-dim underline decoration-primary-fixed-dim/40 underline-offset-4">Privacy Policy</span>.</p>
+<div class="flex gap-2">
+<button class="flex-1 bg-primary text-white text-xs font-bold py-2 rounded-md">Accept All</button>
+<button class="flex-1 bg-white/10 hover:bg-white/20 text-xs font-bold py-2 rounded-md">Settings</button>
+</div>
+</div>
+</div>
+<!-- Toggle Grid -->
+<section class="bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<h3 class="text-sm font-mono uppercase tracking-widest text-on-surface-variant mb-6">Granular Consents</h3>
+<div class="space-y-4">
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Necessary Cookies</span>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-bold rounded">ALWAYS ON</span>
+</div>
+<div class="h-px bg-slate-50"></div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Analytical Data</span>
+<label class="relative inline-flex items-center cursor-pointer scale-90">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+<div class="h-px bg-slate-50"></div>
+<div class="flex items-center justify-between">
+<span class="text-sm font-medium">Marketing &amp; Tracking</span>
+<label class="relative inline-flex items-center cursor-pointer scale-90">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</label>
+</div>
+</div>
+</section>
+<!-- Summary Stats Card -->
+<div class="bg-primary/5 rounded-2xl p-6 border border-primary/10">
+<div class="flex flex-col gap-4">
+<div class="flex items-end justify-between">
+<div>
+<p class="text-[10px] font-mono text-primary uppercase tracking-widest">Active Consents</p>
+<p class="text-3xl font-black text-primary">12,482</p>
+</div>
+<div class="text-right">
+<p class="text-[10px] font-mono text-emerald-600 uppercase tracking-widest">Opt-in Rate</p>
+<p class="text-xl font-bold text-emerald-600">84.2%</p>
+</div>
+</div>
+<!-- Mini Progress Bar -->
+<div class="w-full bg-primary/10 h-1.5 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full" style="width: 84%;"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Global Actions -->
+<div class="mt-12 flex justify-end gap-4">
+<button class="px-6 py-3 text-slate-500 font-bold hover:bg-slate-100 rounded-xl transition-colors">Discard Changes</button>
+<button class="px-8 py-3 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">Save System Policies</button>
+</div>
+</div>
+</main>
+<!-- FAB (Suppressed as per rules for Settings page) -->
+</body></html>

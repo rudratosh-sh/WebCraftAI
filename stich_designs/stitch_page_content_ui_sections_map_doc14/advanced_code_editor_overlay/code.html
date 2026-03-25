@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "outline": "#7b7487",
+              "tertiary-container": "#a15100",
+              "primary-fixed-dim": "#d2bbff",
+              "error-container": "#ffdad6",
+              "secondary-container": "#c4a7ff",
+              "on-tertiary": "#ffffff",
+              "surface": "#f9f9ff",
+              "on-secondary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "surface-container-highest": "#dce2f3",
+              "surface-container-low": "#f0f3ff",
+              "on-surface-variant": "#4a4455",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-variant": "#dce2f3",
+              "outline-variant": "#ccc3d8",
+              "secondary-fixed": "#eaddff",
+              "on-primary-container": "#ede0ff",
+              "inverse-surface": "#2a313d",
+              "inverse-primary": "#d2bbff",
+              "primary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-surface": "#151c27",
+              "inverse-on-surface": "#ebf1ff",
+              "primary": "#630ed4",
+              "surface-tint": "#732ee4",
+              "on-tertiary-container": "#ffe0cd",
+              "on-primary-fixed": "#25005a",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-high": "#e2e8f8",
+              "on-background": "#151c27",
+              "on-secondary-fixed": "#25005a",
+              "background": "#f9f9ff",
+              "primary-container": "#7c3aed",
+              "on-error-container": "#93000a",
+              "surface-container": "#e7eefe",
+              "tertiary": "#7d3d00",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-container": "#523787",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700",
+              "surface-dim": "#d3daea"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            line-height: 1;
+            text-transform: none;
+            letter-spacing: normal;
+            word-wrap: normal;
+            white-space: nowrap;
+            direction: ltr;
+        }
+        .code-syntax-keyword { color: #d32f2f; }
+        .code-syntax-string { color: #2e7d32; }
+        .code-syntax-function { color: #630ed4; }
+        .code-syntax-comment { color: #7b7487; font-style: italic; }
+        .code-syntax-attr { color: #7d3d00; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface antialiased overflow-hidden">
+<!-- TopNavBar Implementation from JSON -->
+<header class="fixed top-0 w-full z-50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-slate-900 dark:text-white">WebCraft AI</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-violet-600 dark:text-violet-400 border-b-2 border-violet-600 pb-1 font-sans text-sm font-medium tracking-tight" href="#">Editor</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors font-sans text-sm font-medium tracking-tight" href="#">Deployments</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors font-sans text-sm font-medium tracking-tight" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors font-sans text-sm font-medium tracking-tight" href="#">Billing</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-lg active:scale-95 transition-all duration-200">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile avatar" data-alt="User profile avatar with friendly face" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIhzwHHEm58nVl0pzLod0YoBuCEQqqT8wYywOtkHcy0HgU2F0du71De1FXxfUHX-yFNnwE-J4fINWTQVS1n08EIYLDD2z3sETvWH68ZDU_nlBB5BExwQpx6mf6KucFh4Dv0cu2Mefv29dWvJY9G1M-56Q5916jKle2mvw-zsfvu_dEf2d74UPRQKrxccE8d61Hr8WLvwgxx3cm-ezx8ZfdO7V3C-P-mO2WNmM83q9vVzM1MS0DE7dycY6l_hoTUugpHvh5hDMJg00"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100 dark:bg-slate-800 h-[1px]"></div>
+</header>
+<!-- Modal Backdrop -->
+<main class="relative min-h-screen pt-16 flex items-center justify-center p-6 bg-surface-container-low">
+<!-- Editor Canvas Placeholder (Background) -->
+<div class="absolute inset-0 opacity-20 pointer-events-none p-12 overflow-hidden">
+<div class="grid grid-cols-12 gap-6 h-full">
+<div class="col-span-8 bg-surface-container-highest rounded-2xl"></div>
+<div class="col-span-4 space-y-6">
+<div class="h-64 bg-surface-container-highest rounded-2xl"></div>
+<div class="h-full bg-surface-container-highest rounded-2xl"></div>
+</div>
+</div>
+</div>
+<!-- Advanced Code Editor Overlay -->
+<div class="relative w-full max-w-6xl h-[870px] glass-panel rounded-2xl shadow-2xl flex flex-col overflow-hidden border border-outline-variant/15">
+<!-- Editor Header -->
+<div class="h-14 flex items-center justify-between px-6 bg-surface-container-lowest/50">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2 px-3 py-1 bg-primary/10 rounded-lg">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">code</span>
+<span class="font-mono text-xs font-bold text-primary tracking-tight">MainHero.tsx</span>
+</div>
+<span class="font-mono text-[10px] text-outline px-2 py-0.5 border border-outline-variant/30 rounded uppercase tracking-widest">Modified</span>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex items-center gap-1 bg-surface-container-high p-1 rounded-lg">
+<button class="px-4 py-1.5 text-xs font-bold text-primary bg-surface-container-lowest rounded-md shadow-sm">Code</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:bg-surface-container-highest rounded-md transition-colors">Diff</button>
+</div>
+<div class="w-[1px] h-6 bg-outline-variant/30 mx-2"></div>
+<button class="flex items-center gap-2 bg-primary text-on-primary px-5 py-2 rounded-xl text-sm font-bold shadow-lg shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+                        Apply Changes
+                    </button>
+<button class="p-2 text-on-surface-variant hover:bg-error-container hover:text-on-error-container rounded-lg transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+</div>
+<div class="flex-1 flex overflow-hidden">
+<!-- Side Toolbar -->
+<div class="w-14 bg-surface-container-low/50 flex flex-col items-center py-4 gap-6">
+<button class="text-primary" title="Search"><span class="material-symbols-outlined">search</span></button>
+<button class="text-outline hover:text-primary transition-colors" title="Git History"><span class="material-symbols-outlined">history</span></button>
+<button class="text-outline hover:text-primary transition-colors" title="Extensions"><span class="material-symbols-outlined">extension</span></button>
+<div class="mt-auto flex flex-col items-center gap-4">
+<button class="text-outline hover:text-primary transition-colors" title="Settings"><span class="material-symbols-outlined">settings_suggest</span></button>
+</div>
+</div>
+<!-- Code Content -->
+<div class="flex-1 flex flex-col overflow-hidden bg-surface-container-lowest">
+<!-- Line Number and Content Wrapper -->
+<div class="flex-1 flex overflow-auto font-mono text-sm leading-6 selection:bg-primary/20">
+<!-- Line Numbers -->
+<div class="w-12 bg-surface-container-low/30 text-right pr-4 py-6 text-outline/40 select-none">
+                            1<br/>2<br/>3<br/>4<br/>5<br/>6<br/>7<br/>8<br/>9<br/>10<br/>11<br/>12<br/>13<br/>14<br/>15<br/>16<br/>17<br/>18<br/>19<br/>20<br/>21<br/>22<br/>23<br/>24<br/>25
+                        </div>
+<!-- Syntax Content -->
+<div class="flex-1 py-6 px-4 whitespace-pre">
+<span class="code-syntax-keyword">import</span> React <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'react'</span>;
+<span class="code-syntax-keyword">import</span> { Button } <span class="code-syntax-keyword">from</span> <span class="code-syntax-string">'@/components/ui/button'</span>;
+
+<span class="code-syntax-comment">// @component MainHero</span>
+<span class="code-syntax-keyword">export const</span> <span class="code-syntax-function">MainHero</span> = () =&gt; {
+  <span class="code-syntax-keyword">return</span> (
+    &lt;<span class="code-syntax-keyword">section</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"relative overflow-hidden bg-surface"</span>&gt;
+      &lt;<span class="code-syntax-keyword">div</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"max-w-7xl mx-auto px-6 py-24"</span>&gt;
+        &lt;<span class="code-syntax-keyword">h1</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"text-6xl font-black tracking-tighter"</span>&gt;
+          Precision Meets &lt;<span class="code-syntax-keyword">span</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"text-primary"</span>&gt;Intuition&lt;/<span class="code-syntax-keyword">span</span>&gt;
+        &lt;/<span class="code-syntax-keyword">h1</span>&gt;
+        
+        &lt;<span class="code-syntax-keyword">p</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"mt-6 text-xl text-on-surface-variant max-w-2xl"</span>&gt;
+          Experience the living blueprint of AI-driven development.
+          Our editor bridges the gap between raw code and visual perfection.
+        &lt;/<span class="code-syntax-keyword">p</span>&gt;
+
+        &lt;<span class="code-syntax-keyword">div</span> <span class="code-syntax-attr">className</span>=<span class="code-syntax-string">"mt-10 flex gap-4"</span>&gt;
+          &lt;<span class="code-syntax-keyword">Button</span> <span class="code-syntax-attr">variant</span>=<span class="code-syntax-string">"primary"</span> <span class="code-syntax-attr">size</span>=<span class="code-syntax-string">"lg"</span>&gt;
+            Get Started
+          &lt;/<span class="code-syntax-keyword">Button</span>&gt;
+          &lt;<span class="code-syntax-keyword">Button</span> <span class="code-syntax-attr">variant</span>=<span class="code-syntax-string">"outline"</span>&gt;View Docs&lt;/<span class="code-syntax-keyword">Button</span>&gt;
+        &lt;/<span class="code-syntax-keyword">div</span>&gt;
+      &lt;/<span class="code-syntax-keyword">div</span>&gt;
+    &lt;/<span class="code-syntax-keyword">section</span>&gt;
+  );
+};
+                        </div>
+</div>
+<!-- Editor Footer/Status Bar -->
+<div class="h-8 bg-primary-container text-on-primary-container flex items-center justify-between px-4 font-mono text-[10px] tracking-wide">
+<div class="flex items-center gap-4">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">account_tree</span> master*</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-[12px]">sync</span> sync ready</span>
+</div>
+<div class="flex items-center gap-4">
+<span>Spaces: 2</span>
+<span>UTF-8</span>
+<span>TypeScript JSX</span>
+</div>
+</div>
+</div>
+<!-- Inspector Panel (Right) -->
+<div class="w-72 bg-surface-container-low border-l border-outline-variant/10 flex flex-col">
+<div class="p-4 border-b border-outline-variant/10">
+<span class="font-mono text-[10px] uppercase font-bold text-outline tracking-widest">AI Insights</span>
+</div>
+<div class="flex-1 overflow-auto p-4 space-y-4">
+<!-- AI Suggestion Card -->
+<div class="p-4 bg-surface-container-highest rounded-xl space-y-2">
+<div class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+<span class="text-xs font-bold uppercase tracking-tight">Optimization</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Consider using <code class="font-mono text-primary">framer-motion</code> for the hero headline entry animation.</p>
+<button class="text-xs font-bold text-primary hover:underline">Apply suggestion</button>
+</div>
+<!-- Asset Panel -->
+<div class="space-y-3">
+<span class="text-[10px] uppercase font-bold text-outline tracking-widest block px-1">Active Classes</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="px-2 py-0.5 bg-surface-container-highest rounded-full text-[10px] font-mono border border-outline-variant/30 text-on-surface-variant">bg-surface</span>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded-full text-[10px] font-mono border border-outline-variant/30 text-on-surface-variant">text-6xl</span>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded-full text-[10px] font-mono border border-outline-variant/30 text-on-surface-variant">font-black</span>
+<span class="px-2 py-0.5 bg-surface-container-highest rounded-full text-[10px] font-mono border border-outline-variant/30 text-on-surface-variant">tracking-tighter</span>
+</div>
+</div>
+<!-- Component Preview (Thumbnail) -->
+<div class="space-y-3 pt-4">
+<span class="text-[10px] uppercase font-bold text-outline tracking-widest block px-1">Visual Preview</span>
+<div class="aspect-video bg-white rounded-lg border border-outline-variant/10 flex items-center justify-center p-4 overflow-hidden shadow-inner relative">
+<div class="w-full space-y-2 scale-[0.6]">
+<div class="h-6 w-3/4 bg-primary rounded"></div>
+<div class="h-2 w-full bg-surface-container-highest rounded"></div>
+<div class="h-2 w-5/6 bg-surface-container-highest rounded"></div>
+<div class="flex gap-2 pt-2">
+<div class="h-6 w-12 bg-primary-container rounded"></div>
+<div class="h-6 w-12 border border-outline-variant rounded"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-gradient-to-tr from-primary/5 to-transparent pointer-events-none"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Float Notification -->
+<div class="fixed bottom-10 right-10 flex items-center gap-4 bg-on-surface text-surface px-6 py-3 rounded-2xl shadow-xl animate-bounce-subtle">
+<span class="material-symbols-outlined text-primary-fixed-dim">offline_bolt</span>
+<div class="flex flex-col">
+<span class="text-xs font-bold leading-none">AI Refactoring Active</span>
+<span class="text-[10px] text-surface-container-low/60 uppercase tracking-widest">3 seconds ago</span>
+</div>
+</div>
+</main>
+<style>
+        @keyframes bounce-subtle {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        .animate-bounce-subtle {
+            animation: bounce-subtle 3s ease-in-out infinite;
+        }
+    </style>
+</body></html>

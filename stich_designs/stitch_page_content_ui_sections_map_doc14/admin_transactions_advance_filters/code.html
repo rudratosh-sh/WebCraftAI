@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Transactions | WebCraft AI Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#ebf1ff",
+              "surface-container-highest": "#dce2f3",
+              "secondary": "#6a4fa0",
+              "tertiary-fixed": "#ffdcc6",
+              "surface": "#f9f9ff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "surface-bright": "#f9f9ff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary-container": "#a15100",
+              "surface-tint": "#732ee4",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-fixed-variant": "#523787",
+              "background": "#f9f9ff",
+              "on-surface": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-secondary-container": "#523787",
+              "inverse-primary": "#d2bbff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#151c27",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "tertiary": "#7d3d00",
+              "on-primary-fixed": "#25005a",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "secondary-container": "#c4a7ff",
+              "surface-container-high": "#e2e8f8",
+              "on-surface-variant": "#4a4455",
+              "primary": "#630ed4",
+              "surface-container": "#e7eefe",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#25005a",
+              "surface-variant": "#dce2f3",
+              "on-primary-container": "#ede0ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono-label { font-family: 'JetBrains Mono', monospace; }
+        
+        /* Smooth height transition for filter panel */
+        #filterPanel {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, margin-top 0.4s ease;
+            opacity: 0;
+        }
+        #filterPanel.open {
+            max-height: 1000px; /* Large enough for content */
+            opacity: 1;
+            margin-top: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 border-r border-transparent z-50">
+<div class="flex flex-col gap-1 p-4">
+<div class="px-4 py-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-on-primary font-black shadow-lg">W</div>
+<div>
+<h1 class="font-sans font-black text-violet-600 leading-tight">WebCraft AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-mono">Admin Console</p>
+</div>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">group</span> Users
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">security</span> Roles
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span> Plans
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">autorenew</span> Subscriptions
+            </a>
+<!-- Active Tab: Transactions -->
+<a class="flex items-center gap-3 bg-violet-100 text-violet-700 rounded-lg px-4 py-2.5 font-bold shadow-sm font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Transactions
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">construction</span> Builders
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">cloud_done</span> Providers
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span> Templates
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">event_note</span> Logs
+            </a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">extension</span> Plugins
+            </a>
+</nav>
+<div class="mt-8 px-4">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 shadow-md hover:opacity-90 transition-opacity active:scale-95">
+<span class="material-symbols-outlined text-sm">add</span> New Project
+            </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 flex-1 flex flex-col min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="w-full sticky top-0 z-40 bg-white/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-lg">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100/50 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 w-64" placeholder="Search transactions..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface leading-none">Admin User</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase tracking-tighter">Super Admin</p>
+</div>
+<img class="w-9 h-9 rounded-full object-cover ring-2 ring-primary/10" data-alt="Admin profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDCVQ3VyDuDIp1PBCZTRVK2Q8MLP3U_-ub0DHrBA95wQJ9gQFi_RqP0nO8NxYEINl_kMDHtznN0orZYlk_sElRpc-UUUy7Mya85WNT8VpYG5g9dQGEEIHmu_jrslG2-pcz6j5Rjp9CU1UVlg_IxIaiUwje0C0X_rA8LsxcgbN5HfULeuquG1-61xqmwSPbN5V_-BFhHEWMKOzC926rTqtPUCz6b5fUuY3BrlJdMnvjo0pT99TFtYnTKOOdykofbXtH8XxwGzaOhAw"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Canvas -->
+<div class="p-8 flex-1">
+<div class="max-w-7xl mx-auto space-y-8">
+<!-- Page Header + Filter Bar -->
+<div class="flex flex-col gap-0">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-3xl font-black tracking-tight text-on-surface">Transactions</h2>
+<p class="text-slate-500 font-mono text-xs uppercase tracking-widest mt-1">Module 1.3.5 / Revenue Ledger</p>
+</div>
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-surface-container-high text-on-surface-variant rounded-xl text-sm font-semibold flex items-center gap-2 hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-lg">download</span> Export CSV
+                        </button>
+<button class="px-4 py-2 bg-primary text-on-primary rounded-xl text-sm font-semibold flex items-center gap-2 shadow-lg shadow-primary/20 hover:opacity-90 transition-opacity" id="toggleFilters">
+<span class="material-symbols-outlined text-lg">filter_alt</span> Advanced Filters
+                        </button>
+</div>
+</div>
+<!-- Advanced Filter Panel (Sliding Down) -->
+<div class="bg-white border border-slate-100 rounded-2xl shadow-xl p-8" id="filterPanel">
+<div class="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-8">
+<!-- Date Range -->
+<div class="space-y-2 relative group" id="dateRangePickerContainer">
+<label class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Date Range</label>
+<div class="flex flex-col gap-2">
+<div class="relative cursor-pointer" id="dateInputTrigger">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-sm">calendar_today</span>
+<input class="w-full pl-9 pr-4 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-primary/20 focus:border-primary/40 cursor-pointer pointer-events-none" id="dateRangeValue" placeholder="Start Date - End Date" readonly="" type="text" value="Oct 01, 2023 - Oct 31, 2023"/>
+</div>
+</div>
+<!-- Premium Dual-Pane Date Range Picker Popup -->
+<div class="absolute top-full left-0 mt-2 z-50 bg-white border border-slate-200 shadow-2xl rounded-2xl flex overflow-hidden hidden transition-all duration-300 opacity-0 scale-95 origin-top-left" id="datePickerPopup">
+<!-- Sidebar Presets -->
+<div class="w-40 border-r border-slate-100 bg-slate-50/50 p-3 flex flex-col gap-1">
+<button class="text-left px-3 py-2 text-[11px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-600 rounded-lg transition-colors">Today</button>
+<button class="text-left px-3 py-2 text-[11px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-600 rounded-lg transition-colors">Yesterday</button>
+<button class="text-left px-3 py-2 text-[11px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-600 rounded-lg transition-colors">Last 7 Days</button>
+<button class="text-left px-3 py-2 text-[11px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-600 rounded-lg transition-colors">Last 30 Days</button>
+<button class="text-left px-3 py-2 text-[11px] font-bold bg-violet-100 text-violet-700 rounded-lg transition-colors">This Month</button>
+<button class="text-left px-3 py-2 text-[11px] font-bold text-slate-600 hover:bg-violet-50 hover:text-violet-600 rounded-lg transition-colors">Custom Range</button>
+</div>
+<div class="p-6 flex gap-8">
+<!-- Month 1: October -->
+<div class="w-64">
+<div class="flex items-center justify-between mb-4">
+<button class="p-1 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<h4 class="text-xs font-black uppercase tracking-widest">October 2023</h4>
+<div class="w-6"></div>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<span class="text-[10px] font-mono text-slate-400">Su</span>
+<span class="text-[10px] font-mono text-slate-400">Mo</span>
+<span class="text-[10px] font-mono text-slate-400">Tu</span>
+<span class="text-[10px] font-mono text-slate-400">We</span>
+<span class="text-[10px] font-mono text-slate-400">Th</span>
+<span class="text-[10px] font-mono text-slate-400">Fr</span>
+<span class="text-[10px] font-mono text-slate-400">Sa</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg text-slate-300 pointer-events-none">24</button>
+<!-- ... simple representation of dates ... -->
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg bg-violet-600 text-white shadow-md shadow-violet-200">1</button>
+<div class="col-span-6 bg-violet-50 flex">
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">2</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">3</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">4</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">5</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">6</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-violet-200">7</button>
+</div>
+<div class="col-span-7 bg-violet-50 flex justify-around">
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">8</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">9</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">10</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">11</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">12</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">13</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">14</button>
+</div>
+<div class="col-span-7 bg-violet-50 flex justify-around">
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">15</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">16</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">17</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">18</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">19</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">20</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">21</button>
+</div>
+<div class="col-span-7 bg-violet-50 flex justify-around">
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">22</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">23</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">24</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">25</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">26</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">27</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">28</button>
+</div>
+<div class="col-span-3 bg-violet-50 flex">
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">29</button>
+<button class="h-8 w-8 text-[11px] font-bold hover:bg-violet-200">30</button>
+<button class="h-8 w-8 text-[11px] font-bold bg-violet-600 text-white rounded-lg shadow-md shadow-violet-200">31</button>
+</div>
+</div>
+</div>
+<!-- Month 2: November -->
+<div class="w-64">
+<div class="flex items-center justify-between mb-4">
+<div class="w-6"></div>
+<h4 class="text-xs font-black uppercase tracking-widest text-slate-400">November 2023</h4>
+<button class="p-1 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+<div class="grid grid-cols-7 gap-1 text-center mb-2">
+<span class="text-[10px] font-mono text-slate-400">Su</span>
+<span class="text-[10px] font-mono text-slate-400">Mo</span>
+<span class="text-[10px] font-mono text-slate-400">Tu</span>
+<span class="text-[10px] font-mono text-slate-400">We</span>
+<span class="text-[10px] font-mono text-slate-400">Th</span>
+<span class="text-[10px] font-mono text-slate-400">Fr</span>
+<span class="text-[10px] font-mono text-slate-400">Sa</span>
+</div>
+<div class="grid grid-cols-7 gap-1">
+<div class="col-span-3"></div>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">1</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">2</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">3</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">4</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">5</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">6</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">7</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">8</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">9</button>
+<button class="h-8 w-8 text-[11px] font-bold rounded-lg hover:bg-slate-100">10</button>
+<!-- ... simple representation ... -->
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Amount Range -->
+<div class="space-y-2">
+<label class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Amount Range ($)</label>
+<div class="flex items-center gap-2">
+<input class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-primary/20" placeholder="Min" type="number"/>
+<span class="text-slate-300">—</span>
+<input class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs focus:ring-2 focus:ring-primary/20" placeholder="Max" type="number"/>
+</div>
+</div>
+<!-- Payment Gateway -->
+<div class="space-y-2">
+<label class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Payment Gateway</label>
+<select class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-lg text-xs text-on-surface-variant focus:ring-2 focus:ring-primary/20">
+<option>All Gateways</option>
+<option>Stripe</option>
+<option>PayPal</option>
+<option>Bank Transfer</option>
+<option>Apple Pay</option>
+</select>
+</div>
+<!-- User Plan -->
+<div class="space-y-2">
+<label class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">User Plan</label>
+<div class="flex flex-wrap gap-x-4 gap-y-2 pt-1">
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-xs text-slate-600">Enterprise</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-xs text-slate-600">Professional</span>
+</label>
+<label class="flex items-center gap-2 cursor-pointer">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary/20" type="checkbox"/>
+<span class="text-xs text-slate-600">Early Stage</span>
+</label>
+</div>
+</div>
+<!-- Status Multi-select -->
+<div class="md:col-span-3 lg:col-span-4 space-y-3">
+<label class="text-[10px] font-mono uppercase tracking-widest text-slate-500 font-bold">Transaction Status</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-1.5 rounded-full text-xs font-bold border border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100 transition-colors">Succeeded</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold border border-amber-200 bg-amber-50 text-amber-700 hover:bg-amber-100 transition-colors">Pending</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold border border-rose-200 bg-rose-50 text-rose-700 hover:bg-rose-100 transition-colors">Failed</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-500 hover:border-slate-300 transition-colors">Refunded</button>
+<button class="px-4 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-white text-slate-500 hover:border-slate-300 transition-colors">Disputed</button>
+</div>
+</div>
+</div>
+<!-- Filter Actions -->
+<div class="flex items-center justify-between pt-8 mt-8 border-t border-slate-100">
+<button class="text-xs font-bold text-slate-400 hover:text-rose-500 transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">restart_alt</span> Reset All Filters
+                        </button>
+<div class="flex gap-3">
+<button class="px-6 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-50 transition-colors" onclick="document.getElementById('filterPanel').classList.remove('open')">Cancel</button>
+<button class="px-8 py-2 bg-primary text-on-primary rounded-xl text-xs font-bold shadow-lg shadow-primary/25 hover:opacity-90 transition-all active:scale-95">Apply Filters</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Pending Bank Transfers Banner -->
+<div class="bg-amber-50 border-l-4 border-amber-400 p-6 rounded-xl flex items-center justify-between gap-6 shadow-sm">
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center text-amber-700">
+<span class="material-symbols-outlined text-2xl" style="font-variation-settings: 'FILL' 1;">account_balance</span>
+</div>
+<div>
+<h3 class="font-bold text-amber-900 leading-tight">Pending Bank Transfers</h3>
+<p class="text-sm text-amber-800 opacity-80">There are 3 wire transfers awaiting manual verification and approval.</p>
+</div>
+</div>
+<button class="bg-amber-900 text-white px-5 py-2 rounded-lg text-sm font-bold hover:bg-amber-950 transition-colors">
+                    Review Now
+                </button>
+</div>
+<!-- Stats Overview -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Monthly Revenue</p>
+<h4 class="text-2xl font-black text-on-surface">$42,890.00</h4>
+<div class="mt-2 flex items-center gap-1 text-emerald-600 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">trending_up</span> +12% vs last month
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Total Volume</p>
+<h4 class="text-2xl font-black text-on-surface">1,204</h4>
+<div class="mt-2 flex items-center gap-1 text-slate-500 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">sync</span> Processing normal
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Success Rate</p>
+<h4 class="text-2xl font-black text-on-surface">99.2%</h4>
+<div class="mt-2 flex items-center gap-1 text-emerald-600 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">check_circle</span> Optimized
+                    </div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-500 mb-2">Failed Charges</p>
+<h4 class="text-2xl font-black text-rose-600">8</h4>
+<div class="mt-2 flex items-center gap-1 text-rose-600 text-xs font-bold">
+<span class="material-symbols-outlined text-sm">warning</span> Action required
+                    </div>
+</div>
+</div>
+<!-- DataTable Section -->
+<div class="bg-white rounded-[2rem] shadow-sm overflow-hidden border border-slate-100/50">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-slate-50/50">
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">User</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Reference</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Description</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Gateway</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Amount</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 text-center">Status</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500">Date</th>
+<th class="px-6 py-5 text-[10px] font-mono uppercase tracking-[0.2em] text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100/50">
+<!-- Row 1: Pending Bank Transfer -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDEeWLP0wYDRYj972S4TFOyJgUneHZS_xe5pD2us8zTZBaN3Ht9qO8OzCph9PHvNugkKI0VEbSA1RtHsGNmO48mCqe9QXGxmIwLk1kXAWn7aPa4N8V62opGfBKm_4BVmwr9w-DJ5t-bY2Sj-leFR2kvUajhdMIOnaefs4KMjKH2hDpoCSzfqjtSvLWZMhIEhwwwIh5dErx8xIi929nbjCjdKhzyQo39L7j7lPeFQyIs_HJ7l-xdVaszUlDqGB9Sm7x1P6ctyr1hCgQ"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Marcus Holloway</p>
+<p class="text-[10px] text-slate-400">marcus.h@example.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tighter">TRX-99421-BT</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface-variant line-clamp-1">Enterprise Annual - 50 Seats</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+<span class="material-symbols-outlined text-lg">account_balance</span>
+                                        Bank Transfer
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-black text-on-surface">$12,400.00</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-amber-100 text-amber-700">Pending</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-slate-500 font-mono">Oct 24, 2023</p>
+</td>
+<td class="px-6 py-4 text-right">
+<div class="flex justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="w-8 h-8 bg-emerald-100 text-emerald-700 rounded-lg flex items-center justify-center hover:bg-emerald-200 transition-colors" title="Approve">
+<span class="material-symbols-outlined text-lg">check</span>
+</button>
+<button class="w-8 h-8 bg-rose-100 text-rose-700 rounded-lg flex items-center justify-center hover:bg-rose-200 transition-colors" title="Reject">
+<span class="material-symbols-outlined text-lg">close</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2: Success -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDySiXkCzSuq7rI53pwllriioTYw32tT1bSoGBsQOxbdHSK3djOahUEhJfph4ZsBPNwAyH3m5K7ai8PPYtAforLOOOgmugeaVjsU3WJXSpzOZ43-JTxyLyL7oQOoIgiHw5HSSpNYNdOMJBiEh6zPQSXZrPGgx0xzH6PoKXnG-mdvveVcGgzssvHbZe1-NxDxyLBGGcCJl7v-fUmo2fOvxDzPyKXnl0UzZa9q8cxRwoJAFcR5SKPORMqB50I9wIQm-G3-_4DGvqzC_w"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Chen</p>
+<p class="text-[10px] text-slate-400">s.chen@design.co</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tighter">TRX-88210-ST</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface-variant line-clamp-1">Pro Monthly Subscription</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+<span class="material-symbols-outlined text-lg">credit_card</span>
+                                        Stripe
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-black text-on-surface">$49.00</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700">Successful</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-slate-500 font-mono">Oct 23, 2023</p>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: Success -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB13CPLCF8pIcH4OnGzdRniAi78oXazurbR2ZNv3zEtXqlXkrWlcr2AcIYgjnBJwTPoZYMtR9H_MDelY-RKNyBxB0NFsLQm-3F7pRvjenwdkDbQpj48gnLibiuARCwbEB6ypOJYukgguAWLaGP6EmLHXI4S7XNs50S2IxLEJdCozXjasv4RJ_ZkQo2Yp-k8MIXSuZtvpC_XM6wqRotYl4amSHs_Gk7NO-2DcvIZ7_Wm24sA_YPg5p8QK7OYoMCplFUpzH98O5LaW64"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">David Miller</p>
+<p class="text-[10px] text-slate-400">david@millertank.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tighter">TRX-88194-PP</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface-variant line-clamp-1">Custom Add-on: AI Credits</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+<span class="material-symbols-outlined text-lg">payments</span>
+                                        PayPal
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-black text-on-surface">$299.00</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-emerald-100 text-emerald-700">Successful</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-slate-500 font-mono">Oct 23, 2023</p>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Failed -->
+<tr class="hover:bg-slate-50/80 transition-colors group">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="Customer avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3gzAvxZtEKjxMvCWHFxjiD-XRd2O8bZQ5Xu9oFal3g0Gihwc3VEIwjz-_0fKPpe3up50panYl8EI_7zApzsk-dl6GfuJONSxbmo_3Hc5ZXmTvnA3P3rgwcjhkHDCbGdLHKjEz-pP7_-zrVO1NU336RGcTgo8Siow8jfLDRs2OGiF0qBQG7Jzx7pTr3JHljHYyufKzGsXu_kgEsI6p_xPAnztqZGFtTMpwwdd9o384fsSCAFGQHrSgVsZwuJJupYx_1EAVA478tEg"/>
+</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Elena Rodriguez</p>
+<p class="text-[10px] text-slate-400">elena.r@fintech.es</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs text-primary font-medium tracking-tighter">TRX-88052-ST</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-sm text-on-surface-variant line-clamp-1">Pro Annual Renewal</p>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2 text-xs font-medium text-slate-600">
+<span class="material-symbols-outlined text-lg">credit_card</span>
+                                        Stripe
+                                    </div>
+</td>
+<td class="px-6 py-4">
+<span class="text-sm font-black text-on-surface">$490.00</span>
+</td>
+<td class="px-6 py-4 text-center">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-rose-100 text-rose-700">Failed</span>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-slate-500 font-mono">Oct 22, 2023</p>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-6 bg-slate-50/30 flex items-center justify-between border-t border-slate-100/50">
+<p class="text-xs font-mono text-slate-500">Showing 1 to 10 of 1,204 transactions</p>
+<div class="flex items-center gap-2">
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">chevron_left</span>
+</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-primary text-on-primary font-bold text-xs shadow-sm">1</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-all">2</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-all">3</button>
+<span class="text-slate-400 px-1 font-bold">...</span>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 font-bold text-xs hover:bg-slate-50 transition-all">121</button>
+<button class="w-9 h-9 flex items-center justify-center rounded-lg bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-lg">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Footer Log Section -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container-low p-6 rounded-2xl">
+<h5 class="text-sm font-black mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">history</span> Recent Activity
+                    </h5>
+<ul class="space-y-4">
+<li class="flex items-start gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-2"></div>
+<div>
+<p class="text-xs font-bold">Payout processing initiated</p>
+<p class="text-[10px] text-slate-500 font-mono">15 minutes ago</p>
+</div>
+</li>
+<li class="flex items-start gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-violet-500 mt-2"></div>
+<div>
+<p class="text-xs font-bold">System automatic reconciliation complete</p>
+<p class="text-[10px] text-slate-500 font-mono">1 hour ago</p>
+</div>
+</li>
+</ul>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl relative overflow-hidden group">
+<div class="relative z-10">
+<h5 class="text-sm font-black mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-xl">support_agent</span> Need Assistance?
+                        </h5>
+<p class="text-xs text-slate-600 mb-4 max-w-xs leading-relaxed">For complex reconciliation issues or large-scale transaction reversals, contact the finance support team.</p>
+<button class="text-xs font-bold text-primary flex items-center gap-1 group-hover:gap-2 transition-all">
+                            Open Finance Dashboard <span class="material-symbols-outlined text-sm">arrow_forward</span>
+</button>
+</div>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-8xl text-primary/5 select-none" style="font-variation-settings: 'wght' 700;">account_balance_wallet</span>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    const toggleBtn = document.getElementById('toggleFilters');
+    const panel = document.getElementById('filterPanel');
+
+    toggleBtn.addEventListener('click', () => {
+        panel.classList.toggle('open');
+        // Toggle active style for button
+        if(panel.classList.contains('open')) {
+            toggleBtn.classList.add('ring-2', 'ring-primary/40');
+        } else {
+            toggleBtn.classList.remove('ring-2', 'ring-primary/40');
+        }
+    });
+
+    // Close panel when clicking Apply or Cancel (mock behavior)
+    panel.addEventListener('click', (e) => {
+        if(e.target.innerText === 'Apply Filters' || e.target.innerText === 'Cancel') {
+            panel.classList.remove('open');
+            toggleBtn.classList.remove('ring-2', 'ring-primary/40');
+        }
+    });
+</script>
+<script>
+  (function() {
+    const trigger = document.getElementById('dateInputTrigger');
+    const popup = document.getElementById('datePickerPopup');
+
+    trigger.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const isHidden = popup.classList.contains('hidden');
+      if (isHidden) {
+        popup.classList.remove('hidden');
+        setTimeout(() => {
+          popup.classList.remove('opacity-0', 'scale-95');
+          popup.classList.add('opacity-100', 'scale-100');
+        }, 10);
+      } else {
+        closePopup();
+      }
+    });
+
+    function closePopup() {
+      popup.classList.add('opacity-0', 'scale-95');
+      popup.classList.remove('opacity-100', 'scale-100');
+      setTimeout(() => {
+        popup.classList.add('hidden');
+      }, 300);
+    }
+
+    document.addEventListener('click', (e) => {
+      if (!popup.contains(e.target) && e.target !== trigger) {
+        closePopup();
+      }
+    });
+  })();
+</script></body></html>

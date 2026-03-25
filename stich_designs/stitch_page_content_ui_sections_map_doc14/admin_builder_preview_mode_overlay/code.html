@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft Lumina - Preview Mode</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-container": "#a15100",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "outline": "#7b7487",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "secondary-container": "#c4a7ff",
+                        "on-secondary-fixed-variant": "#523787",
+                        "surface-container-highest": "#dce2f3",
+                        "surface": "#f9f9ff",
+                        "on-secondary": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-container-low": "#f0f3ff",
+                        "on-surface-variant": "#4a4455",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-container": "#ede0ff",
+                        "surface-variant": "#dce2f3",
+                        "outline-variant": "#ccc3d8",
+                        "inverse-surface": "#2a313d",
+                        "inverse-primary": "#d2bbff",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "secondary": "#6a4fa0",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-surface": "#151c27",
+                        "inverse-on-surface": "#ebf1ff",
+                        "primary": "#630ed4",
+                        "surface-tint": "#732ee4",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-primary-fixed": "#25005a",
+                        "on-secondary-fixed": "#25005a",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "primary-container": "#7c3aed",
+                        "on-error-container": "#93000a",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-container": "#523787",
+                        "tertiary": "#7d3d00",
+                        "surface-dim": "#d3daea",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#713700"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .preview-canvas-shadow {
+            box-shadow: 0 20px 50px -12px rgba(99, 14, 212, 0.15);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-hidden">
+<!-- TopAppBar Execution -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WebCraft Lumina</span>
+<nav class="hidden md:flex items-center gap-6 font-sans Inter antialiased text-sm font-medium">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Templates</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<!-- Preview Controls (Responsive Toggle) -->
+<div class="absolute left-1/2 -translate-x-1/2 flex items-center bg-surface-container-low p-1 rounded-full border border-outline-variant/20">
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-full bg-surface-container-lowest text-primary shadow-sm transition-all duration-300">
+<span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+<span class="text-xs font-label uppercase tracking-widest font-bold">Desktop</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all duration-300">
+<span class="material-symbols-outlined text-[18px]">tablet_mac</span>
+<span class="text-xs font-label uppercase tracking-widest">Tablet</span>
+</button>
+<button class="flex items-center gap-2 px-4 py-1.5 rounded-full text-on-surface-variant hover:bg-surface-container-high transition-all duration-300">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+<span class="text-xs font-label uppercase tracking-widest">Mobile</span>
+</button>
+</div>
+<div class="flex items-center gap-4">
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface-container-high text-on-surface-variant hover:bg-surface-container-highest transition-all duration-200 group">
+<span class="material-symbols-outlined group-active:scale-95 transition-transform">close</span>
+<span class="text-sm font-medium">Exit Preview</span>
+</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-lg font-medium hover:bg-primary-container transition-all active:scale-95">
+                Publish
+            </button>
+</div>
+</header>
+<!-- SideNavBar Suppression logic: Suppressed for Full Screen Preview Mode -->
+<!-- Main Content Canvas -->
+<main class="pt-16 h-screen w-full flex flex-col items-center justify-center bg-surface-container-low/50 relative overflow-hidden">
+<!-- Background Mesh Gradient (The Soul) -->
+<div class="absolute inset-0 z-0 opacity-20 pointer-events-none" style="background: linear-gradient(120deg, #630ed4 0%, #7c3aed 100%); filter: blur(100px);"></div>
+<!-- Viewport Label (Editorial Detail) -->
+<div class="absolute top-24 left-12 z-10 hidden lg:block">
+<p class="font-label text-[10px] text-primary/60 uppercase tracking-[0.3em] mb-1">Current Environment</p>
+<h2 class="text-2xl font-bold text-on-surface tracking-tighter">Production View</h2>
+<div class="mt-4 flex flex-col gap-2">
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-emerald-500"></div>
+<span class="font-label text-[10px] text-on-surface-variant uppercase">Responsive Engine Active</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-1.5 h-1.5 rounded-full bg-primary"></div>
+<span class="font-label text-[10px] text-on-surface-variant uppercase">1440 x 900 PX</span>
+</div>
+</div>
+</div>
+<!-- The Preview Frame (Precision Container) -->
+<div class="z-10 w-full max-w-[1280px] h-[calc(100vh-180px)] bg-white rounded-2xl preview-canvas-shadow border border-white/40 overflow-hidden relative transition-all duration-500 ease-in-out">
+<!-- Browser Chrome Mockup -->
+<div class="h-10 border-b border-surface-container-highest flex items-center px-4 justify-between bg-surface-container-lowest">
+<div class="flex gap-1.5">
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+<div class="w-3 h-3 rounded-full bg-surface-container-highest"></div>
+</div>
+<div class="bg-surface-container-low px-8 py-1 rounded-md text-[10px] font-label text-on-surface-variant flex items-center gap-2">
+<span class="material-symbols-outlined text-[12px]">lock</span>
+                    https://lumina.webcraft.io/preview/landing-page-v1
+                </div>
+<div class="w-12"></div>
+</div>
+<!-- Content Area (The "Actual Section Output") -->
+<div class="overflow-y-auto h-[calc(100%-40px)] scroll-smooth bg-white">
+<!-- Hero Section Preview -->
+<section class="relative min-h-[600px] flex items-center px-12 py-24 overflow-hidden">
+<div class="max-w-2xl relative z-10">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-primary/5 text-primary mb-6 border border-primary/10">
+<span class="font-label text-[10px] uppercase tracking-widest font-bold">New Component: AI Flux-Bar</span>
+</div>
+<h1 class="text-6xl font-extrabold text-on-surface tracking-tighter leading-[1.1] mb-6">
+                            Architecting the <span class="text-primary italic">Fluid</span> Future.
+                        </h1>
+<p class="text-lg text-on-surface-variant leading-relaxed mb-10 max-w-lg">
+                            Experience the precision of code paired with the warmth of high-end design. Our new layout engine adapts to your intent instantly.
+                        </p>
+<div class="flex items-center gap-4">
+<button class="px-8 py-4 bg-primary text-on-primary rounded-xl font-semibold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">Get Started Free</button>
+<button class="px-8 py-4 bg-surface-container-lowest text-on-surface rounded-xl font-semibold border border-outline-variant/30 hover:bg-surface-container-low transition-colors">View Demo</button>
+</div>
+</div>
+<!-- Asymmetric Graphic Moment -->
+<div class="absolute top-1/2 right-0 -translate-y-1/2 w-1/2 h-[80%] flex items-center justify-center">
+<div class="relative w-full aspect-square max-w-md">
+<div class="absolute inset-0 bg-primary/10 rounded-2xl rotate-6"></div>
+<div class="absolute inset-0 bg-surface-container-highest rounded-2xl -rotate-3 border border-primary/20"></div>
+<img alt="Abstract 3D Shape" class="relative z-10 w-full h-full object-cover rounded-2xl shadow-2xl" data-alt="Abstract vibrant 3D geometric composition with purple tones" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCkoaqWtoXZJA2k6q_GAR-aXLxSegAuacY1qR79cJ1tTaROAU3rrSMDSDuJzmrVCZKfghzWnEmWBcOkze_voCI6EGUUI43xbZJHBt0rpSJ9-kUlOqosTsMqSCxs61YLWeqCkEqpO8accmGPFEXXphygWOzA6KlgIcFnzw1bMI6P1kW7RAiq55AEmANE0QZtFvTsNoudOFZbrEysK-U51qOe3wA2Z2BsjU6nxMk2yDqXjwT2fMeKd0TXuvNWv2_WrHmzDNS_i7IPZCE"/>
+<!-- AI Flux-Bar Floating Signature -->
+<div class="absolute -bottom-6 -left-12 z-20 glass-panel p-6 rounded-2xl shadow-xl border border-white/50 w-72">
+<div class="flex justify-between items-center mb-4">
+<span class="font-label text-[10px] uppercase font-bold text-primary">AI Generator</span>
+<span class="text-xs font-medium text-on-surface-variant">88%</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container w-[88%] relative">
+<!-- Pulsing Glow (Alive Principle) -->
+<div class="absolute inset-0 bg-white/30 animate-pulse"></div>
+</div>
+</div>
+<p class="mt-3 text-[11px] text-on-surface-variant italic">Refining layout symmetry...</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Bento Grid Section Preview -->
+<section class="px-12 py-24 bg-surface-container-low/30">
+<div class="grid grid-cols-12 gap-6 max-w-6xl mx-auto">
+<div class="col-span-8 bg-white p-8 rounded-2xl border border-surface-container-highest flex flex-col justify-between min-h-[320px]">
+<div>
+<h3 class="text-2xl font-bold tracking-tight mb-2">Adaptive Motion</h3>
+<p class="text-on-surface-variant max-w-md">Every interaction is weighted and intentional. No jitter, just fluid transition logic.</p>
+</div>
+<div class="flex gap-4 mt-8">
+<div class="h-12 w-24 rounded-lg bg-surface-container-low"></div>
+<div class="h-12 w-32 rounded-lg bg-primary/10"></div>
+<div class="h-12 flex-1 rounded-lg bg-surface-container-low"></div>
+</div>
+</div>
+<div class="col-span-4 bg-primary p-8 rounded-2xl flex flex-col items-center justify-center text-center text-on-primary">
+<span class="material-symbols-outlined text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">speed</span>
+<p class="font-label text-[10px] uppercase tracking-widest mb-2 opacity-80">Core Performance</p>
+<h3 class="text-4xl font-extrabold tracking-tighter">0.4ms</h3>
+<p class="text-sm opacity-80 mt-2">Render latency</p>
+</div>
+<div class="col-span-4 h-48 rounded-2xl overflow-hidden relative">
+<img alt="Technology close up" class="w-full h-full object-cover" data-alt="High-tech circuit board with glowing neon pathways" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCqSsrYyAzIs3AMhQJONi4pKjUAbNZKT7KS3qekl4ddMzT87pQxcOYnzwO9l5-G2HjFDnSHlIH6NWdgCP9bSqiM5Xr2wmnXgNxegJkCS_a7tL9wVetsz4P-v76rXH5fGZ1EdU5UojbomDz9dY7LiEjcAB-2fhwQ7aBMy2CjcBQNz35wJvQdjXGv0pJef3FgJHGjHILJY5O9spjY5tIlZb3uGP5sJd4KAkAYNe5X5cvdbVcGeEI6YKO8WpIOtVoPGt6YNXFkkThg9HY"/>
+<div class="absolute inset-0 bg-primary/20"></div>
+</div>
+<div class="col-span-8 bg-surface-container-highest/50 p-8 rounded-2xl border border-white/50 flex items-center justify-between">
+<div class="flex items-center gap-6">
+<div class="w-16 h-16 rounded-full bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary text-3xl">devices</span>
+</div>
+<div>
+<h4 class="font-bold">Omni-Channel Sync</h4>
+<p class="text-sm text-on-surface-variant">Real-time preview across all devices.</p>
+</div>
+</div>
+<button class="p-4 rounded-full bg-white text-primary shadow-sm hover:shadow-md transition-all active:scale-90">
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Floating Quick Tools (Bottom Right) -->
+<div class="fixed bottom-8 right-8 z-50 flex flex-col gap-3">
+<button class="w-14 h-14 rounded-full bg-white text-on-surface-variant shadow-lg border border-outline-variant/20 flex items-center justify-center hover:text-primary transition-all group">
+<span class="material-symbols-outlined group-hover:scale-110 transition-transform">info</span>
+</button>
+<button class="w-14 h-14 rounded-full bg-primary text-on-primary shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-110 transition-all active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform">layers</span>
+</button>
+</div>
+<!-- Viewport Metadata (Bottom Left) -->
+<div class="fixed bottom-8 left-8 z-50 glass-panel px-5 py-3 rounded-2xl border border-white/40 shadow-sm flex items-center gap-6">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="font-label text-[10px] text-on-surface-variant uppercase font-bold">Auto-Save On</span>
+</div>
+<div class="h-4 w-px bg-outline-variant/30"></div>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+<span class="text-xs font-medium">1.2k Views (Draft)</span>
+</div>
+</div>
+</main>
+</body></html>

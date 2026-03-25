@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - UI Component Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-error-container": "#93000a",
+                        "primary-fixed": "#eaddff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "primary-container": "#7c3aed",
+                        "surface-tint": "#732ee4",
+                        "on-tertiary-fixed": "#301400",
+                        "surface-container-low": "#f0f3ff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "secondary": "#6a4fa0",
+                        "surface-container-highest": "#dce2f3",
+                        "background": "#f9f9ff",
+                        "inverse-surface": "#2a313d",
+                        "tertiary-container": "#a15100",
+                        "secondary-container": "#c4a7ff",
+                        "on-secondary": "#ffffff",
+                        "error-container": "#ffdad6",
+                        "inverse-primary": "#d2bbff",
+                        "outline": "#7b7487",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-tertiary": "#ffffff",
+                        "surface-bright": "#f9f9ff",
+                        "surface-container-high": "#e2e8f8",
+                        "surface-dim": "#d3daea",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "tertiary": "#7d3d00",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-container": "#ede0ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-primary": "#ffffff",
+                        "on-primary-fixed": "#25005a",
+                        "surface-variant": "#dce2f3",
+                        "on-secondary-fixed": "#25005a",
+                        "error": "#ba1a1a",
+                        "surface-container-lowest": "#ffffff",
+                        "on-background": "#151c27",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-container": "#e7eefe",
+                        "secondary-fixed": "#eaddff",
+                        "primary": "#630ed4",
+                        "on-secondary-container": "#523787",
+                        "outline-variant": "#ccc3d8",
+                        "on-surface": "#151c27",
+                        "on-surface-variant": "#4a4455",
+                        "on-error": "#ffffff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["Inter", "sans-serif"],
+                        "mono": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono-label { font-family: 'JetBrains Mono', monospace; }
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #ccc3d8; border-radius: 10px; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-fixed-dim">
+<!-- TopNavBar (Shared Component) -->
+<nav class="fixed top-0 w-full z-50 border-b border-violet-100/20 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex justify-between items-center h-16 px-6 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tighter text-violet-700">WebCraft AI</span>
+<div class="hidden md:flex gap-6 items-center">
+<a class="font-sans text-sm font-medium tracking-tight text-slate-600 hover:text-violet-600 transition-colors" href="#">Docs</a>
+<a class="font-sans text-sm font-medium tracking-tight text-violet-700 border-b-2 border-violet-600 pb-1" href="#">Components</a>
+<a class="font-sans text-sm font-medium tracking-tight text-slate-600 hover:text-violet-600 transition-colors" href="#">Templates</a>
+<a class="font-sans text-sm font-medium tracking-tight text-slate-600 hover:text-violet-600 transition-colors" href="#">API</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-all"><span class="material-symbols-outlined">notifications</span></button>
+<button class="p-2 text-slate-600 hover:bg-slate-50 rounded-lg transition-all"><span class="material-symbols-outlined">settings</span></button>
+<div class="w-8 h-8 rounded-full overflow-hidden bg-surface-container-highest">
+<img alt="User profile" data-alt="Headshot of a modern software engineer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD6I_K_WCKwJ00C5MpQDi4jDOBp3PqZ8WQosVx2S-qoawv-DNL5AvtvM6MkCBwgYytWwjR1XaJTdGgG9TgPORsF9OJAWl4jILYGOFGUjTC3C-NLmLmvVaifyOZPjr4nshLORnp3T07gv8qskJ0pAoIAMF-iN82Ok9kR4BEZxAmce1bOvxbqIvpRYw6Zo_Wo8dW4EBP5jYp7rGVPla4ojD89tqAiYPGOXrQhY8QpSBy1KyLGXyLjcCUnR7tetRyJVLzitvayazEv26A"/>
+</div>
+</div>
+</div>
+</nav>
+<!-- Sidebar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 border-r border-slate-200/50 bg-slate-50 hidden lg:flex flex-col py-8 px-4 gap-2 z-40">
+<div class="mb-8 px-4">
+<h2 class="text-lg font-black text-slate-900 leading-tight">WebCraft AI</h2>
+<p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">v2.4.0-stable</p>
+</div>
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:translate-x-1 transition-transform hover:bg-slate-200/50 rounded-xl" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 bg-violet-100/50 text-violet-700 rounded-xl px-4 py-3 font-bold" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Components</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:translate-x-1 transition-transform hover:bg-slate-200/50 rounded-xl" href="#">
+<span class="material-symbols-outlined">folder_open</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Assets</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:translate-x-1 transition-transform hover:bg-slate-200/50 rounded-xl" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Analytics</span>
+</a>
+</div>
+<div class="mt-auto pt-8 border-t border-slate-200/50">
+<div class="bg-white p-4 rounded-xl shadow-sm mb-4">
+<div class="flex justify-between items-center mb-2">
+<span class="font-mono text-[10px] uppercase text-slate-400">Credits</span>
+<span class="font-mono text-[10px] font-bold text-violet-600">84%</span>
+</div>
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[84%]"></div>
+</div>
+</div>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-3 hover:bg-slate-200/50 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">logout</span>
+<span class="font-mono text-[11px] uppercase tracking-wider">Log Out</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="lg:ml-64 pt-24 px-8 pb-20">
+<header class="mb-12">
+<h1 class="text-5xl font-extrabold tracking-tighter text-on-background mb-4">The Component Canvas</h1>
+<p class="text-on-surface-variant max-w-2xl leading-relaxed">
+                Documentation for the WebCraft AI design system. Use these atomic units to build interfaces that feel <span class="text-primary font-semibold italic">Alive</span>, <span class="text-primary font-semibold italic">Friendly</span>, and <span class="text-primary font-semibold italic">Precise</span>.
+            </p>
+</header>
+<!-- Bento Grid Sections -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- 1. Typography Section -->
+<section class="md:col-span-8 bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<header class="flex justify-between items-center mb-8">
+<div>
+<h3 class="text-xl font-bold tracking-tight">Typography Scale</h3>
+<p class="mono-label text-[11px] uppercase text-slate-400 mt-1">Inter / JetBrains Mono</p>
+</div>
+</header>
+<div class="space-y-6">
+<div class="flex items-baseline gap-4">
+<span class="mono-label text-xs w-16 text-slate-400">5xl</span>
+<h2 class="text-5xl font-extrabold tracking-tighter">Editorial Presence</h2>
+</div>
+<div class="flex items-baseline gap-4">
+<span class="mono-label text-xs w-16 text-slate-400">2xl</span>
+<h3 class="text-2xl font-bold tracking-tight">Structured Hierarchy</h3>
+</div>
+<div class="flex items-baseline gap-4">
+<span class="mono-label text-xs w-16 text-slate-400">base</span>
+<p class="text-base text-on-surface-variant">Standard body text using Inter, balanced at 1.6 line height for clarity and warmth.</p>
+</div>
+<div class="flex items-baseline gap-4">
+<span class="mono-label text-xs w-16 text-slate-400">mono</span>
+<p class="mono-label text-sm text-primary">function executeBuild(v2.4.0) { return AI_FLUX; }</p>
+</div>
+</div>
+</section>
+<!-- 2. Badges & Status -->
+<section class="md:col-span-4 bg-surface-container-low rounded-2xl p-8">
+<h3 class="text-xl font-bold tracking-tight mb-6">Status &amp; Badges</h3>
+<div class="space-y-8">
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-bold uppercase tracking-wider">Info</span>
+<span class="px-3 py-1 bg-emerald-100 text-emerald-700 rounded-full text-xs font-bold uppercase tracking-wider">Success</span>
+<span class="px-3 py-1 bg-amber-100 text-amber-700 rounded-full text-xs font-bold uppercase tracking-wider">Warning</span>
+<span class="px-3 py-1 bg-rose-100 text-rose-700 rounded-full text-xs font-bold uppercase tracking-wider">Error</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-slate-300"></div>
+<span class="mono-label text-[11px] uppercase tracking-wide">Build Idle</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-amber-400"></div>
+<span class="mono-label text-[11px] uppercase tracking-wide">Build Queued</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-primary animate-pulse"></div>
+<span class="mono-label text-[11px] uppercase tracking-wide">Build Running...</span>
+</div>
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="mono-label text-[11px] uppercase tracking-wide">Build Published</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 3. Buttons Section -->
+<section class="md:col-span-12 bg-white rounded-2xl p-8 shadow-sm">
+<h3 class="text-xl font-bold tracking-tight mb-8">Tactile Primitives: Buttons</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12">
+<!-- Primary Col -->
+<div class="space-y-4">
+<p class="mono-label text-[10px] text-slate-400 mb-2">PRIMARY</p>
+<button class="w-full py-2 px-4 bg-primary text-white rounded-lg font-semibold hover:bg-primary-container transition-all text-sm">Large Action</button>
+<button class="w-full py-1.5 px-3 bg-primary text-white rounded-lg font-semibold text-xs opacity-70 cursor-not-allowed">Disabled State</button>
+<button class="w-full py-2 px-4 bg-primary text-white rounded-lg font-semibold flex items-center justify-center gap-2">
+<span class="w-4 h-4 border-2 border-white/30 border-t-white rounded-full animate-spin"></span>
+<span class="text-sm">Processing</span>
+</button>
+</div>
+<!-- Secondary Col -->
+<div class="space-y-4">
+<p class="mono-label text-[10px] text-slate-400 mb-2">SECONDARY</p>
+<button class="w-full py-2 px-4 border border-outline-variant text-primary rounded-lg font-semibold hover:bg-surface-container-low transition-all text-sm">Secondary</button>
+<button class="w-full py-2 px-4 bg-surface-container-high text-on-surface rounded-lg font-semibold text-sm">Ghost Hover</button>
+</div>
+<!-- Specialized -->
+<div class="space-y-4">
+<p class="mono-label text-[10px] text-slate-400 mb-2">SPECIALIZED</p>
+<button class="w-full py-2 px-4 bg-rose-50 text-error rounded-lg font-semibold hover:bg-rose-100 transition-all text-sm">Danger Action</button>
+<button class="w-full py-2 px-4 text-primary font-mono text-[11px] uppercase tracking-widest hover:underline">Utility Link</button>
+</div>
+<!-- Icon Buttons -->
+<div class="space-y-4">
+<p class="mono-label text-[10px] text-slate-400 mb-2">ICON VARIANTS</p>
+<div class="flex gap-4">
+<button class="p-3 bg-primary text-white rounded-2xl shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">
+<span class="material-symbols-outlined">add</span>
+</button>
+<button class="p-3 bg-surface-container-highest text-on-surface rounded-2xl hover:bg-surface-container-high transition-all">
+<span class="material-symbols-outlined">share</span>
+</button>
+<button class="p-3 bg-white border border-slate-100 text-slate-400 rounded-2xl hover:text-primary transition-all">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. Forms & Inputs -->
+<section class="md:col-span-7 bg-surface-container-low rounded-2xl p-8">
+<h3 class="text-xl font-bold tracking-tight mb-8">Inputs &amp; Field States</h3>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface">Project Name <span class="text-error">*</span></label>
+<input class="w-full bg-white border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 text-sm shadow-sm" placeholder="e.g. Apollo Engine" type="text"/>
+<p class="text-[11px] text-slate-500 font-mono uppercase tracking-tight">System assigned ID will follow</p>
+</div>
+<div class="space-y-2">
+<label class="block text-sm font-semibold text-on-surface">Deployment Region</label>
+<select class="w-full bg-white border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 text-sm shadow-sm appearance-none">
+<option>US-East (Virginia)</option>
+<option>EU-West (Ireland)</option>
+</select>
+</div>
+<div class="sm:col-span-2 space-y-2">
+<label class="block text-sm font-semibold text-error">API Secret Key</label>
+<input class="w-full bg-rose-50 border border-error/20 rounded-xl px-4 py-3 text-sm text-error" type="password" value="••••••••••••••••"/>
+<p class="text-[11px] text-error font-medium">Warning: Key is exposed in local environment</p>
+</div>
+<div class="sm:col-span-2 space-y-2">
+<label class="block text-sm font-semibold text-on-surface">Description</label>
+<textarea class="w-full bg-white border-none rounded-xl px-4 py-3 focus:ring-2 focus:ring-primary/20 text-sm shadow-sm" placeholder="Tell us about the project..." rows="3"></textarea>
+</div>
+</div>
+</section>
+<!-- 5. Tonal Layering (Cards) -->
+<section class="md:col-span-5 space-y-6">
+<div class="bg-surface-container-low p-6 rounded-2xl shadow-none">
+<p class="mono-label text-[10px] text-slate-400 mb-4">LAYER 0: FLAT</p>
+<div class="h-24 bg-white/40 rounded-xl border border-dashed border-slate-300 flex items-center justify-center">
+<span class="text-slate-400 text-sm">Surface Low</span>
+</div>
+</div>
+<div class="bg-surface-container-highest p-6 rounded-2xl">
+<p class="mono-label text-[10px] text-slate-500 mb-4">LAYER 1: DEFAULT (SURFACE HIGHEST)</p>
+<div class="h-24 bg-surface rounded-xl flex items-center justify-center">
+<span class="text-slate-600 text-sm font-medium">Informational Surface</span>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl shadow-xl shadow-slate-200/50">
+<p class="mono-label text-[10px] text-primary mb-4">LAYER 2: RAISED (INTERACTIVE)</p>
+<div class="flex items-center gap-4">
+<div class="w-12 h-12 bg-primary-fixed rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">auto_awesome</span>
+</div>
+<div>
+<p class="font-bold text-sm">AI Flux Engine</p>
+<p class="text-xs text-slate-500">Active and processing</p>
+</div>
+</div>
+</div>
+</section>
+<!-- 6. Data Table -->
+<section class="md:col-span-12 bg-white rounded-2xl overflow-hidden shadow-sm">
+<div class="p-6 border-b border-slate-50 flex justify-between items-center">
+<h3 class="text-xl font-bold tracking-tight">Active Team Members</h3>
+<button class="text-primary font-mono text-xs uppercase font-bold hover:bg-primary-fixed px-3 py-1 rounded-lg transition-all">View All</button>
+</div>
+<table class="w-full text-left">
+<thead class="bg-slate-50/50 border-b border-slate-100">
+<tr>
+<th class="px-6 py-4 mono-label text-[10px] text-slate-500">Member</th>
+<th class="px-6 py-4 mono-label text-[10px] text-slate-500">Access Role</th>
+<th class="px-6 py-4 mono-label text-[10px] text-slate-500">Last Active</th>
+<th class="px-6 py-4 mono-label text-[10px] text-slate-500 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<tr class="hover:bg-slate-50 group transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-primary-fixed flex items-center justify-center font-bold text-primary text-xs">JD</div>
+<div>
+<p class="text-sm font-bold text-on-surface">Jordan Dax</p>
+<p class="text-xs text-slate-500">jordan@webcraft.ai</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-violet-50 text-violet-700 rounded text-[10px] font-bold uppercase">Lead Architect</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500 font-mono">2m ago</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 flex justify-end gap-2 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+<tr class="hover:bg-slate-50 group transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah Chen" class="w-8 h-8 rounded-full object-cover" data-alt="Portrait of an Asian female developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNLhG6A_wkR2y-s6Ui2tDP1QIIL0owEPOUxyY2hBDvl4xuEg_I7ji0v4l4QyCi88aYQ1Qm8UKJE78vf5k-5xpMkrqLRfwuiKkWsQl98naZKiyM-6eRxZ5rVzakP-zPqn5wdCfRsI6tt_8kSgiJUvAlzt-WQo5YllTAp8Pq6vIaL_QrcXu2jh_Euj-FLJvya0wdFSZo3YM4Rqq_ihTrm2j-K4NnlllaUJgShZV_5obiHQPPlzM-gEH0YG0fSfKfMlYIFcoCvQNuQWQ"/>
+<div>
+<p class="text-sm font-bold text-on-surface">Sarah Chen</p>
+<p class="text-xs text-slate-500">sarah.c@webcraft.ai</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="px-2 py-0.5 bg-slate-100 text-slate-600 rounded text-[10px] font-bold uppercase">Editor</span>
+</td>
+<td class="px-6 py-4 text-xs text-slate-500 font-mono">14h ago</td>
+<td class="px-6 py-4 text-right">
+<div class="opacity-0 group-hover:opacity-100 flex justify-end gap-2 transition-opacity">
+<button class="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-primary"><span class="material-symbols-outlined text-sm">edit</span></button>
+<button class="p-1.5 hover:bg-white rounded-lg text-slate-400 hover:text-error"><span class="material-symbols-outlined text-sm">delete</span></button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</section>
+<!-- 7. Modals Visualization -->
+<section class="md:col-span-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Small Modal Representation -->
+<div class="bg-white rounded-2xl border border-slate-100 p-6 flex flex-col shadow-sm">
+<p class="mono-label text-[10px] text-slate-400 mb-4">MODAL-SM</p>
+<div class="flex items-center justify-between mb-4">
+<h4 class="font-bold">Delete Project?</h4>
+<span class="material-symbols-outlined text-slate-300">close</span>
+</div>
+<p class="text-sm text-slate-500 mb-6">This action is irreversible. All connected assets will be detached.</p>
+<div class="flex gap-3 mt-auto">
+<button class="flex-1 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 rounded-lg">Cancel</button>
+<button class="flex-1 py-2 text-sm font-semibold bg-rose-600 text-white rounded-lg">Confirm</button>
+</div>
+</div>
+<!-- Medium Modal Representation -->
+<div class="lg:col-span-2 bg-white rounded-2xl border border-slate-100 overflow-hidden flex flex-col shadow-sm">
+<div class="px-8 py-6 border-b border-slate-50 flex justify-between items-center bg-slate-50/30">
+<div>
+<p class="mono-label text-[10px] text-primary">MODAL-MD</p>
+<h4 class="text-lg font-bold">New Component Template</h4>
+</div>
+<span class="material-symbols-outlined text-slate-400">fullscreen</span>
+</div>
+<div class="p-8 grid grid-cols-2 gap-8">
+<div class="space-y-4">
+<div class="w-full h-32 bg-surface-container-low rounded-xl flex items-center justify-center border-2 border-primary border-dashed">
+<span class="material-symbols-outlined text-primary text-3xl">upload</span>
+</div>
+<p class="text-xs text-center text-slate-400">Drag template JSON here</p>
+</div>
+<div class="space-y-4">
+<div class="h-4 w-3/4 bg-slate-100 rounded"></div>
+<div class="h-4 w-full bg-slate-100 rounded"></div>
+<div class="h-4 w-1/2 bg-slate-100 rounded"></div>
+<div class="flex gap-2 pt-4">
+<div class="h-8 w-8 rounded-full bg-slate-200"></div>
+<div class="h-8 w-8 rounded-full bg-slate-200"></div>
+<div class="h-8 w-8 rounded-full bg-slate-200"></div>
+</div>
+</div>
+</div>
+<div class="px-8 py-4 bg-slate-50/50 flex justify-end gap-3">
+<button class="px-6 py-2 text-sm font-semibold text-slate-600">Draft</button>
+<button class="px-6 py-2 text-sm font-semibold bg-primary text-white rounded-lg shadow-lg shadow-primary/20">Create Template</button>
+</div>
+</div>
+</section>
+</div>
+</main>
+<!-- Success Message Simulation (Toast) -->
+<div class="fixed bottom-8 left-1/2 -translate-x-1/2 flex items-center gap-3 bg-inverse-surface text-inverse-on-surface px-6 py-3 rounded-2xl shadow-2xl z-[100]">
+<span class="material-symbols-outlined text-emerald-400">check_circle</span>
+<span class="text-sm font-medium">Design system tokens successfully applied.</span>
+<div class="w-[1px] h-4 bg-slate-600 ml-2"></div>
+<button class="text-xs font-mono uppercase font-bold text-primary-fixed-dim hover:text-white transition-colors">Dismiss</button>
+</div>
+</body></html>

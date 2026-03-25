@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft Lumina - Add Section</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#a15100",
+              "primary-fixed-dim": "#d2bbff",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#c4a7ff",
+              "on-secondary-fixed-variant": "#523787",
+              "surface-container-highest": "#dce2f3",
+              "surface": "#f9f9ff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "on-surface-variant": "#4a4455",
+              "secondary-fixed": "#eaddff",
+              "on-primary-container": "#ede0ff",
+              "surface-variant": "#dce2f3",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "inverse-primary": "#d2bbff",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "primary-fixed": "#eaddff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-surface": "#151c27",
+              "inverse-on-surface": "#ebf1ff",
+              "primary": "#630ed4",
+              "surface-tint": "#732ee4",
+              "on-tertiary-container": "#ffe0cd",
+              "on-primary-fixed": "#25005a",
+              "on-secondary-fixed": "#25005a",
+              "background": "#f9f9ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-high": "#e2e8f8",
+              "on-background": "#151c27",
+              "surface-container": "#e7eefe",
+              "primary-container": "#7c3aed",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-container": "#523787",
+              "tertiary": "#7d3d00",
+              "surface-dim": "#d3daea",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ai-flux-bar {
+            height: 2px;
+            background: linear-gradient(90deg, #630ed4 0%, #d2bbff 50%, #630ed4 100%);
+            background-size: 200% 100%;
+            animation: flux 3s infinite linear;
+        }
+        @keyframes flux {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .stagger-item {
+            opacity: 0;
+            animation: fadeInUp 0.4s ease-out forwards;
+        }
+        .stagger-item:nth-child(1) { animation-delay: 0.1s; }
+        .stagger-item:nth-child(2) { animation-delay: 0.15s; }
+        .stagger-item:nth-child(3) { animation-delay: 0.2s; }
+        .stagger-item:nth-child(4) { animation-delay: 0.25s; }
+        .stagger-item:nth-child(5) { animation-delay: 0.3s; }
+        .stagger-item:nth-child(6) { animation-delay: 0.35s; }
+        .stagger-item:nth-child(7) { animation-delay: 0.4s; }
+        .stagger-item:nth-child(8) { animation-delay: 0.45s; }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface overflow-hidden">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none font-sans Inter antialiased text-sm font-medium">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WebCraft Lumina</span>
+<nav class="hidden md:flex items-center gap-6">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Templates</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Analytics</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">help</button>
+<button class="material-symbols-outlined p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">notifications</button>
+<div class="h-8 w-[1px] bg-slate-200 mx-2"></div>
+<button class="px-4 py-2 text-slate-600 font-semibold hover:bg-slate-50 rounded-lg transition-colors">Preview</button>
+<button class="px-6 py-2 bg-primary text-white font-semibold rounded-lg shadow-lg shadow-primary/20 hover:bg-primary-container active:scale-95 transition-all duration-150">Publish</button>
+</div>
+</header>
+<!-- SideNavBar -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-40 flex flex-col py-4 bg-slate-50 dark:bg-slate-950 border-r border-slate-100 dark:border-slate-800 font-mono text-xs uppercase tracking-wider">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h3 class="font-bold text-slate-900 dark:text-white leading-none">Landing Page</h3>
+<p class="text-[10px] text-slate-500 mt-1">v1.2.0 - Editing</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-3 text-violet-600 dark:text-violet-400 font-bold border-r-2 border-violet-600 bg-violet-50/50 translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span>Sections</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span>Components</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span>Layers</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">image</span>
+<span>Assets</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-3 text-slate-400 dark:text-slate-500 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+</nav>
+<div class="px-4 mt-auto space-y-1">
+<button class="w-full flex items-center gap-3 px-2 py-3 text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors">
+<span class="material-symbols-outlined">contact_support</span>
+<span>Support</span>
+</button>
+<button class="w-full flex items-center gap-3 px-2 py-3 text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span>Account</span>
+</button>
+<button class="w-full mt-4 py-3 bg-primary text-white rounded-xl font-bold tracking-widest hover:bg-primary-container transition-colors shadow-md shadow-primary/10">
+            Add Section
+        </button>
+</div>
+</aside>
+<!-- Main Canvas Content (Simulated Editor) -->
+<main class="ml-64 mt-16 p-8 min-h-screen bg-surface-container-low">
+<div class="max-w-5xl mx-auto space-y-8 opacity-40 grayscale pointer-events-none">
+<!-- Simulated Section: Hero -->
+<div class="h-96 w-full rounded-2xl bg-surface-container-lowest shadow-sm flex items-center justify-center">
+<div class="text-center space-y-4">
+<div class="h-4 w-32 bg-slate-100 mx-auto rounded"></div>
+<div class="h-12 w-96 bg-slate-200 mx-auto rounded-lg"></div>
+<div class="h-4 w-64 bg-slate-100 mx-auto rounded"></div>
+</div>
+</div>
+<!-- Simulated Section: Features -->
+<div class="grid grid-cols-3 gap-6">
+<div class="h-64 rounded-2xl bg-surface-container-lowest shadow-sm"></div>
+<div class="h-64 rounded-2xl bg-surface-container-lowest shadow-sm"></div>
+<div class="h-64 rounded-2xl bg-surface-container-lowest shadow-sm"></div>
+</div>
+</div>
+</main>
+<!-- Modal Overlay (Add Section) -->
+<div class="fixed inset-0 z-[60] flex items-center justify-center p-6 bg-on-surface/20 backdrop-blur-sm">
+<div class="w-full max-w-5xl bg-surface-container-lowest rounded-2xl shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+<!-- Modal Header -->
+<div class="px-10 py-7 border-b border-outline-variant/30 flex items-center justify-between bg-white">
+<div>
+<h2 class="text-2xl font-bold text-on-surface tracking-tight">Add Section</h2>
+<p class="text-sm text-on-surface-variant font-mono uppercase tracking-widest mt-1">Select a blueprint to begin</p>
+</div>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-low rounded-full transition-colors text-on-surface-variant">close</button>
+</div>
+<!-- AI Status Bar -->
+<div class="ai-flux-bar w-full"></div>
+<!-- Modal Content (Grid) -->
+<div class="flex-1 overflow-y-auto p-10 bg-surface-container-low/30">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+<!-- Section Card: Hero -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+<div class="absolute bottom-2 right-2 h-2 w-2 rounded-full bg-violet-200 group-hover:bg-violet-500 transition-colors"></div>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Modern Display</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Hero</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">High-impact introductory section with primary CTA and visual focus.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">4 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Features -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<div class="absolute top-2 left-2 h-2 w-2 rounded-full bg-violet-200 group-hover:bg-violet-500 transition-colors"></div>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Grid Layout</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Features</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Highlight your key value propositions in an organized bento grid.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">6 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Gallery -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">collections</span>
+<div class="absolute top-1/2 left-4 h-2 w-2 rounded-full bg-violet-200 group-hover:bg-violet-500 transition-colors"></div>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Visual Showcase</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Gallery</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Display beautiful high-resolution images or portfolios in responsive masonry grids.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">5 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Pricing -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">credit_card</span>
+<div class="absolute bottom-4 left-1/2 h-2 w-2 rounded-full bg-violet-200 group-hover:bg-violet-500 transition-colors"></div>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Conversion Tool</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Pricing</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Tiered subscription plans with feature comparisons and monthly/yearly toggles.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">3 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Testimonials -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">forum</span>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Social Proof</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Testimonials</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Customer success stories and brand endorsements with avatars and star ratings.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">5 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: FAQ -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">quiz</span>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Utility</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">FAQ</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Clean collapsible accordion components to answer frequent user questions.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">2 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Stats -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">analytics</span>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Metrics</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Stats</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Showcase numerical growth, active user count, or high-performance metrics.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">4 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+<!-- Section Card: Contact -->
+<button class="stagger-item group relative flex flex-col text-left bg-white rounded-xl p-6 shadow-sm hover:shadow-2xl hover:shadow-primary/10 hover:-translate-y-1.5 transition-all duration-300 border border-slate-100 hover:border-primary/20">
+<div class="w-full aspect-[4/3] rounded-lg bg-violet-50 mb-5 overflow-hidden flex items-center justify-center relative">
+<span class="material-symbols-outlined text-6xl text-violet-600/30 group-hover:scale-110 group-hover:text-violet-600 transition-all duration-500" style="font-variation-settings: 'FILL' 1;">mail</span>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold uppercase tracking-widest mb-1.5">Communication</span>
+<h4 class="text-lg font-bold text-on-surface mb-2">Contact</h4>
+<p class="text-xs text-on-surface-variant leading-relaxed">Functional lead forms, office locations, and direct contact details for support.</p>
+<div class="mt-auto pt-5 flex items-center justify-between">
+<span class="text-[10px] font-mono text-outline uppercase">4 Variants</span>
+<span class="material-symbols-outlined text-primary opacity-0 group-hover:opacity-100 translate-x-4 group-hover:translate-x-0 transition-all">add_circle</span>
+</div>
+</button>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="px-10 py-6 bg-white border-t border-outline-variant/30 flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+<span class="text-xs font-mono text-on-surface-variant">AI suggesting based on "SaaS" theme</span>
+</div>
+<div class="flex gap-4">
+<button class="px-8 py-2.5 text-on-surface-variant font-semibold hover:bg-surface-container-low rounded-xl transition-colors">Cancel</button>
+<button class="px-10 py-2.5 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all hover:scale-105 active:scale-95">Select Layout</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

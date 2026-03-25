@@ -43,17 +43,8 @@ pnpm-debug.log*
 # Prisma dev db
 prisma/migrations/dev.db
 
-# Stitch designs (design assets, not source code)
-stich_designs/
-
-# Kiro IDE specs and internal files
-.kiro/
-
-# Docs (internal planning docs)
-docs/
+# Third-party reference packages
+webby-104/
 
 # Structure dump
 structure.txt
-
-# Third-party reference packages (not our code)
-webby-104/

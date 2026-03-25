@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pricing - WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e2e8f8",
+              "tertiary": "#7d3d00",
+              "on-surface": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary": "#ffffff",
+              "surface-container": "#e7eefe",
+              "on-background": "#151c27",
+              "surface-dim": "#d3daea",
+              "on-secondary-fixed-variant": "#523787",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#ffe0cd",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#4a4455",
+              "surface-container-highest": "#dce2f3",
+              "error-container": "#ffdad6",
+              "outline": "#7b7487",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "inverse-primary": "#d2bbff",
+              "surface-variant": "#dce2f3",
+              "secondary-fixed": "#eaddff",
+              "surface": "#f9f9ff",
+              "inverse-surface": "#2a313d",
+              "outline-variant": "#ccc3d8",
+              "secondary-container": "#c4a7ff",
+              "secondary": "#6a4fa0",
+              "primary-fixed": "#eaddff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary-container": "#a15100",
+              "on-error-container": "#93000a",
+              "background": "#f9f9ff",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f0f3ff",
+              "on-secondary-fixed": "#25005a",
+              "on-primary-container": "#ede0ff",
+              "primary": "#630ed4",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-bright": "#f9f9ff",
+              "surface-tint": "#732ee4",
+              "primary-container": "#7c3aed",
+              "on-primary-fixed": "#25005a",
+              "on-secondary-container": "#523787",
+              "on-tertiary-fixed": "#301400",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bg-mesh {
+            background-color: #f9f9ff;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 14, 212, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(124, 58, 237, 0.05) 0px, transparent 50%);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/20">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">WebCraft AI</div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-sans text-sm font-medium tracking-tight transition-colors duration-200" href="#">Features</a>
+<a class="text-violet-600 dark:text-violet-400 font-semibold border-b-2 border-violet-600 font-sans text-sm tracking-tight" href="/pricing">Pricing</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-sans text-sm font-medium tracking-tight transition-colors duration-200" href="#">Showcase</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 font-sans text-sm font-medium tracking-tight transition-colors duration-200" href="#">Docs</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 font-sans text-sm font-medium hover:text-violet-500 transition-colors">Sign In</button>
+<button class="bg-primary text-on-primary px-5 py-2.5 rounded-lg text-sm font-semibold hover:bg-primary-container transition-all active:scale-95 duration-150">Get Started</button>
+</div>
+</nav>
+</header>
+<main class="bg-mesh min-h-screen">
+<!-- Hero & Toggle Section -->
+<section class="max-w-7xl mx-auto px-6 pt-24 pb-16 text-center">
+<div class="mb-4 inline-block px-3 py-1 rounded-full bg-surface-container-high border border-outline-variant/20">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold">Flexible Plans</span>
+</div>
+<h1 class="text-5xl md:text-7xl font-extrabold tracking-tighter text-on-surface mb-6">
+                Pricing that scales <span class="text-primary">with you</span>
+</h1>
+<p class="text-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                Simple, transparent pricing for teams of all sizes. Start for free and scale as your vision grows.
+            </p>
+<!-- Billing Toggle -->
+<div class="flex items-center justify-center gap-4 mb-16">
+<span class="text-sm font-medium text-on-surface-variant">Monthly</span>
+<button class="relative w-14 h-7 bg-surface-container-highest rounded-full p-1 transition-all duration-300">
+<div class="absolute right-1 w-5 h-5 bg-primary rounded-full"></div>
+</button>
+<span class="text-sm font-medium text-on-surface">Yearly</span>
+<span class="px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-bold uppercase tracking-wider">Save 20%</span>
+</div>
+</section>
+<!-- Pricing Cards Grid -->
+<section class="max-w-7xl mx-auto px-6 mb-32">
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Free Plan -->
+<div class="bg-surface-container-low rounded-3xl p-8 flex flex-col transition-all duration-300 hover:translate-y-[-4px]">
+<div class="mb-8">
+<h3 class="text-xl font-bold mb-2">Free</h3>
+<p class="text-on-surface-variant text-sm mb-6">Perfect for side projects and explorers.</p>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black tracking-tighter">$0</span>
+<span class="text-on-surface-variant text-sm">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            3 Active Projects
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            1,000 Build Credits
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            WebCraft AI Subdomain
+                        </li>
+<li class="flex items-center gap-3 text-sm text-on-surface-variant/50">
+<span class="material-symbols-outlined text-lg" data-icon="cancel">cancel</span>
+                            Custom Domains
+                        </li>
+</ul>
+<a class="w-full py-4 rounded-xl border border-outline-variant font-semibold text-center hover:bg-surface-container-high transition-colors" href="/register">Start Free</a>
+</div>
+<!-- Pro Plan -->
+<div class="relative bg-surface-container-lowest rounded-3xl p-8 flex flex-col shadow-xl shadow-primary/5 border-2 border-primary scale-105 z-10">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-on-primary px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-widest">Recommended</div>
+<div class="mb-8">
+<h3 class="text-xl font-bold mb-2">Pro</h3>
+<p class="text-on-surface-variant text-sm mb-6">For professional creators and small teams.</p>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black tracking-tighter">$29</span>
+<span class="text-on-surface-variant text-sm">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Unlimited Projects
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            10,000 Build Credits
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            5 Custom Domains
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle" data-weight="fill" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                            Priority Email Support
+                        </li>
+</ul>
+<a class="w-full py-4 rounded-xl bg-primary text-on-primary font-semibold text-center hover:bg-primary-container transition-all shadow-lg shadow-primary/20" href="/register">Upgrade to Pro</a>
+</div>
+<!-- Enterprise Plan -->
+<div class="bg-surface-container-low rounded-3xl p-8 flex flex-col transition-all duration-300 hover:translate-y-[-4px]">
+<div class="mb-8">
+<h3 class="text-xl font-bold mb-2">Enterprise</h3>
+<p class="text-on-surface-variant text-sm mb-6">Unmatched power for large scale apps.</p>
+<div class="flex items-baseline gap-1">
+<span class="text-4xl font-black tracking-tighter">$99</span>
+<span class="text-on-surface-variant text-sm">/mo</span>
+</div>
+</div>
+<ul class="space-y-4 mb-8 flex-grow">
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            Custom Build Credits
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            Unlimited Custom Domains
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            Dedicated Account Manager
+                        </li>
+<li class="flex items-center gap-3 text-sm">
+<span class="material-symbols-outlined text-primary text-lg" data-icon="check_circle">check_circle</span>
+                            SSO &amp; Advanced Security
+                        </li>
+</ul>
+<a class="w-full py-4 rounded-xl border border-outline-variant font-semibold text-center hover:bg-surface-container-high transition-colors" href="/register">Contact Sales</a>
+</div>
+</div>
+</section>
+<!-- Feature Comparison Table -->
+<section class="max-w-5xl mx-auto px-6 mb-32">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-bold tracking-tight mb-4">Compare Features</h2>
+<p class="text-on-surface-variant">Every detail you need to make the right choice.</p>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-outline-variant/30">
+<th class="py-6 font-semibold text-on-surface-variant w-1/4">Core Features</th>
+<th class="py-6 font-semibold text-center w-1/4">Free</th>
+<th class="py-6 font-semibold text-center w-1/4">Pro</th>
+<th class="py-6 font-semibold text-center w-1/4">Enterprise</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<tr>
+<td class="py-5 text-sm font-medium">Monthly Build Credits</td>
+<td class="py-5 text-center font-label text-xs">1,000</td>
+<td class="py-5 text-center font-label text-xs">10,000</td>
+<td class="py-5 text-center font-label text-xs">Unlimited</td>
+</tr>
+<tr>
+<td class="py-5 text-sm font-medium">Projects</td>
+<td class="py-5 text-center font-label text-xs">3</td>
+<td class="py-5 text-center font-label text-xs">Unlimited</td>
+<td class="py-5 text-center font-label text-xs">Unlimited</td>
+</tr>
+<tr>
+<td class="py-5 text-sm font-medium">AI Templates</td>
+<td class="py-5 text-center font-label text-xs">Standard</td>
+<td class="py-5 text-center font-label text-xs">Premium</td>
+<td class="py-5 text-center font-label text-xs">Custom</td>
+</tr>
+<tr>
+<td class="py-5 text-sm font-medium">Analytics</td>
+<td class="py-5 text-center font-label text-xs">Basic</td>
+<td class="py-5 text-center font-label text-xs">Advanced</td>
+<td class="py-5 text-center font-label text-xs">Real-time</td>
+</tr>
+<tr>
+<td class="py-5 text-sm font-medium">Collaboration</td>
+<td class="py-5 text-center"><span class="material-symbols-outlined text-on-surface-variant/30" data-icon="horizontal_rule">horizontal_rule</span></td>
+<td class="py-5 text-center text-primary font-bold text-xs uppercase">Up to 5 seats</td>
+<td class="py-5 text-center text-primary font-bold text-xs uppercase">Unlimited</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- FAQ Section -->
+<section class="max-w-4xl mx-auto px-6 pb-32">
+<div class="text-center mb-16">
+<h2 class="text-3xl font-bold tracking-tight mb-4">Billing FAQ</h2>
+<p class="text-on-surface-variant">Common questions about our plans and payments.</p>
+</div>
+<div class="space-y-4">
+<div class="bg-surface-container-low p-6 rounded-2xl group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-center">
+<h4 class="font-semibold">Can I change my plan later?</h4>
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-4 text-sm text-on-surface-variant">Yes, you can upgrade or downgrade your plan at any time. Changes are reflected instantly and prorated.</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-center">
+<h4 class="font-semibold">What counts as a build credit?</h4>
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-4 text-sm text-on-surface-variant hidden">A build credit is used each time our AI generates or updates a full component or page for your project.</div>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl group cursor-pointer hover:bg-surface-container-high transition-colors">
+<div class="flex justify-between items-center">
+<h4 class="font-semibold">Do you offer discounts for non-profits?</h4>
+<span class="material-symbols-outlined group-hover:rotate-180 transition-transform" data-icon="expand_more">expand_more</span>
+</div>
+<div class="mt-4 text-sm text-on-surface-variant hidden">Absolutely. We offer a 50% discount for registered non-profit organizations. Contact our support team to apply.</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-lg font-black text-slate-900 dark:text-white mb-4">WebCraft AI</div>
+<p class="text-xs text-slate-500 font-mono uppercase tracking-widest leading-relaxed">© 2024 WebCraft AI. Built with precision.</p>
+</div>
+<div>
+<h5 class="text-xs font-mono uppercase tracking-widest text-violet-600 mb-6">Product</h5>
+<ul class="space-y-3">
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Features</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Pricing</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">API</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-xs font-mono uppercase tracking-widest text-violet-600 mb-6">Company</h5>
+<ul class="space-y-3">
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">About</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Blog</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="text-xs font-mono uppercase tracking-widest text-violet-600 mb-6">Legal</h5>
+<ul class="space-y-3">
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Privacy</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Terms</a></li>
+<li><a class="text-xs font-mono uppercase tracking-widest text-slate-500 hover:text-violet-500 hover:underline underline-offset-4 transition-opacity duration-300" href="#">Security</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

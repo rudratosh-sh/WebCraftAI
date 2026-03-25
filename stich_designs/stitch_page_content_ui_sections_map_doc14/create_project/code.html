@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f9f9ff",
+              "on-primary-fixed": "#25005a",
+              "secondary-fixed-dim": "#d2bbff",
+              "tertiary-fixed": "#ffdcc6",
+              "on-tertiary-container": "#ffe0cd",
+              "on-background": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-error": "#ffffff",
+              "surface-container-highest": "#dce2f3",
+              "secondary-fixed": "#eaddff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#ede0ff",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#4a4455",
+              "surface-container": "#e7eefe",
+              "primary-fixed-dim": "#d2bbff",
+              "inverse-surface": "#2a313d",
+              "surface-variant": "#dce2f3",
+              "on-secondary-fixed": "#25005a",
+              "surface-dim": "#d3daea",
+              "outline": "#7b7487",
+              "tertiary-container": "#a15100",
+              "error": "#ba1a1a",
+              "primary": "#630ed4",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-container": "#523787",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#d2bbff",
+              "secondary": "#6a4fa0",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-surface": "#151c27",
+              "tertiary-fixed-dim": "#ffb784",
+              "inverse-on-surface": "#ebf1ff",
+              "primary-container": "#7c3aed",
+              "on-tertiary-fixed": "#301400",
+              "surface-container-low": "#f0f3ff",
+              "surface-container-high": "#e2e8f8",
+              "on-primary": "#ffffff",
+              "tertiary": "#7d3d00",
+              "background": "#f9f9ff",
+              "on-error-container": "#93000a",
+              "secondary-container": "#c4a7ff",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "outline-variant": "#ccc3d8",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .ai-flux-bar {
+            background: linear-gradient(90deg, #630ed4, #d2bbff, #630ed4);
+            background-size: 200% 100%;
+        }
+        input:focus, textarea:focus {
+            box-shadow: 0 0 0 2px rgba(99, 14, 212, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-900 z-50">
+<div class="flex flex-col h-full py-6">
+<div class="px-6 mb-10">
+<h1 class="text-xl font-black tracking-tighter text-violet-700 dark:text-violet-400">AI Builder</h1>
+<p class="font-mono text-xs tracking-tight text-slate-500">Precision Engine</p>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-6 py-2 text-violet-700 dark:text-violet-300 font-semibold border-r-4 border-violet-600 bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-mono text-xs tracking-tight">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-mono text-xs tracking-tight">Files</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-mono text-xs tracking-tight">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-6 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-mono text-xs tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-4">
+<button class="w-full py-3 bg-primary text-on-primary rounded-xl font-bold flex items-center justify-center gap-2 hover:bg-primary-container transition-all active:scale-95 duration-300 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                    New Project
+                </button>
+<div class="pt-6 border-t border-slate-200 dark:border-slate-800 space-y-1">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-mono text-xs tracking-tight">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:text-slate-900" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-mono text-xs tracking-tight">Logout</span>
+</a>
+</div>
+</div>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 shadow-sm dark:shadow-none flex justify-between items-center px-8">
+<div class="flex items-center gap-4">
+<nav class="flex items-center gap-2 text-sm">
+<span class="text-slate-400">Dashboard</span>
+<span class="material-symbols-outlined text-xs text-slate-300" data-icon="chevron_right">chevron_right</span>
+<span class="text-violet-600 font-bold">New project</span>
+</nav>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-md transition-all">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-md transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Avatar" class="w-full h-full object-cover" data-alt="Close up of a professional user avatar portrait" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD7d7f9b-sVJF5oZ5_mI7FA2cbxRI6GKoDzrktePzC_dcvRyb-iQUwhhwSgL7EE9Y5MvVBCCtyLtVoqE82qUSnqaYLnaCKWSnCUcjnyUDPuixC1oPH2tMJt-BGCTiHb4tYemVhNM0Wep6PFPYTpTvCPhn-KpNFqpTgBbCuB8ggcFT-iM8l9mFmjS_gGmmI1kvvy2BKCFaeOla7lHJP-cM2yLvidnAHdGq2f9YrV2S8I2o2UMEvxGdHMt4d6jXfgIcoK9US1Lhr466s"/>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 mt-16 p-12 min-h-screen">
+<div class="max-w-4xl mx-auto">
+<!-- Step Indicator -->
+<div class="mb-12 flex items-center justify-between">
+<div class="space-y-1">
+<h2 class="text-3xl font-black tracking-tight text-on-surface">Initiate Project</h2>
+<p class="font-mono text-xs text-slate-500 uppercase tracking-widest">Phase 01: Configuration</p>
+</div>
+<div class="flex gap-2">
+<div class="h-1.5 w-12 rounded-full bg-primary"></div>
+<div class="h-1.5 w-12 rounded-full bg-surface-container-highest"></div>
+<div class="h-1.5 w-12 rounded-full bg-surface-container-highest"></div>
+</div>
+</div>
+<form class="space-y-16">
+<!-- Section: Project Details -->
+<section class="space-y-8">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" data-icon="edit_note">edit_note</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Project Details</h3>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-2">
+<label class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Project Identity</label>
+<input class="w-full px-4 py-3 bg-surface-container-low rounded-xl border-none text-on-surface placeholder:text-slate-400 focus:ring-2 focus:ring-primary/20 transition-all font-medium" placeholder="e.g. Phoenix Engine" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Workspace Allocation</label>
+<select class="w-full px-4 py-3 bg-surface-container-low rounded-xl border-none text-on-surface focus:ring-2 focus:ring-primary/20 transition-all font-medium">
+<option>Personal Workspace</option>
+<option>Creative Studio Team</option>
+<option>Archive</option>
+</select>
+</div>
+<div class="md:col-span-2 space-y-2">
+<label class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Core Objective</label>
+<input class="w-full px-4 py-3 bg-surface-container-low rounded-xl border-none text-on-surface placeholder:text-slate-400 focus:ring-2 focus:ring-primary/20 transition-all font-medium" placeholder="Briefly describe the vision..." type="text"/>
+</div>
+</div>
+</section>
+<!-- Section: Template Selector -->
+<section class="space-y-8">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" data-icon="grid_view">grid_view</span>
+</div>
+<h3 class="text-xl font-bold font-headline">Architecture Blueprint</h3>
+</div>
+<span class="font-mono text-[10px] text-primary font-bold">8 AVAILABLE TEMPLATES</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Blank Project -->
+<div class="relative group cursor-pointer">
+<input checked="" class="peer absolute opacity-0" id="tpl-blank" name="template" type="radio"/>
+<label class="block h-full p-6 rounded-2xl bg-surface-container-lowest border-2 border-transparent peer-checked:border-primary peer-checked:bg-primary/5 transition-all duration-300" for="tpl-blank">
+<div class="h-12 w-12 rounded-xl bg-surface-container flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-slate-400" data-icon="check_box_outline_blank">check_box_outline_blank</span>
+</div>
+<p class="font-bold text-lg mb-1">Blank project</p>
+<p class="text-sm text-slate-500 leading-relaxed">Start with a clean slate. Zero constraints, infinite precision.</p>
+</label>
+</div>
+<!-- Data Engine -->
+<div class="relative group cursor-pointer">
+<input class="peer absolute opacity-0" id="tpl-data" name="template" type="radio"/>
+<label class="block h-full p-6 rounded-2xl bg-surface-container-highest border-2 border-transparent peer-checked:border-primary transition-all duration-300" for="tpl-data">
+<div class="h-12 w-12 rounded-xl bg-violet-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary" data-icon="database">database</span>
+</div>
+<p class="font-bold text-lg mb-1">Data Pipeline</p>
+<p class="text-sm text-slate-500 leading-relaxed">Optimized for ingestion and high-frequency stream processing.</p>
+</label>
+</div>
+<!-- Interface Kit -->
+<div class="relative group cursor-pointer">
+<input class="peer absolute opacity-0" id="tpl-ui" name="template" type="radio"/>
+<label class="block h-full p-6 rounded-2xl bg-surface-container-highest border-2 border-transparent peer-checked:border-primary transition-all duration-300" for="tpl-ui">
+<div class="h-12 w-12 rounded-xl bg-emerald-100 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-emerald-600" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+</div>
+<p class="font-bold text-lg mb-1">UI Scaffolding</p>
+<p class="text-sm text-slate-500 leading-relaxed">Pre-built layouts for modern dashboard ecosystems.</p>
+</label>
+</div>
+</div>
+</section>
+<!-- Section: Initial Prompt -->
+<section class="space-y-8">
+<div class="flex items-center gap-4">
+<div class="h-8 w-8 rounded-lg bg-primary-container flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm" data-icon="psychology">psychology</span>
+</div>
+<h3 class="text-xl font-bold font-headline">AI Priming</h3>
+</div>
+<div class="relative p-8 rounded-2xl bg-surface-container-low overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 ai-flux-bar opacity-50"></div>
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<label class="font-mono text-[10px] font-bold text-slate-400 uppercase tracking-tighter">Instructional Payload</label>
+<div class="flex items-center gap-2">
+<span class="h-2 w-2 rounded-full bg-emerald-500"></span>
+<span class="font-mono text-[10px] text-emerald-600 font-bold uppercase">Ready for Input</span>
+</div>
+</div>
+<textarea class="w-full bg-transparent border-none focus:ring-0 p-0 text-lg font-medium placeholder:text-slate-300 resize-none" placeholder="Define the core logic, constraints, and personality of your project's AI..." rows="5"></textarea>
+<div class="pt-4 flex items-center gap-4">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-highest text-slate-600 hover:text-primary transition-colors font-mono text-xs" type="button">
+<span class="material-symbols-outlined text-base" data-icon="attachment">attachment</span>
+                                    Attach Docs
+                                </button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg bg-surface-container-highest text-slate-600 hover:text-primary transition-colors font-mono text-xs" type="button">
+<span class="material-symbols-outlined text-base" data-icon="magic_button">magic_button</span>
+                                    Enhance Prompt
+                                </button>
+</div>
+</div>
+</div>
+</section>
+<!-- Navigation Controls -->
+<div class="pt-12 border-t border-slate-100 flex items-center justify-between">
+<button class="px-8 py-3 rounded-xl font-bold text-slate-400 hover:text-slate-900 transition-colors" type="button">
+                        Discard Draft
+                    </button>
+<div class="flex items-center gap-4">
+<button class="px-8 py-3 rounded-xl font-bold text-slate-600 bg-surface-container-highest hover:bg-surface-container-highest/80 transition-all" type="button">
+                            Save as Draft
+                        </button>
+<button class="px-10 py-3 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-all shadow-xl shadow-primary/30 active:scale-95 duration-300" type="submit">
+                            Create Project
+                        </button>
+</div>
+</div>
+</form>
+</div>
+</main>
+<!-- Contextual FAB - Only for Home/Dashboards, Suppressed here as per logic but shown for structure if it was allowed -->
+<!-- Suppressing FAB on Creation Screen to avoid distraction -->
+</body></html>

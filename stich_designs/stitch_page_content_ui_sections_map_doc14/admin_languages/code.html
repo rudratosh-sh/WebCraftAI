@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Languages Management | WebCraft AI Admin</title>
+<!-- Material Symbols -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Fonts: Inter & JetBrains Mono -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#ebf1ff",
+              "surface-container-highest": "#dce2f3",
+              "secondary": "#6a4fa0",
+              "tertiary-fixed": "#ffdcc6",
+              "surface": "#f9f9ff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "surface-bright": "#f9f9ff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary-container": "#a15100",
+              "surface-tint": "#732ee4",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-fixed-variant": "#523787",
+              "background": "#f9f9ff",
+              "on-surface": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-secondary-container": "#523787",
+              "inverse-primary": "#d2bbff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#151c27",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "tertiary": "#7d3d00",
+              "on-primary-fixed": "#25005a",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "secondary-container": "#c4a7ff",
+              "surface-container-high": "#e2e8f8",
+              "on-surface-variant": "#4a4455",
+              "primary": "#630ed4",
+              "surface-container": "#e7eefe",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#25005a",
+              "surface-variant": "#dce2f3",
+              "on-primary-container": "#ede0ff"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["Inter", "sans-serif"],
+              "mono": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar Anchor -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 dark:bg-slate-900 z-50 hidden md:flex flex-col">
+<div class="p-6 flex flex-col gap-1">
+<div class="flex items-center gap-3 mb-8">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white shadow-lg">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">construction</span>
+</div>
+<div>
+<h1 class="font-sans font-black text-violet-600 text-lg leading-none">WebCraft AI</h1>
+<p class="text-[10px] font-mono uppercase tracking-widest text-slate-500 mt-1">Admin Console</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">group</span> Users
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">security</span> Roles
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span> Plans
+                </a>
+<!-- Active State Logic for Settings/Languages context -->
+<a class="flex items-center gap-3 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg px-4 py-2.5 font-bold shadow-sm font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span> Settings
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">event_note</span> Logs
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">extension</span> Plugins
+                </a>
+</nav>
+<div class="mt-auto pt-10">
+<button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-md hover:bg-primary-container transition-all active:scale-95">
+<span class="material-symbols-outlined">add</span> New Project
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Wrapper -->
+<main class="md:ml-64 min-h-screen flex flex-col">
+<!-- TopNavBar Anchor -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4">
+<div class="relative">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 material-symbols-outlined text-sm">search</span>
+<input class="pl-10 pr-4 py-2 bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-full text-sm focus:ring-2 focus:ring-primary/20 w-64 transition-all" placeholder="Search languages..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-100 dark:bg-slate-800 mx-2"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right hidden sm:block">
+<p class="text-xs font-bold text-on-surface leading-none">Admin Profile</p>
+<p class="text-[10px] text-slate-500 font-mono">SUPER_ADMIN</p>
+</div>
+<img alt="Admin Profile" class="w-9 h-9 rounded-full object-cover border-2 border-primary-container/20" data-alt="Close up portrait of administrative user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDp6Vt0FDaufVU55iAGrF3hHbK2VfUSJkDIUiqr033N_uhv7jXLvBWI4wMyKUIfuUEEGzabFpl0tDymNnPF0E0tgAIFYql2gtb-RR4vLTAkPOif8ed0MXkdS1CpK2fcN-GWcec1LUmidbJPQouLAHDBDvljtBHzshSirsIFQrnPrhzDtnuI1FY_XFWoTVV6XdG4IzcM37Xb4gOpdbzp1kVHrEskNXBc1KRufAjZ9dLXW3J8hsaPeeCQNJEAvbw48pgKN4yRXBnFSrU"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px]"></div>
+</header>
+<!-- Canvas Content -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div class="space-y-2">
+<div class="flex items-center gap-2 text-primary font-mono text-[10px] tracking-[0.2em] uppercase">
+<span class="material-symbols-outlined text-xs">settings_applications</span>
+                        System Configuration
+                    </div>
+<h2 class="text-4xl font-extrabold tracking-tighter text-on-surface">Languages</h2>
+<p class="text-on-surface-variant max-w-lg leading-relaxed">Manage available system localizations, regional formats, and UI text directions for the global platform experience.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-6 py-2.5 bg-surface-container-high text-on-surface font-semibold rounded-xl hover:bg-surface-container-highest transition-colors flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export ISO
+                    </button>
+<button class="px-6 py-2.5 bg-primary text-white font-bold rounded-xl shadow-lg hover:shadow-primary/20 transition-all active:scale-95 flex items-center gap-2 text-sm">
+<span class="material-symbols-outlined text-sm">language</span>
+                        Add Language
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Style Data Display -->
+<div class="grid grid-cols-1 gap-8">
+<!-- Main Data Table Container -->
+<div class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden border border-outline-variant/10">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low/50">
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold">Flag</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold">Language Name</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold">ISO Code</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold">Direction</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold">Active Status</th>
+<th class="px-6 py-4 text-[10px] font-mono uppercase tracking-widest text-slate-500 font-semibold text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-100 dark:divide-slate-800">
+<!-- Row 1: English -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="w-10 h-7 rounded bg-slate-100 flex items-center justify-center text-xl shadow-sm border border-slate-200/50">🇺🇸</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">English (US)</span>
+<span class="text-[10px] text-slate-400 font-mono">System Default</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs bg-surface-container-high px-2 py-1 rounded text-primary font-medium">en-US</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">LTR</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 2: Arabic -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="w-10 h-7 rounded bg-slate-100 flex items-center justify-center text-xl shadow-sm border border-slate-200/50">🇸🇦</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">العربية (Arabic)</span>
+<span class="text-[10px] text-slate-400 font-mono">Regional Pack</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs bg-surface-container-high px-2 py-1 rounded text-primary font-medium">ar-SA</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-amber-100 text-amber-700">RTL</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 3: French -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="w-10 h-7 rounded bg-slate-100 flex items-center justify-center text-xl shadow-sm border border-slate-200/50">🇫🇷</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Français (French)</span>
+<span class="text-[10px] text-slate-400 font-mono">Verified Translation</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs bg-surface-container-high px-2 py-1 rounded text-primary font-medium">fr-FR</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">LTR</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 4: Japanese -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="w-10 h-7 rounded bg-slate-100 flex items-center justify-center text-xl shadow-sm border border-slate-200/50">🇯🇵</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">日本語 (Japanese)</span>
+<span class="text-[10px] text-slate-400 font-mono">Community Managed</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs bg-surface-container-high px-2 py-1 rounded text-primary font-medium">ja-JP</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">LTR</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+<!-- Row 5: Spanish -->
+<tr class="hover:bg-slate-50/80 dark:hover:bg-slate-900/30 transition-colors group">
+<td class="px-6 py-5">
+<div class="w-10 h-7 rounded bg-slate-100 flex items-center justify-center text-xl shadow-sm border border-slate-200/50">🇪🇸</div>
+</td>
+<td class="px-6 py-5">
+<div class="flex flex-col">
+<span class="font-bold text-on-surface">Español (Spanish)</span>
+<span class="text-[10px] text-slate-400 font-mono">Verified Translation</span>
+</div>
+</td>
+<td class="px-6 py-5">
+<span class="font-mono text-xs bg-surface-container-high px-2 py-1 rounded text-primary font-medium">es-ES</span>
+</td>
+<td class="px-6 py-5">
+<span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">LTR</span>
+</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="relative inline-flex items-center cursor-pointer">
+<input checked="" class="sr-only peer" type="checkbox"/>
+<div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-primary"></div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">edit</span>
+</button>
+<button class="p-2 text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined">delete</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Table Footer / Pagination -->
+<div class="px-6 py-4 bg-slate-50/50 dark:bg-slate-900/50 flex items-center justify-between border-t border-slate-100 dark:border-slate-800">
+<p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Showing 5 of 42 languages</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 disabled:opacity-30 transition-all border border-transparent hover:border-outline-variant/20" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<span class="font-mono text-xs font-bold w-8 h-8 flex items-center justify-center bg-primary text-white rounded-lg">1</span>
+<button class="p-2 rounded-lg hover:bg-white dark:hover:bg-slate-800 transition-all border border-transparent hover:border-outline-variant/20">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Secondary Info Section (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<div class="md:col-span-1 bg-violet-600 rounded-2xl p-6 text-white flex flex-col justify-between shadow-xl shadow-violet-200/50">
+<div>
+<span class="material-symbols-outlined text-3xl mb-4" style="font-variation-settings: 'FILL' 1;">translate</span>
+<h3 class="text-xl font-bold mb-2">Translation Sync</h3>
+<p class="text-violet-100 text-xs leading-relaxed opacity-80">Last synchronized with Cloud Translation API 14 minutes ago. 98.4% coverage across all modules.</p>
+</div>
+<button class="mt-6 w-full py-2 bg-white/20 hover:bg-white/30 rounded-xl text-sm font-bold transition-all border border-white/10 backdrop-blur-sm">
+                            Sync Now
+                        </button>
+</div>
+<div class="md:col-span-2 bg-surface-container-high rounded-2xl p-6 border border-outline-variant/20">
+<div class="flex items-center justify-between mb-6">
+<h3 class="text-lg font-bold text-on-surface">Coverage Statistics</h3>
+<span class="text-[10px] font-mono bg-white dark:bg-slate-800 px-2 py-1 rounded text-slate-500">REAL-TIME DATA</span>
+</div>
+<div class="space-y-4">
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+<span>User Interface Core</span>
+<span class="text-primary">100%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-full"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+<span>API Documentation</span>
+<span class="text-primary">82%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[82%]"></div>
+</div>
+</div>
+<div>
+<div class="flex justify-between text-xs font-bold mb-1.5 uppercase tracking-tighter">
+<span>Email Templates</span>
+<span class="text-primary">94%</span>
+</div>
+<div class="h-2 w-full bg-slate-200 dark:bg-slate-700 rounded-full overflow-hidden">
+<div class="h-full bg-primary w-[94%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Branding Spacer -->
+<footer class="mt-auto p-8 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center bg-white/30">
+<p class="text-[10px] font-mono text-slate-400 uppercase tracking-widest">WebCraft AI © 2024 Admin Terminal v2.0.4</p>
+<div class="flex gap-4">
+<a class="text-[10px] font-mono text-slate-400 hover:text-primary transition-colors" href="#">Status</a>
+<a class="text-[10px] font-mono text-slate-400 hover:text-primary transition-colors" href="#">Privacy</a>
+<a class="text-[10px] font-mono text-slate-400 hover:text-primary transition-colors" href="#">Docs</a>
+</div>
+</footer>
+</main>
+<!-- Mobile Bottom Nav -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full bg-white dark:bg-slate-950 border-t border-slate-100 dark:border-slate-800 px-6 py-3 flex justify-between items-center z-50">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-mono uppercase">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-mono uppercase">Users</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-primary">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">settings</span>
+<span class="text-[10px] font-mono uppercase">Config</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">extension</span>
+<span class="text-[10px] font-mono uppercase">Addons</span>
+</button>
+</nav>
+</body></html>

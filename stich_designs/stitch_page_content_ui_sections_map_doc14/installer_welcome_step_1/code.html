@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI Setup - Step 1</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&amp;family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "surface-bright": "#f9f9ff",
+                        "on-error-container": "#93000a",
+                        "surface-container-high": "#e2e8f8",
+                        "outline": "#7b7487",
+                        "error-container": "#ffdad6",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-tertiary-container": "#ffe0cd",
+                        "on-error": "#ffffff",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-primary": "#ffffff",
+                        "secondary": "#6a4fa0",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#d2bbff",
+                        "inverse-surface": "#2a313d",
+                        "secondary-fixed": "#eaddff",
+                        "on-secondary-container": "#523787",
+                        "inverse-primary": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-fixed": "#eaddff",
+                        "surface-container-lowest": "#ffffff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "on-primary-fixed": "#25005a",
+                        "primary": "#630ed4",
+                        "tertiary": "#7d3d00",
+                        "on-secondary-fixed": "#25005a",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#732ee4",
+                        "surface": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-variant": "#dce2f3",
+                        "surface-dim": "#d3daea",
+                        "on-background": "#151c27",
+                        "background": "#f9f9ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "surface-container-highest": "#dce2f3",
+                        "on-surface-variant": "#4a4455",
+                        "primary-container": "#7c3aed",
+                        "inverse-on-surface": "#ebf1ff",
+                        "error": "#ba1a1a",
+                        "tertiary-container": "#a15100",
+                        "on-primary-container": "#ede0ff",
+                        "surface-container": "#e7eefe",
+                        "on-surface": "#151c27",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary-container": "#c4a7ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "2xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .animate-deliberate {
+            animation: deliberate-fade 500ms cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        @keyframes deliberate-fade {
+            from { opacity: 0; transform: translateY(12px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Shell -->
+<nav class="w-full border-b border-slate-100 dark:border-slate-800/50 bg-white dark:bg-slate-900 py-3">
+<div class="flex justify-between items-center px-6 w-full max-w-screen-2xl mx-auto">
+<div class="flex items-center gap-2">
+<span class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">StackFlow</span>
+</div>
+<div class="hidden md:flex items-center gap-8">
+<a class="font-sans text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Documentation</a>
+<a class="font-sans text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Support</a>
+<a class="font-sans text-sm tracking-tight font-medium text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-colors duration-200" href="#">Community</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-full transition-all active:opacity-80 scale-95" data-icon="help_outline">help_outline</button>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-800/50 p-2 rounded-full transition-all active:opacity-80 scale-95" data-icon="settings">settings</button>
+</div>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="flex-grow flex items-center justify-center p-6 relative overflow-hidden">
+<!-- Background Soul Texture -->
+<div class="absolute inset-0 -z-10 opacity-20 pointer-events-none">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] rounded-full bg-primary blur-[120px]"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] rounded-full bg-secondary-container blur-[120px]"></div>
+</div>
+<!-- Installer Wizard Card -->
+<div class="w-full max-w-[480px] bg-surface-container-lowest rounded-2xl shadow-xl shadow-on-surface/5 animate-deliberate p-8 md:p-10">
+<!-- Header Section -->
+<div class="flex flex-col items-center text-center mb-8">
+<div class="w-16 h-16 bg-surface-container-low rounded-2xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-primary text-[48px]" data-icon="rocket_launch" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<h1 class="text-3xl font-extrabold tracking-tighter text-on-surface mb-2">WebCraft AI Setup</h1>
+<p class="text-on-surface-variant font-body text-sm leading-relaxed max-w-[320px]">
+                    Welcome to the next generation of automated deployments. Let's get your environment ready.
+                </p>
+</div>
+<!-- Progress Indicator -->
+<div class="mb-10">
+<div class="flex justify-between items-end mb-3">
+<span class="font-label text-[10px] uppercase tracking-widest text-primary font-bold">Step 1 of 4</span>
+<span class="font-label text-[10px] uppercase tracking-widest text-on-surface-variant">Initialization</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<!-- Progress Bar (AI Flux-Bar style) -->
+<div class="h-full w-1/4 bg-gradient-to-r from-primary to-primary-container rounded-full shadow-[0_0_12px_rgba(99,14,212,0.3)]"></div>
+</div>
+</div>
+<!-- Requirements Checklist (Bento-style items) -->
+<div class="space-y-3 mb-10">
+<h3 class="font-label text-[11px] uppercase tracking-widest text-on-surface-variant font-semibold mb-4">Prerequisites Check</h3>
+<div class="flex items-center p-4 bg-surface-container-low rounded-xl group transition-colors hover:bg-surface-container-high">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-emerald-600 text-[20px]" data-icon="database">database</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold text-on-surface">PostgreSQL</p>
+<p class="text-[11px] text-on-surface-variant font-label">v14.0 or higher</p>
+</div>
+<span class="material-symbols-outlined text-emerald-500" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<div class="flex items-center p-4 bg-surface-container-low rounded-xl group transition-colors hover:bg-surface-container-high">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-amber-600 text-[20px]" data-icon="memory">memory</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold text-on-surface">Redis Cache</p>
+<p class="text-[11px] text-on-surface-variant font-label">Instance connection</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+<div class="flex items-center p-4 bg-surface-container-low rounded-xl group transition-colors hover:bg-surface-container-high">
+<div class="w-8 h-8 rounded-lg bg-surface-container-lowest flex items-center justify-center mr-4">
+<span class="material-symbols-outlined text-violet-600 text-[20px]" data-icon="cloud">cloud</span>
+</div>
+<div class="flex-grow">
+<p class="text-sm font-semibold text-on-surface">R2 Storage</p>
+<p class="text-[11px] text-on-surface-variant font-label">Bucket configuration</p>
+</div>
+<span class="material-symbols-outlined text-outline-variant" data-icon="radio_button_unchecked">radio_button_unchecked</span>
+</div>
+</div>
+<!-- Action Area -->
+<div class="flex flex-col gap-4">
+<button class="w-full bg-primary hover:bg-primary-container text-on-primary font-semibold py-4 rounded-xl transition-all duration-200 active:scale-[0.98] shadow-lg shadow-primary/20">
+                    Begin setup
+                </button>
+<button class="w-full bg-transparent hover:bg-surface-container-high text-on-surface-variant font-label text-[12px] uppercase tracking-widest py-3 rounded-xl transition-all">
+                    Read installation guide
+                </button>
+</div>
+</div>
+</main>
+<!-- Footer Shell -->
+<footer class="w-full py-8 mt-auto pt-8 border-t border-slate-100 dark:border-slate-800/30">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 w-full max-w-7xl mx-auto">
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 mb-4 md:mb-0">© 2024 StackFlow Systems. All rights reserved.</p>
+<div class="flex gap-6">
+<a class="font-mono text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-violet-500 dark:hover:text-violet-400 transition-opacity duration-300" href="#">Privacy Policy</a>
+<a class="font-mono text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-violet-500 dark:hover:text-violet-400 transition-opacity duration-300" href="#">Terms of Service</a>
+<a class="font-mono text-[10px] uppercase tracking-widest text-slate-400 dark:text-slate-600 hover:text-violet-500 dark:hover:text-violet-400 transition-opacity duration-300" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

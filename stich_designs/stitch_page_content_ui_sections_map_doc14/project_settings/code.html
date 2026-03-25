@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Project Settings | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#d2bbff",
+                        "tertiary-container": "#a15100",
+                        "secondary-container": "#c4a7ff",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "on-surface": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "surface": "#f9f9ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "tertiary": "#7d3d00",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#732ee4",
+                        "surface-dim": "#d3daea",
+                        "on-surface-variant": "#4a4455",
+                        "on-primary-container": "#ede0ff",
+                        "error": "#ba1a1a",
+                        "outline": "#7b7487",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#ccc3d8",
+                        "on-primary-fixed": "#25005a",
+                        "secondary": "#6a4fa0",
+                        "primary": "#630ed4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-container": "#7c3aed",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed": "#eaddff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed-dim": "#d2bbff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.75rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Anchor -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-950 py-6 px-4 gap-8 z-50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_awesome_motion</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">WebCraft AI</span>
+<span class="text-[10px] font-bold text-violet-600 uppercase tracking-widest">Pro Plan</span>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-xs font-mono">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="text-xs font-mono">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-xs font-mono">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-xs font-mono">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-xs font-mono">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-violet-700 font-bold border-r-2 border-violet-600 bg-violet-50/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-mono">Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 pt-6 border-t border-slate-100">
+<button class="mb-4 w-full py-2 px-4 bg-primary text-white text-xs font-bold rounded-lg hover:bg-primary-container transition-all shadow-sm">
+                Upgrade Plan
+            </button>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">help</span>
+<span class="text-xs font-mono">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="text-xs font-mono">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Anchor -->
+<header class="fixed top-0 right-0 left-0 h-16 bg-white/80 backdrop-blur-xl flex justify-between items-center pl-[256px] pr-8 z-40">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold text-violet-600">Builder</span>
+<div class="flex gap-6">
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Drafts</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Published</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">History</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:text-violet-500 transition-colors">
+<span class="material-symbols-outlined">account_circle</span>
+</button>
+</div>
+<div class="h-6 w-[1px] bg-slate-200"></div>
+<button class="px-4 py-1.5 text-xs font-bold text-slate-600 hover:text-slate-900 transition-colors">Share</button>
+<button class="px-5 py-1.5 text-xs font-bold bg-primary text-white rounded-full hover:bg-primary-container transition-all shadow-md active:scale-95">Deploy</button>
+</div>
+</header>
+<!-- Main Canvas -->
+<main class="pl-[240px] pt-16 min-h-screen">
+<div class="max-w-5xl mx-auto px-12 py-12">
+<!-- Header Section -->
+<div class="mb-12">
+<nav class="flex items-center gap-2 mb-4 text-[11px] font-mono uppercase tracking-widest text-slate-400">
+<span class="hover:text-violet-500 cursor-pointer transition-colors">Projects</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="hover:text-violet-500 cursor-pointer transition-colors">Nebula Dashboard</span>
+<span class="material-symbols-outlined text-[12px]">chevron_right</span>
+<span class="text-slate-900">Settings</span>
+</nav>
+<h1 class="text-5xl font-black tracking-tight text-on-surface mb-2">Project Settings</h1>
+<p class="text-on-surface-variant font-medium opacity-70">Configure your project environment, AI behavior, and deployment targets.</p>
+</div>
+<!-- Settings Tabs -->
+<div class="flex gap-8 border-b border-outline-variant/30 mb-10">
+<button class="pb-4 text-sm font-semibold text-primary border-b-2 border-primary">General</button>
+<button class="pb-4 text-sm font-semibold text-on-surface-variant hover:text-primary transition-colors">Publishing</button>
+<button class="pb-4 text-sm font-semibold text-on-surface-variant hover:text-rose-500 transition-colors">Danger Zone</button>
+</div>
+<!-- Content Area: Bento Style Grid -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Left Column: Primary Config -->
+<div class="col-span-8 space-y-8">
+<!-- Basic Info Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-violet-500">info</span>
+                            Core Identity
+                        </h2>
+<div class="grid grid-cols-1 gap-6">
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-mono uppercase tracking-widest text-on-surface-variant">Project Name</label>
+<input class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all font-medium" type="text" value="Nebula Dashboard"/>
+</div>
+<div class="flex flex-col gap-2">
+<label class="text-[11px] font-mono uppercase tracking-widest text-on-surface-variant">Description</label>
+<textarea class="w-full bg-surface-container-low border-none rounded-lg px-4 py-3 focus:ring-2 focus:ring-primary/30 transition-all font-medium text-sm leading-relaxed" rows="3">A high-performance analytics interface for real-time nebula cloud monitoring and spatial data visualization.</textarea>
+</div>
+</div>
+</div>
+<!-- AI Instructions Card -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-violet-500">psychology</span>
+                            Custom AI Instructions
+                        </h2>
+<p class="text-xs text-on-surface-variant mb-4 font-medium leading-relaxed">
+                            Define how the WebCraft AI should interpret your brand voice and coding standards for this specific project.
+                        </p>
+<div class="bg-on-surface/5 p-4 rounded-lg border-l-4 border-violet-500 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="text-[10px] font-mono text-violet-700 font-bold uppercase">System Prompt Active</span>
+</div>
+<textarea class="w-full bg-transparent border-none p-0 focus:ring-0 font-mono text-sm text-on-surface leading-relaxed" rows="6">Always use Tailwind utility classes. Prioritize accessibility (WCAG 2.1). Use a "Cyber-Industrial" tone in all generated UI copy. Favor Lucide icons over FontAwesome.</textarea>
+</div>
+<div class="flex justify-end">
+<button class="text-[10px] font-mono text-primary font-bold hover:underline">REVERT TO GLOBAL DEFAULTS</button>
+</div>
+</div>
+</div>
+<!-- Right Column: Secondary Config -->
+<div class="col-span-4 space-y-8">
+<!-- Visual Theme Selection -->
+<div class="bg-surface-container-lowest p-8 rounded-xl shadow-sm border border-outline-variant/10">
+<h2 class="text-lg font-bold mb-6 flex items-center gap-2">
+<span class="material-symbols-outlined text-violet-500">palette</span>
+                            Theme Preset
+                        </h2>
+<div class="space-y-4">
+<!-- Theme Option -->
+<div class="flex items-center gap-4 p-3 bg-surface-container rounded-lg border-2 border-primary cursor-pointer">
+<div class="w-12 h-12 rounded-full bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">auto_awesome</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Midnight Violet</span>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">Current Active</span>
+</div>
+</div>
+<!-- Theme Option -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/20">
+<div class="w-12 h-12 rounded-full bg-emerald-500 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">forest</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Forest Glass</span>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">Switch Theme</span>
+</div>
+</div>
+<!-- Theme Option -->
+<div class="flex items-center gap-4 p-3 hover:bg-surface-container-low rounded-lg transition-colors cursor-pointer border border-transparent hover:border-outline-variant/20">
+<div class="w-12 h-12 rounded-full bg-slate-900 flex items-center justify-center text-white">
+<span class="material-symbols-outlined">dark_mode</span>
+</div>
+<div class="flex flex-col">
+<span class="text-sm font-bold">Terminal Dark</span>
+<span class="text-[10px] font-mono text-on-surface-variant uppercase">Switch Theme</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Project Metadata Mini-Card -->
+<div class="bg-surface-container-low p-6 rounded-xl">
+<div class="space-y-4">
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-mono uppercase text-on-surface-variant">Created</span>
+<span class="text-xs font-bold text-on-surface">Oct 12, 2023</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-mono uppercase text-on-surface-variant">Last Deploy</span>
+<span class="text-xs font-bold text-on-surface">2 hours ago</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-[10px] font-mono uppercase text-on-surface-variant">Framework</span>
+<span class="px-2 py-0.5 bg-violet-100 text-violet-700 rounded text-[9px] font-bold">NEXT.JS 14</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Sticky Save Action Bar -->
+<div class="mt-12 flex items-center justify-between p-6 bg-white/90 backdrop-blur-md rounded-xl shadow-lg shadow-primary/5 border border-primary/10 sticky bottom-8">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-emerald-500 rounded-full animate-pulse"></div>
+<span class="text-sm font-medium text-on-surface-variant">You have unsaved changes in AI Instructions.</span>
+</div>
+<div class="flex gap-4">
+<button class="px-6 py-2.5 text-sm font-bold text-on-surface-variant hover:text-on-surface transition-colors">Discard</button>
+<button class="px-8 py-2.5 bg-primary text-white rounded-lg text-sm font-bold shadow-md hover:bg-primary-container hover:scale-[1.02] active:scale-95 transition-all">
+                        Save Project Changes
+                    </button>
+</div>
+</div>
+</div>
+</main>
+<!-- Project Blueprint Watermark Decoration -->
+<div class="fixed bottom-0 right-0 p-12 opacity-5 pointer-events-none select-none">
+<span class="text-[180px] font-black leading-none tracking-tighter">PROJECT</span>
+</div>
+</body></html>

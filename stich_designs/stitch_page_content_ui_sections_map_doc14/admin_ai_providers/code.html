@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Providers | WebCraft AI Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#ebf1ff",
+              "surface-container-highest": "#dce2f3",
+              "secondary": "#6a4fa0",
+              "tertiary-fixed": "#ffdcc6",
+              "surface": "#f9f9ff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "surface-bright": "#f9f9ff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary-container": "#a15100",
+              "surface-tint": "#732ee4",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-fixed-variant": "#523787",
+              "background": "#f9f9ff",
+              "on-surface": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-secondary-container": "#523787",
+              "inverse-primary": "#d2bbff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#151c27",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "tertiary": "#7d3d00",
+              "on-primary-fixed": "#25005a",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "secondary-container": "#c4a7ff",
+              "surface-container-high": "#e2e8f8",
+              "on-surface-variant": "#4a4455",
+              "primary": "#630ed4",
+              "surface-container": "#e7eefe",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#25005a",
+              "surface-variant": "#dce2f3",
+              "on-primary-container": "#ede0ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+      .ai-flux-bar {
+        background: linear-gradient(90deg, #630ed4, #d2bbff, #630ed4);
+        background-size: 200% 100%;
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 dark:bg-slate-900 z-50">
+<div class="flex flex-col gap-1 p-4">
+<div class="mb-8 px-4 py-2">
+<h1 class="font-sans font-black text-violet-600 text-2xl tracking-tighter">WebCraft AI</h1>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Admin Console</p>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-mono text-xs uppercase tracking-widest">Overview</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="font-mono text-xs uppercase tracking-widest">Users</span>
+</a>
+<!-- Active Tab: Providers -->
+<a class="flex items-center gap-3 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg px-4 py-2.5 font-bold shadow-sm" href="#">
+<span class="material-symbols-outlined">cloud_done</span>
+<span class="font-mono text-xs uppercase tracking-widest">Providers</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-mono text-xs uppercase tracking-widest">Plans</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">receipt_long</span>
+<span class="font-mono text-xs uppercase tracking-widest">Transactions</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span>
+<span class="font-mono text-xs uppercase tracking-widest">Templates</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-mono text-xs uppercase tracking-widest">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-10">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold text-sm flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-sm">add</span>
+                    NEW PROJECT
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-8 py-4">
+<div class="flex items-center gap-4">
+<div class="bg-surface-container-low px-4 py-2 rounded-full flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">search</span>
+<input class="bg-transparent border-none focus:ring-0 text-sm font-label w-64" placeholder="Search resources..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="text-slate-500 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<div class="flex items-center gap-3 group cursor-pointer">
+<div class="text-right">
+<p class="text-xs font-bold leading-none">Admin User</p>
+<p class="text-[10px] text-slate-400 font-label uppercase">Superuser</p>
+</div>
+<img class="h-10 w-10 rounded-full object-cover ring-2 ring-primary/10" data-alt="Admin user profile avatar picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAp2MsN7WAjYlrIhmDEmNra7A6wWmqZS849qhEetdHSR8VxRH6dsx5OSSz6OT5Mdh3Z2VJMaLccHtC5DkaNL36ALWhK_qPk7zC725JugFLbfpYTMdHcngAM8WbU9i9X0zkdR8NyX7pJkAaxcYCS21lAi5pPM0amEUoETTOXBz4cAZOLj2GV817sQLzViUiS_gHNMOg__-mAfASl7OTP-NOJzj45fg2O2r909BmUw3OSx2YyEm-KoHKF6LI21g3sWJzEJ0tyYKcMvFk"/>
+</div>
+</div>
+</div>
+</header>
+<section class="p-10 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="mb-12 flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="font-label text-xs font-bold text-primary tracking-widest uppercase mb-2 block">Configuration</span>
+<h2 class="text-4xl font-black text-on-surface tracking-tighter">AI Providers</h2>
+<p class="text-on-surface-variant mt-2 max-w-xl">Configure system-wide API credentials and default models for the WebCraft AI engine. Connectivity status is monitored in real-time.</p>
+</div>
+<div class="flex gap-3">
+<button class="bg-surface-container-highest text-on-surface font-bold px-6 py-3 rounded-xl flex items-center gap-2 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined">refresh</span>
+                        Refresh Status
+                    </button>
+</div>
+</div>
+<!-- Bento Grid Layout for Providers -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+<!-- OpenAI Card (Large Feature) -->
+<div class="md:col-span-8 bg-surface-container-lowest rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden group border border-transparent hover:border-primary/20 transition-all">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex items-start justify-between mb-8">
+<div class="flex items-center gap-5">
+<div class="h-16 w-16 bg-slate-900 rounded-2xl flex items-center justify-center text-white text-3xl font-black">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h3 class="text-2xl font-extrabold tracking-tight">OpenAI</h3>
+<div class="flex items-center gap-2 mt-1">
+<span class="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-label text-[10px] uppercase font-bold text-emerald-600 tracking-widest">Active &amp; Operational</span>
+</div>
+</div>
+</div>
+<div class="flex gap-2">
+<span class="bg-primary/10 text-primary text-[10px] font-bold px-3 py-1 rounded-full font-label tracking-tighter">PREMIUM</span>
+<button class="h-10 w-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+</div>
+<div class="space-y-6">
+<div class="space-y-2">
+<label class="font-label text-[10px] uppercase font-bold text-slate-400 tracking-widest">Master API Key</label>
+<div class="relative flex items-center">
+<input class="w-full bg-surface-container-low border-none rounded-xl px-5 py-4 font-label text-sm focus:ring-1 focus:ring-primary/30" readonly="" type="password" value="sk-proj-************************************"/>
+<div class="absolute right-3 flex items-center gap-1">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">visibility</span></button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors"><span class="material-symbols-outlined text-sm">content_copy</span></button>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface-container-low/50 p-4 rounded-xl border border-outline-variant/10">
+<p class="font-label text-[9px] text-slate-400 uppercase tracking-widest">Latency</p>
+<p class="text-xl font-bold mt-1 tracking-tighter">240ms</p>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-xl border border-outline-variant/10">
+<p class="font-label text-[9px] text-slate-400 uppercase tracking-widest">Success Rate</p>
+<p class="text-xl font-bold mt-1 tracking-tighter">99.8%</p>
+</div>
+<div class="bg-surface-container-low/50 p-4 rounded-xl border border-outline-variant/10">
+<p class="font-label text-[9px] text-slate-400 uppercase tracking-widest">Credits</p>
+<p class="text-xl font-bold mt-1 tracking-tighter text-emerald-600">$4,281.40</p>
+</div>
+</div>
+</div>
+<div class="mt-8 flex items-center gap-4">
+<button class="bg-primary text-on-primary px-8 py-3 rounded-xl font-bold text-sm shadow-md hover:shadow-primary/30 active:scale-95 transition-all">Update Key</button>
+<button class="text-primary font-bold text-sm flex items-center gap-2 hover:translate-x-1 transition-transform group/btn">
+                            Test connection
+                            <span class="material-symbols-outlined text-sm group-hover/btn:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Usage Chart Area -->
+<div class="md:col-span-4 bg-surface-container-high rounded-2xl p-6 flex flex-col">
+<div class="mb-4">
+<h4 class="font-bold text-lg tracking-tight">API Traffic</h4>
+<p class="font-label text-[10px] uppercase text-slate-500 tracking-widest">Last 24 Hours</p>
+</div>
+<div class="flex-grow flex items-end gap-1 px-2">
+<!-- Abstract Bar Chart Representation -->
+<div class="bg-primary/20 w-full h-1/4 rounded-t-sm"></div>
+<div class="bg-primary/30 w-full h-2/5 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-1/3 rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-1/2 rounded-t-sm"></div>
+<div class="bg-primary w-full h-3/4 rounded-t-sm"></div>
+<div class="bg-primary/60 w-full h-4/5 rounded-t-sm"></div>
+<div class="bg-primary/80 w-full h-full rounded-t-sm"></div>
+<div class="bg-primary/40 w-full h-2/3 rounded-t-sm"></div>
+<div class="bg-primary/20 w-full h-1/2 rounded-t-sm"></div>
+<div class="bg-primary/50 w-full h-3/5 rounded-t-sm"></div>
+</div>
+<div class="mt-6 flex items-center justify-between text-xs font-label text-slate-500 uppercase font-bold tracking-widest">
+<span>00:00</span>
+<span>12:00</span>
+<span>23:59</span>
+</div>
+</div>
+<!-- Anthropic Card -->
+<div class="md:col-span-6 bg-surface-container-lowest rounded-2xl p-8 border border-transparent hover:border-primary/20 transition-all flex flex-col group">
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 bg-amber-100 rounded-xl flex items-center justify-center text-amber-700">
+<span class="material-symbols-outlined text-3xl">psychology</span>
+</div>
+<h3 class="text-xl font-black">Anthropic</h3>
+</div>
+<div class="bg-amber-100 text-amber-800 text-[10px] font-bold px-3 py-1 rounded-full font-label tracking-widest uppercase italic">High Priority</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="space-y-1">
+<label class="font-label text-[9px] uppercase font-bold text-slate-400">Claude-3 Opus Key</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-label text-sm" readonly="" type="password" value="ant-api-************************"/>
+</div>
+<div class="flex items-center justify-between py-2 border-b border-outline-variant/20">
+<span class="text-xs font-label font-bold text-slate-500">LAST TEST</span>
+<span class="text-xs font-bold text-emerald-600 flex items-center gap-1">
+<span class="material-symbols-outlined text-xs">check_circle</span>
+                                2 mins ago
+                            </span>
+</div>
+</div>
+<div class="mt-auto flex gap-4">
+<button class="bg-surface-container-highest text-on-surface hover:bg-primary hover:text-white transition-all w-full py-3 rounded-xl font-bold text-xs">TEST CONNECTION</button>
+<button class="bg-surface-container-low p-3 rounded-xl hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined">settings</span></button>
+</div>
+</div>
+<!-- DeepSeek Card (Error State Simulation) -->
+<div class="md:col-span-6 bg-surface-container-lowest rounded-2xl p-8 border-2 border-rose-100 transition-all flex flex-col group relative">
+<div class="absolute top-4 right-4 h-2 w-2 rounded-full bg-rose-500"></div>
+<div class="flex items-center justify-between mb-8">
+<div class="flex items-center gap-4">
+<div class="h-12 w-12 bg-slate-100 rounded-xl flex items-center justify-center text-slate-800">
+<span class="material-symbols-outlined text-3xl">hub</span>
+</div>
+<h3 class="text-xl font-black">DeepSeek</h3>
+</div>
+<div class="bg-rose-100 text-rose-800 text-[10px] font-bold px-3 py-1 rounded-full font-label tracking-widest uppercase">Connection Failed</div>
+</div>
+<div class="space-y-4 mb-8">
+<div class="space-y-1">
+<label class="font-label text-[9px] uppercase font-bold text-slate-400">V3 Coder Key</label>
+<input class="w-full bg-surface-container-low border-none rounded-xl px-4 py-3 font-label text-sm text-rose-400" readonly="" type="password" value="ds-6f2************************"/>
+</div>
+<div class="bg-rose-50 p-4 rounded-xl border border-rose-100">
+<p class="text-[11px] text-rose-800 font-medium">Error: Invalid API key or insufficient balance. Check DeepSeek console for details.</p>
+</div>
+</div>
+<div class="mt-auto flex gap-4">
+<button class="bg-rose-600 text-white w-full py-3 rounded-xl font-bold text-xs flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-xs">refresh</span>
+                            RETRY CONNECTION
+                        </button>
+<button class="bg-surface-container-low p-3 rounded-xl hover:bg-surface-container-high transition-colors"><span class="material-symbols-outlined text-sm">edit</span></button>
+</div>
+</div>
+<!-- Signature Component: AI Flux Bar & Custom Provider -->
+<div class="md:col-span-12 bg-slate-950 rounded-2xl p-1 shadow-2xl overflow-hidden group">
+<div class="bg-slate-900/50 backdrop-blur-xl rounded-[14px] p-8">
+<div class="flex flex-col md:flex-row items-center gap-10">
+<div class="flex-grow">
+<h3 class="text-2xl font-black text-white tracking-tight mb-3">Add Custom AI Provider</h3>
+<p class="text-slate-400 text-sm max-w-lg mb-6 leading-relaxed">Connecting a local LLM or proprietary endpoint? Use our Flux Bridge to integrate any OpenAI-compatible API into your workflow with zero downtime.</p>
+<div class="h-2 w-full bg-slate-800 rounded-full overflow-hidden mb-8">
+<div class="ai-flux-bar h-full w-[60%] animate-pulse"></div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<input class="bg-slate-800/50 border-none rounded-xl px-4 py-3 text-white text-sm focus:ring-1 focus:ring-violet-500 font-label" placeholder="Provider Name" type="text"/>
+<input class="bg-slate-800/50 border-none rounded-xl px-4 py-3 text-white text-sm focus:ring-1 focus:ring-violet-500 font-label" placeholder="Base Endpoint (URL)" type="text"/>
+</div>
+</div>
+<div class="flex-shrink-0">
+<button class="h-32 w-32 rounded-2xl bg-violet-600 hover:bg-violet-500 text-white flex flex-col items-center justify-center gap-3 group transition-all active:scale-95 shadow-xl shadow-violet-600/20">
+<span class="material-symbols-outlined text-4xl group-hover:rotate-90 transition-transform">add</span>
+<span class="text-[10px] font-black tracking-widest uppercase">Register</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Footer Decoration -->
+<footer class="p-10 text-center opacity-30 select-none pointer-events-none">
+<p class="font-label text-[10px] uppercase tracking-[1em] text-on-surface">Precision Core 1.4.11</p>
+</footer>
+</main>
+<!-- Success Toast Mockup -->
+<div class="fixed bottom-10 right-10 z-[60] flex items-center gap-4 bg-slate-900 text-white p-4 pl-6 pr-6 rounded-2xl shadow-2xl border border-white/10 animate-in slide-in-from-bottom-5 duration-500">
+<div class="h-8 w-8 rounded-full bg-emerald-500 flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg">done_all</span>
+</div>
+<div>
+<p class="text-sm font-bold">API Test Success</p>
+<p class="text-[10px] text-slate-400 font-label">OpenAI responding in 184ms</p>
+</div>
+<button class="ml-4 text-slate-500 hover:text-white"><span class="material-symbols-outlined text-sm">close</span></button>
+</div>
+</body></html>

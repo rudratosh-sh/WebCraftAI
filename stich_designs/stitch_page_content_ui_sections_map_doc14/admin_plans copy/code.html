@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plans Management - WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "background": "#f9f9ff",
+                        "primary-container": "#7c3aed",
+                        "error": "#ba1a1a",
+                        "on-tertiary": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#d2bbff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "surface-dim": "#d3daea",
+                        "on-primary-container": "#ede0ff",
+                        "on-surface-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#c4a7ff",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#25005a",
+                        "on-surface": "#151c27",
+                        "tertiary-container": "#a15100",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "tertiary": "#7d3d00",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#6a4fa0",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#ebf1ff",
+                        "outline": "#7b7487",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#732ee4",
+                        "primary": "#630ed4"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body selection:bg-primary-container selection:text-on-primary-container">
+<!-- Admin Shell Layout -->
+<div class="flex min-h-screen">
+<!-- SideNavBar -->
+<aside class="w-64 h-screen border-r-0 bg-slate-50 flex flex-col py-6 px-4 sticky top-0 overflow-y-auto">
+<div class="flex items-center gap-3 mb-10 px-2">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" data-icon="architecture">architecture</span>
+</div>
+<div class="flex flex-col">
+<span class="text-xl font-black tracking-tight text-slate-900">WebCraft AI</span>
+<span class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Enterprise Admin</span>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-mono text-sm">Overview</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="font-mono text-sm">Users</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="admin_panel_settings">admin_panel_settings</span>
+<span class="font-mono text-sm">Roles</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-violet-700 font-bold border-r-2 border-violet-600 bg-slate-200/50" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-mono text-sm">Plans</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="receipt_long">receipt_long</span>
+<span class="font-mono text-sm">Subscriptions</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="swap_horiz">swap_horiz</span>
+<span class="font-mono text-sm">Transactions</span>
+</a>
+<div class="pt-4 pb-2 px-3 text-[10px] font-bold text-slate-400 uppercase tracking-widest">System</div>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-mono text-sm">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-mono text-sm">Settings</span>
+</a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 font-medium hover:bg-slate-200/50 transition-colors mb-2" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span class="font-mono text-sm">Documentation</span>
+</a>
+<div class="bg-slate-100 p-4 rounded-2xl flex items-center gap-3">
+<img alt="Admin User Avatar" class="w-8 h-8 rounded-full bg-white shadow-sm" data-alt="User avatar profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5Ffu3YXSMbxexgmbOXnIQpGz2MR_sB16129Y5NundUryy4HCmJ1NBKKZNtXJyTlipFEwKWxFldszXS1xN9yVUn_B26lNByj0_4yXvfOdAxQjdPJiVwznbkG2e3XZv744522PW4Mi3ImifmV_PYHE55Qqk-ztXoCMvNnFvvjsXl6b2w-9fDNa40Ap2CzzspnttW7XT6v2CKmCkYZ-SoodKfBKlArePVSgFHLEbEVPwJaTF-Qi7irEQo9_onO_ZaPrAU1qw1Xpeykw"/>
+<div class="flex flex-col min-w-0">
+<span class="text-xs font-bold truncate">Alex Morgan</span>
+<span class="text-[10px] text-slate-500 font-mono">ROOT_ADMIN</span>
+</div>
+<button class="ml-auto text-slate-400 hover:text-error transition-colors">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- TopNavBar -->
+<header class="h-16 flex justify-between items-center w-full px-8 sticky top-0 z-40 bg-white/80 backdrop-blur-xl shadow-sm">
+<div class="flex items-center gap-8">
+<div class="flex gap-6 items-center">
+<a class="text-sm font-semibold text-violet-600 border-b-2 border-violet-600 h-16 flex items-center" href="#">Dashboard</a>
+<a class="text-sm text-slate-500 hover:text-slate-900 transition-colors h-16 flex items-center" href="#">Analytics</a>
+<a class="text-sm text-slate-500 hover:text-slate-900 transition-colors h-16 flex items-center" href="#">System Health</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative group">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 material-symbols-outlined text-slate-400 text-lg" data-icon="search">search</span>
+<input class="pl-10 pr-4 py-1.5 bg-slate-50 border-none rounded-full text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Global search..." type="text"/>
+</div>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-error rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+</header>
+<!-- Page Canvas -->
+<div class="p-8 max-w-7xl mx-auto w-full">
+<!-- Page Header -->
+<div class="flex justify-between items-end mb-10">
+<div>
+<h1 class="text-4xl font-black tracking-tight text-on-background mb-2">Plans</h1>
+<p class="text-on-surface-variant max-w-lg">Manage your subscription tiers, usage limits, and pricing strategy for the WebCraft ecosystem.</p>
+</div>
+<button class="px-6 py-3 bg-primary text-white font-bold rounded-xl flex items-center gap-2 hover:bg-primary-container transition-all shadow-lg shadow-primary/20 active:scale-95 duration-300">
+<span class="material-symbols-outlined" data-icon="add">add</span>
+                        Add plan
+                    </button>
+</div>
+<!-- Plans Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Plan Card: Starter -->
+<div class="group relative bg-surface-container-lowest p-1 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-grab active:cursor-grabbing border border-transparent hover:border-primary/10">
+<div class="bg-surface-container-highest rounded-xl p-6 h-full flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-slate-600" data-icon="rocket_launch">rocket_launch</span>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 hover:bg-white rounded-md transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded-md transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-1">Starter</h3>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-3xl font-black">$0</span>
+<span class="text-on-surface-variant text-sm font-mono">/mo</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Credits</span>
+<span class="text-sm font-bold">1,000</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Projects</span>
+<span class="text-sm font-bold">3</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Subdomains</span>
+<span class="text-sm font-bold">1</span>
+</div>
+</div>
+<div class="space-y-3 mb-8 flex-1">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Basic AI Templates
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Community Support
+                                </div>
+<div class="flex items-center gap-2 text-sm text-slate-400 line-through">
+<span class="material-symbols-outlined text-[18px]" data-icon="cancel">cancel</span>
+                                    Custom Domains
+                                </div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-[10px] font-mono uppercase">Drag to reorder</span>
+</div>
+<span class="px-2 py-0.5 bg-slate-200 rounded text-[10px] font-bold text-slate-600 uppercase">Active</span>
+</div>
+</div>
+</div>
+<!-- Plan Card: Pro (Featured) -->
+<div class="group relative bg-primary p-1 rounded-2xl shadow-xl shadow-primary/20 transform scale-105 z-10 cursor-grab active:cursor-grabbing">
+<div class="bg-surface-container-lowest rounded-xl p-6 h-full flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-primary-container rounded-lg flex items-center justify-center shadow-lg shadow-primary/10">
+<span class="material-symbols-outlined text-white" data-icon="bolt">bolt</span>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 hover:bg-slate-100 rounded-md transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-slate-100 rounded-md transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<div class="flex items-center gap-2 mb-1">
+<h3 class="text-xl font-bold">Pro</h3>
+<span class="bg-primary/10 text-primary text-[10px] font-black px-2 py-0.5 rounded-full uppercase">Most Popular</span>
+</div>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-4xl font-black">$49</span>
+<span class="text-on-surface-variant text-sm font-mono">/mo</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Credits</span>
+<span class="text-sm font-bold">Unlimited</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Projects</span>
+<span class="text-sm font-bold">50</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Subdomains</span>
+<span class="text-sm font-bold">25</span>
+</div>
+</div>
+<div class="space-y-3 mb-8 flex-1">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Advanced AI Models
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Priority 24/7 Support
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Custom Domain Mapping
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    White-labeling Options
+                                </div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-[10px] font-mono uppercase">Drag to reorder</span>
+</div>
+<span class="px-2 py-0.5 bg-primary/10 rounded text-[10px] font-bold text-primary uppercase">Public</span>
+</div>
+</div>
+</div>
+<!-- Plan Card: Enterprise -->
+<div class="group relative bg-surface-container-lowest p-1 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300 cursor-grab active:cursor-grabbing border border-transparent hover:border-primary/10">
+<div class="bg-surface-container-highest rounded-xl p-6 h-full flex flex-col">
+<div class="flex justify-between items-start mb-6">
+<div class="w-12 h-12 bg-white rounded-lg flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-slate-600" data-icon="corporate_fare">corporate_fare</span>
+</div>
+<div class="flex gap-1">
+<button class="p-1.5 hover:bg-white rounded-md transition-colors text-slate-400 hover:text-primary">
+<span class="material-symbols-outlined text-lg" data-icon="edit">edit</span>
+</button>
+<button class="p-1.5 hover:bg-white rounded-md transition-colors text-slate-400 hover:text-error">
+<span class="material-symbols-outlined text-lg" data-icon="delete">delete</span>
+</button>
+</div>
+</div>
+<h3 class="text-xl font-bold mb-1">Enterprise</h3>
+<div class="flex items-baseline gap-1 mb-6">
+<span class="text-3xl font-black">$299</span>
+<span class="text-on-surface-variant text-sm font-mono">/mo</span>
+</div>
+<div class="space-y-4 mb-8">
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Credits</span>
+<span class="text-sm font-bold">Custom Tier</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Projects</span>
+<span class="text-sm font-bold">Unlimited</span>
+</div>
+<div class="flex justify-between items-center py-2 border-b border-outline-variant/30">
+<span class="text-xs font-mono uppercase tracking-wider text-slate-500">Subdomains</span>
+<span class="text-sm font-bold">Unlimited</span>
+</div>
+</div>
+<div class="space-y-3 mb-8 flex-1">
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Dedicated Account Manager
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    SSO &amp; SAML Auth
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    API Enterprise Access
+                                </div>
+<div class="flex items-center gap-2 text-sm text-on-surface-variant">
+<span class="material-symbols-outlined text-emerald-600 text-[18px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                                    Service Level Agreements
+                                </div>
+</div>
+<div class="mt-auto pt-4 flex items-center justify-between">
+<div class="flex items-center gap-2 text-slate-400">
+<span class="material-symbols-outlined text-sm" data-icon="drag_indicator">drag_indicator</span>
+<span class="text-[10px] font-mono uppercase">Drag to reorder</span>
+</div>
+<span class="px-2 py-0.5 bg-slate-200 rounded text-[10px] font-bold text-slate-600 uppercase">Internal</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Action Section / Bottom Stats -->
+<div class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container p-6 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="trending_up">trending_up</span>
+</div>
+<div>
+<div class="text-sm font-mono text-slate-500 uppercase tracking-tighter">Plan Adoption</div>
+<div class="text-2xl font-black text-on-surface">+12.5% this mo.</div>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="monetization_on">monetization_on</span>
+</div>
+<div>
+<div class="text-sm font-mono text-slate-500 uppercase tracking-tighter">Avg. Revenue / User</div>
+<div class="text-2xl font-black text-on-surface">$24.80</div>
+</div>
+</div>
+<div class="bg-surface-container p-6 rounded-2xl flex items-center gap-4">
+<div class="w-12 h-12 bg-violet-100 text-violet-600 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+</div>
+<div>
+<div class="text-sm font-mono text-slate-500 uppercase tracking-tighter">Active Subscriptions</div>
+<div class="text-2xl font-black text-on-surface">1,492</div>
+</div>
+</div>
+</div>
+<!-- Plan Reorder Note -->
+<div class="mt-8 flex justify-center">
+<div class="inline-flex items-center gap-3 px-4 py-2 bg-surface-container-low rounded-full border border-outline-variant/20 text-xs text-on-surface-variant font-medium">
+<span class="material-symbols-outlined text-[16px]" data-icon="info">info</span>
+                        Rearrange cards to change the display order on the customer pricing page.
+                        <button class="text-primary font-bold hover:underline">Save Order</button>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- Floating AI Assistant Button (Contextual) -->
+<div class="fixed bottom-8 right-8">
+<button class="w-14 h-14 bg-on-background text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition-transform active:scale-95 group">
+<span class="material-symbols-outlined group-hover:rotate-12 transition-transform" data-icon="auto_awesome">auto_awesome</span>
+</button>
+</div>
+</body></html>

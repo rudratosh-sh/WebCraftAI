@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Admin System Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "inverse-on-surface": "#ebf1ff",
+              "on-error": "#ffffff",
+              "outline-variant": "#ccc3d8",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary-container": "#ffe0cd",
+              "tertiary-container": "#a15100",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "surface-container-low": "#f0f3ff",
+              "surface-bright": "#f9f9ff",
+              "primary-fixed": "#eaddff",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed": "#25005a",
+              "on-primary": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "surface-dim": "#d3daea",
+              "on-primary-container": "#ede0ff",
+              "on-secondary": "#ffffff",
+              "on-background": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "tertiary-fixed-dim": "#ffb784",
+              "tertiary": "#7d3d00",
+              "secondary-fixed": "#eaddff",
+              "on-tertiary-fixed": "#301400",
+              "inverse-primary": "#d2bbff",
+              "surface-container": "#e7eefe",
+              "surface-tint": "#732ee4",
+              "primary": "#630ed4",
+              "on-surface-variant": "#4a4455",
+              "inverse-surface": "#2a313d",
+              "error": "#ba1a1a",
+              "surface": "#f9f9ff",
+              "surface-container-high": "#e2e8f8",
+              "primary-container": "#7c3aed",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary-container": "#523787",
+              "secondary": "#6a4fa0",
+              "background": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-fixed": "#25005a",
+              "secondary-container": "#c4a7ff",
+              "on-error-container": "#93000a",
+              "surface-container-highest": "#dce2f3",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        body { font-family: 'Inter', sans-serif; overflow: hidden; }
+        .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+        .glass-panel { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+    </style>
+</head>
+<body class="bg-surface text-on-surface h-screen flex flex-col">
+<!-- TopNavBar -->
+<header class="w-full border-b border-slate-100 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm dark:shadow-none flex justify-between items-center max-w-full px-8 sticky top-0 z-50 py-3">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tight text-slate-900 dark:text-white">WebCraft AI</span>
+<nav class="hidden md:flex gap-6 items-center">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4" href="#">Users</a>
+<a class="text-violet-600 dark:text-violet-400 font-semibold border-b-2 border-violet-600 pb-4" href="#">Settings</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 pb-4" href="#">Logs</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+<div class="w-8 h-8 rounded-full bg-primary-container flex items-center justify-center text-white text-xs font-bold">
+<img alt="Admin Profile" class="w-full h-full rounded-full object-cover" data-alt="Professional male user profile avatar headshot" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAL3hpAov64gO9m3NuEJWmKqT6RlY9LqG9V5mY9FKhPDXSsBSSCIsG5kRJwJetlUhZZcxrk3wv_yXnoSXnNFCqDmWUzf6Hq7-FmJbLa2x2MUrTupVHIg1gu6iCLk9WvaViaReYgZR5Cu996taaaFUnCAD_W45ga_YGWbFAAaN7DstJyWb65CU_2bEZ7pSG9EK_ObnZa367IXphpWBvjy5UD7ZXCNzSUJrJdE1TaplKrFZAjomQ-5XLaaYjzhbV_xKdMrhTzlnh8UPg"/>
+</div>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden">
+<!-- SideNavBar -->
+<aside class="h-screen w-72 flex-col border-r border-slate-100 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 flex flex-col p-4 gap-2">
+<div class="px-4 py-6 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary-container rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</div>
+<div>
+<h2 class="font-mono text-xs uppercase tracking-wider font-bold text-violet-600">System Admin</h2>
+<p class="font-mono text-[10px] text-slate-400">v2.4.0-stable</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 bg-white dark:bg-slate-900 text-violet-600 dark:text-violet-400 shadow-sm rounded-lg font-bold font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+<span>Email</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="psychology">psychology</span>
+<span>AI Settings</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span>Billing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="lock_open">lock_open</span>
+<span>Auth</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="language">language</span>
+<span>Domains</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="policy">policy</span>
+<span>GDPR</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="group_add">group_add</span>
+<span>Referral</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-900/50 rounded-lg transition-transform hover:translate-x-1 font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="extension">extension</span>
+<span>Integrations</span>
+</a>
+</nav>
+<div class="mt-auto space-y-1">
+<button class="w-full py-2 px-4 mb-4 rounded-lg bg-violet-100 text-violet-700 font-mono text-[10px] uppercase font-bold hover:bg-violet-200 transition-colors">
+                    Clear System Cache
+                </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="contact_support">contact_support</span>
+<span>Support</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 rounded-lg font-mono text-xs uppercase tracking-wider" href="#">
+<span class="material-symbols-outlined" data-icon="menu_book">menu_book</span>
+<span>Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 overflow-y-auto bg-surface-container-low p-8">
+<div class="max-w-4xl mx-auto">
+<div class="flex flex-col md:flex-row justify-between items-end mb-8 gap-4">
+<div>
+<span class="font-mono text-xs text-primary font-bold tracking-widest uppercase mb-2 block">System Configuration</span>
+<h1 class="text-4xl font-extrabold tracking-tight text-on-surface">Email Delivery</h1>
+<p class="text-on-surface-variant mt-2 max-w-lg">Configure how the system sends transactional emails, including password resets, notifications, and billing alerts.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-4 py-2 bg-white text-on-surface font-semibold rounded-xl shadow-sm border border-slate-100 hover:bg-slate-50 transition-all">
+<span class="material-symbols-outlined text-lg" data-icon="send">send</span>
+                            Test Email
+                        </button>
+<button class="flex items-center gap-2 px-6 py-2 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">
+                            Save Changes
+                        </button>
+</div>
+</div>
+<!-- Settings Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<!-- Provider Selection Card -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="cloud_queue">cloud_queue</span>
+<h3 class="text-lg font-bold">Email Provider</h3>
+</div>
+<div class="space-y-4">
+<label class="block">
+<span class="text-xs font-mono font-bold text-slate-500 uppercase block mb-2">Service Provider</span>
+<div class="grid grid-cols-2 gap-3">
+<button class="flex items-center justify-center gap-2 p-4 rounded-xl border-2 border-primary bg-primary/5 text-primary font-bold">
+<span class="material-symbols-outlined" data-icon="auto_awesome" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+                                        Resend
+                                    </button>
+<button class="flex items-center justify-center gap-2 p-4 rounded-xl border-2 border-slate-100 text-slate-400 font-medium hover:border-slate-200 transition-colors">
+<span class="material-symbols-outlined" data-icon="dns">dns</span>
+                                        SMTP
+                                    </button>
+</div>
+</label>
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-slate-500 uppercase">API Key</label>
+<div class="relative">
+<input class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 font-mono text-sm focus:ring-2 focus:ring-primary/30 transition-all" type="password" value="re_1234567890abcdefghijklmnop"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined text-xl" data-icon="visibility">visibility</span>
+</button>
+</div>
+<p class="text-[10px] text-slate-400 font-medium">Your Resend API key is used to authenticate requests. Keep it secret.</p>
+</div>
+</div>
+</div>
+<!-- Sender Identity Card -->
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm space-y-6">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="badge">badge</span>
+<h3 class="text-lg font-bold">Sender Identity</h3>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-slate-500 uppercase">From Name</label>
+<input class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all" placeholder="e.g. Acme Corp" type="text" value="WebCraft AI Team"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-slate-500 uppercase">From Email</label>
+<input class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all" placeholder="noreply@domain.com" type="email" value="hello@webcraft.ai"/>
+</div>
+<div class="space-y-2">
+<label class="block text-xs font-mono font-bold text-slate-500 uppercase">Reply-To Address</label>
+<input class="w-full bg-slate-50 border-none rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all" type="email" value="support@webcraft.ai"/>
+</div>
+</div>
+</div>
+<!-- Regional Settings Card -->
+<div class="md:col-span-2 bg-white rounded-2xl p-1 overflow-hidden">
+<div class="bg-primary/5 p-6 flex flex-col md:flex-row gap-6 items-center">
+<div class="w-12 h-12 rounded-full bg-white flex items-center justify-center text-primary shadow-sm shrink-0">
+<span class="material-symbols-outlined" data-icon="verified_user">verified_user</span>
+</div>
+<div class="flex-1">
+<h4 class="font-bold text-slate-900">Email Verification Mode</h4>
+<p class="text-sm text-slate-600">When enabled, all new users must verify their email addresses before accessing the platform features.</p>
+</div>
+<div class="shrink-0">
+<button class="relative inline-flex h-6 w-11 items-center rounded-full bg-primary transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2">
+<span class="inline-block h-4 w-4 transform rounded-full bg-white transition-transform translate-x-6"></span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Footer Log / Status -->
+<div class="mt-8 flex items-center justify-between px-2">
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+<span class="font-mono text-[10px] text-slate-500 uppercase font-bold">Mail System: Active</span>
+</div>
+<div class="h-4 w-px bg-slate-200"></div>
+<span class="font-mono text-[10px] text-slate-400">Last successful sync: 2 mins ago</span>
+</div>
+<button class="text-xs font-bold text-primary hover:underline flex items-center gap-1">
+<span class="material-symbols-outlined text-sm" data-icon="history">history</span>
+                        View Delivery Logs
+                    </button>
+</div>
+</div>
+</main>
+</div>
+<!-- AI Flux-Bar Signature Component -->
+<div class="fixed bottom-0 left-0 right-0 h-1 z-50 overflow-hidden bg-slate-100">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim animate-[shimmer_2s_infinite] w-[40%]" style="filter: blur(4px);"></div>
+</div>
+</body></html>

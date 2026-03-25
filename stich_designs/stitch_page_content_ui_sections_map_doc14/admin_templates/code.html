@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Admin Templates</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#ebf1ff",
+              "surface-container-highest": "#dce2f3",
+              "secondary": "#6a4fa0",
+              "tertiary-fixed": "#ffdcc6",
+              "surface": "#f9f9ff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "surface-bright": "#f9f9ff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary-container": "#a15100",
+              "surface-tint": "#732ee4",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-fixed-variant": "#523787",
+              "background": "#f9f9ff",
+              "on-surface": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-secondary-container": "#523787",
+              "inverse-primary": "#d2bbff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#151c27",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "tertiary": "#7d3d00",
+              "on-primary-fixed": "#25005a",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "secondary-container": "#c4a7ff",
+              "surface-container-high": "#e2e8f8",
+              "on-surface-variant": "#4a4455",
+              "primary": "#630ed4",
+              "surface-container": "#e7eefe",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#25005a",
+              "surface-variant": "#dce2f3",
+              "on-primary-container": "#ede0ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f9f9ff;
+        color: #151c27;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+    </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+<!-- SideNavBar -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 dark:bg-slate-900 z-50 hidden md:block">
+<div class="flex flex-col gap-1 p-4">
+<div class="px-4 py-6 mb-4">
+<div class="font-sans font-black text-violet-600 text-2xl tracking-tighter">WebCraft AI</div>
+<div class="font-mono text-[10px] uppercase tracking-widest text-slate-500 mt-1">Admin Console</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">group</span> Users
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">security</span> Roles
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span> Plans
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">autorenew</span> Subscriptions
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Transactions
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">construction</span> Builders
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">cloud_done</span> Providers
+                </a>
+<a class="flex items-center gap-3 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg px-4 py-2.5 font-bold shadow-sm font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard_customize</span> Templates
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">event_note</span> Logs
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">extension</span> Plugins
+                </a>
+</nav>
+<div class="mt-8 px-4">
+<button class="w-full bg-primary text-on-primary py-3 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform duration-200 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined">add</span> New Project
+                </button>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-lg text-sm focus:ring-2 focus:ring-violet-500/30 transition-all" placeholder="Search templates..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full bg-violet-100 overflow-hidden ring-2 ring-white ring-offset-2 ring-offset-slate-100 cursor-pointer">
+<img alt="Admin Profile" class="h-full w-full object-cover" data-alt="Professional avatar of a female admin user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB9mxrBchjW3Afw5635vfgGOb8KQPX2ak2MuRmbCFcinZ6Aq34aaadDa05NnenKIZcF5df4Z0AILcoMQb7XEJZE4-ufXDP3r8bWxVo-H8Jt3cL9lbIyd7rJaxfWfEk7w7tmBtFxB7R_hNujTU5KRkVmYMecQOavuOMORs3XghFomMzZO7PdqvaRQErfS1hIKIM8w3snyJC5IpPIIIDIXb8RnBjru_ITKYH8FcpGuPfAA7bwQPyHHQ5COxrqPFLLUrzuHCFy8EpQKlw"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px]"></div>
+</header>
+<!-- Canvas -->
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Page Header -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h1 class="text-4xl font-extrabold tracking-tighter text-on-surface mb-2">Starter Templates</h1>
+<p class="text-on-surface-variant font-medium">Manage and deploy pre-configured blueprints for your global users.</p>
+</div>
+<div class="flex gap-3">
+<button class="px-5 py-2.5 font-mono text-xs uppercase tracking-widest border border-outline-variant text-on-surface-variant rounded-lg hover:bg-surface-container-high transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-base">filter_list</span> Filter
+                    </button>
+<button class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-bold shadow-lg shadow-primary/25 hover:bg-primary-container transition-all flex items-center gap-2 active:scale-95">
+<span class="material-symbols-outlined text-base">add_box</span> Create Template
+                    </button>
+</div>
+</div>
+<!-- Dashboard Statistics (Precise & Minimalist) -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1">
+<span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Total Active</span>
+<span class="text-3xl font-black text-primary">24</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1">
+<span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Free Tier</span>
+<span class="text-3xl font-black text-secondary">08</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1">
+<span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Pro Tier</span>
+<span class="text-3xl font-black text-tertiary-container">16</span>
+</div>
+<div class="bg-surface-container-low p-6 rounded-2xl flex flex-col gap-1">
+<span class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Avg Conversion</span>
+<span class="text-3xl font-black text-on-surface">32%</span>
+</div>
+</div>
+<!-- Templates Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Template Card 1 -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col border border-transparent hover:border-primary/10">
+<div class="relative aspect-video overflow-hidden">
+<img alt="SaaS Starter" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Screenshot of a modern minimalist SaaS dashboard template" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDGyYtomaFv_oDDeEUy57uhLItgXLKCYofDeOxNroVFNPQnz4ET8BR6qiq3F6qgbrgLwbdmSrp1mHsiB-SSSE5xYsmrbdgLcWFz__fN6_8NtOyoTCSrlWYuZVv3yUfRqooyjGskxvhmQCJoJ32MwBicvagZFN0oVmKFQAeai8vW0qXUtsqI5LPRAyIxe8jm77-HNlMZNm9OdEVRjY54njYoebBsfKH1FcfkaWad4ZJX41PP0nM0nan1TzKtJTgS_Es5pxOHbdoIXuw"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-mono text-[10px] uppercase tracking-widest flex items-center gap-1"><span class="material-symbols-outlined text-xs">visibility</span> Preview Template</span>
+</div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-2 py-1 rounded bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-tighter shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Active
+                            </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-3">
+<h3 class="title-lg font-bold text-on-surface leading-tight">Modern SaaS Dashboard</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-[10px] font-bold uppercase tracking-wider">Pro</span>
+</div>
+<p class="text-sm text-on-surface-variant body-md line-clamp-2 mb-6 leading-relaxed">A complete administrative layout with analytics integration and dark mode support.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-slate-100">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-slate-200 border-2 border-white overflow-hidden">
+<img alt="U1" class="object-cover" data-alt="Circular avatar of a template contributor" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAuPwRXpY_Aef3OHvQjf3JhBkyk45gTS8KlJdS-Cldw2guSX8uqyqadGmFpCa77oiBtsO-k_eDOFditZ7spcIetUFMvHzUqvxiRuj9tT7urJ-GUPrkHn4yyDJJUr1BVFpQLGmoduVi4TmIBGiOeaTCMCJE-ORr1vWYPx8ylpuf6wfmbE8UbkFAjgaggv_IMrx7d4S6VDUvyMGk2_bXkMYWj1oGlRB9wtT-INKZf92RcESByUUGG0CHWNjGXjzyAi2c3ct4Ihm5-oY"/>
+</div>
+<div class="h-6 w-6 rounded-full bg-slate-300 border-2 border-white overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+                                    +12
+                                </div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Template Card 2 -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col border border-transparent hover:border-primary/10">
+<div class="relative aspect-video overflow-hidden">
+<img alt="Portfolio" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Screenshot of an elegant personal portfolio template" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBUiWRQIF0vEo7MCXMNP2HWfWUMLIeCItRkojFwJzs4eat5L_1qtFAUELwrq5NUx9wI9c3xpXWwNIAa5Zfvk8AiRpUz6JNVdAQXYRecEbj0PDVjmJNGFK9eZh6CaPGj1VL34a58mwU4kjK7qk6S03uTrilXAviQE01Mnv1V3HgGatugpncj-xRO_WoMdrJAwKkYsqMGtu6NRb2w7X58IxooViTo5DH2jKGoTZhsxh9SsVqYZ2By5AEqZ-N7dWZwfZ8wijAOo6wUytY"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-mono text-[10px] uppercase tracking-widest flex items-center gap-1"><span class="material-symbols-outlined text-xs">visibility</span> Preview Template</span>
+</div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-2 py-1 rounded bg-emerald-500 text-white text-[10px] font-bold uppercase tracking-tighter shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]" style="font-variation-settings: 'FILL' 1;">check_circle</span> Active
+                            </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-3">
+<h3 class="title-lg font-bold text-on-surface leading-tight">Creative Portfolio</h3>
+<span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-600 font-mono text-[10px] font-bold uppercase tracking-wider">Free</span>
+</div>
+<p class="text-sm text-on-surface-variant body-md line-clamp-2 mb-6 leading-relaxed">Elegant minimalist layout focused on high-quality imagery and typography for designers.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-slate-100">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-slate-200 border-2 border-white overflow-hidden">
+<img alt="U2" class="object-cover" data-alt="Avatar of a male template user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuANDykriscKOV7R9gHgdoImWAqv8qiha3GV5ZCzOV_0coMw5EmSeoWZAa4SI68GB-vfyqfHwqZQ-qoTPH2vxICVTcf2YqQFIEI2KH8ovrOF_Br9cH9MiIVtfvhpILEJnQ2WheTQnOinhjW0lD30m5OkS4GEPTCuz0ajRDhct79Fj5R1T0wYNpG1KkTiSSrUyuV5cWtf4gYptmXnLodlDAhkCClIheMDyKkhyLRWrsCFQI2Q4PKiAAdi_dWBxSX-HRHQI3a2x55qzlw"/>
+</div>
+<div class="h-6 w-6 rounded-full bg-slate-300 border-2 border-white overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+                                    +45
+                                </div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Template Card 3 -->
+<div class="group bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col border border-transparent hover:border-primary/10">
+<div class="relative aspect-video overflow-hidden">
+<img alt="Storefront" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" data-alt="Screenshot of a high-performance e-commerce template" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA6Q2kZj3dtG_4MPltUmwXNV_MLIPy5oWbArKzDYtTWusV0TNCRjdKtdsShv7dNDvoA0JnCgoX_utZOCSuXhC0_QxfKBhuQlh-Fk97dZDWaMNy2XlZhs-yQAzkJzPmGRgsHaSyXGj3VoGzbiktcRfVBYnPLrc-NkmCK7pbGVdc1aLBcZyVq_NNQOY4etOq6OtyA8r04aKA8m2S_jtdyav9PgJtbSnmEJmyA-DllZH28eCwhcRQOYJLg-tfxxtKWZhCVXL2eh55eMbk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity flex items-end p-4">
+<span class="text-white font-mono text-[10px] uppercase tracking-widest flex items-center gap-1"><span class="material-symbols-outlined text-xs">visibility</span> Preview Template</span>
+</div>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-2 py-1 rounded bg-amber-500 text-white text-[10px] font-bold uppercase tracking-tighter shadow-sm flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">pause_circle</span> Inactive
+                            </span>
+</div>
+</div>
+<div class="p-6 flex flex-col flex-1">
+<div class="flex justify-between items-start mb-3">
+<h3 class="title-lg font-bold text-on-surface leading-tight">E-commerce Pro</h3>
+<span class="px-2 py-0.5 rounded-full bg-primary/10 text-primary font-mono text-[10px] font-bold uppercase tracking-wider">Pro</span>
+</div>
+<p class="text-sm text-on-surface-variant body-md line-clamp-2 mb-6 leading-relaxed">Full-stack commerce solution including checkout flow, inventory management, and CRM.</p>
+<div class="mt-auto pt-6 flex items-center justify-between border-t border-slate-100">
+<div class="flex -space-x-2">
+<div class="h-6 w-6 rounded-full bg-slate-200 border-2 border-white overflow-hidden">
+<img alt="U3" class="object-cover" data-alt="User avatar for template stats" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDcpGO-f-ainH-IwEAzEJ3X39Y_L9vtCyNc8q3kKsafR1pOEWC3Mq7nx-godcIqBhsVrEaxEaU58FQMMhrBgY7PCuoW4JpH8VMFTOWlK7NRVwhxInOdm9wJ4GFYbji14rgsU98kC4JNgzWgyLeVNN1aGo4o64eJJ0EqPKJgnPktPJJQGPNMeijcRXNyM6mVdlR_k7UCryekF_XrinVq7KBQpGXChA2CTSfylBQuXdJUPhTWBHRSQfhw2gJ9An0hKWMG_omcNRFU1xE"/>
+</div>
+<div class="h-6 w-6 rounded-full bg-slate-300 border-2 border-white overflow-hidden flex items-center justify-center text-[10px] font-bold text-white">
+                                    +8
+                                </div>
+</div>
+<div class="flex items-center gap-1">
+<button class="p-2 text-on-surface-variant hover:text-primary hover:bg-primary/5 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">edit</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-rose-500 hover:bg-rose-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">delete</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:text-on-surface hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Add Template Skeleton Card -->
+<button class="border-2 border-dashed border-outline-variant rounded-2xl p-8 flex flex-col items-center justify-center gap-4 group hover:border-primary/40 hover:bg-primary/5 transition-all duration-300">
+<div class="h-16 w-16 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-4xl">add</span>
+</div>
+<div class="text-center">
+<p class="font-bold text-on-surface">Add New Template</p>
+<p class="text-xs text-on-surface-variant font-mono mt-1">Upload JSON or ZIP</p>
+</div>
+</button>
+</div>
+<!-- Footer Pagination (Technical Precision) -->
+<div class="mt-16 flex items-center justify-between pt-8 border-t border-slate-200">
+<p class="font-mono text-[10px] uppercase tracking-widest text-on-surface-variant">Showing 3 of 24 Templates</p>
+<div class="flex items-center gap-2">
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined">chevron_left</span>
+</button>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-bold text-xs">1</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant font-bold text-xs hover:bg-surface-container-high">2</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant font-bold text-xs hover:bg-surface-container-high">3</button>
+</div>
+<button class="p-2 rounded-lg border border-outline-variant text-on-surface-variant hover:bg-surface-container-high">
+<span class="material-symbols-outlined">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 right-0 md:hidden bg-white/80 dark:bg-slate-950/80 backdrop-blur-md z-50 flex items-center justify-around px-6 py-3 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="p-2 text-primary font-semibold flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">dashboard_customize</span>
+<span class="text-[10px] uppercase font-mono tracking-tighter">Templates</span>
+</button>
+<button class="p-2 text-slate-500 flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] uppercase font-mono tracking-tighter">Users</span>
+</button>
+<button class="p-2 text-slate-500 flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined">payments</span>
+<span class="text-[10px] uppercase font-mono tracking-tighter">Plans</span>
+</button>
+<button class="p-2 text-slate-500 flex flex-col items-center gap-0.5">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] uppercase font-mono tracking-tighter">Settings</span>
+</button>
+</nav>
+</body></html>

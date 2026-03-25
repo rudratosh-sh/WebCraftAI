@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Navigation</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#523787",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#d2bbff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-surface-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "surface-dim": "#d3daea",
+                        "on-primary-container": "#ede0ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#c4a7ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "primary-container": "#7c3aed",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "outline": "#7b7487",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#732ee4",
+                        "primary": "#630ed4",
+                        "on-surface": "#151c27",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary-fixed": "#25005a",
+                        "tertiary-container": "#a15100",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "tertiary": "#7d3d00",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#6a4fa0"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter", "sans-serif"],
+                        "body": ["Inter", "sans-serif"],
+                        "label": ["JetBrains Mono", "monospace"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono-accent { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface min-h-screen">
+<!-- TopAppBar Shell Implementation -->
+<header class="fixed top-0 w-full z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-violet-600 dark:text-violet-400 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 active:scale-95">
+                    menu
+                </button>
+<h1 class="text-lg font-bold tracking-tighter text-slate-900 dark:text-slate-50">WebCraft AI</h1>
+</div>
+<div class="flex items-center gap-2">
+<button class="material-symbols-outlined text-slate-500 dark:text-slate-400 p-2 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors duration-200 active:scale-95">
+                    search
+                </button>
+</div>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-[1px] w-full"></div>
+</header>
+<!-- Overlay for Drawer -->
+<div class="fixed inset-0 bg-on-surface/20 backdrop-blur-sm z-40"></div>
+<!-- NavigationDrawer Shell Implementation -->
+<aside class="fixed inset-y-0 left-0 w-72 z-50 rounded-r-3xl bg-white dark:bg-slate-900 shadow-2xl shadow-slate-900/10 flex flex-col h-full overflow-hidden">
+<!-- Drawer Header / Brand -->
+<div class="p-8 pb-4">
+<div class="flex flex-col gap-6">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<span class="text-xl font-black text-slate-900 dark:text-slate-50 tracking-tighter">WebCraft AI</span>
+</div>
+<!-- Profile Section -->
+<div class="flex items-center gap-4 p-3 bg-surface-container-low rounded-2xl">
+<img alt="Alex Rivers" class="w-12 h-12 rounded-xl object-cover" data-alt="Close up portrait of a professional man" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBL2hRWRrbNvKEDAsv1oky8n1_gHcnsq29R5WznGx_SPGMe6CnNhN6N2D8eENKNOkgQE_-dPzbugTaR55lAsFwDCtLXfnePSnw5PEk5cBENzo44v4nNGETNyOFyiF9ljR1PDvwKAYmyo1_0c8YXMoB-XtTwLML3RhDkuGV7yFvxmuMP5VP-qJr52MgItXlwLmJANRwDgTtiEqbh2oD1nteHrxqiSsd5LUxsXgeg9oquE-ePcBGVOucAZaE9wGvpuVy1wGqSsATUaJs"/>
+<div class="flex flex-col">
+<span class="text-sm font-bold text-slate-900 dark:text-slate-50">Alex Rivers</span>
+<span class="text-[10px] mono-accent font-medium text-primary uppercase tracking-wider">Pro Plan</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Navigation Content -->
+<nav class="flex-1 px-4 overflow-y-auto space-y-8 py-6">
+<!-- Group: Main -->
+<div>
+<p class="px-4 mb-3 text-[10px] mono-accent font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Main</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-xl px-4 py-3 transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]" style="font-variation-settings: 'FILL' 1;">folder_open</span>
+<span class="text-sm font-mono tracking-tight">Projects</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">description</span>
+<span class="text-sm font-mono tracking-tight">Files</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">payments</span>
+<span class="text-sm font-mono tracking-tight">Billing</span>
+</a>
+</div>
+</div>
+<!-- Group: Settings -->
+<div>
+<p class="px-4 mb-3 text-[10px] mono-accent font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Settings</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">account_circle</span>
+<span class="text-sm font-mono tracking-tight">Account</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">psychology</span>
+<span class="text-sm font-mono tracking-tight">AI Settings</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">notifications</span>
+<span class="text-sm font-mono tracking-tight">Notifications</span>
+</a>
+</div>
+</div>
+<!-- Group: Help -->
+<div>
+<p class="px-4 mb-3 text-[10px] mono-accent font-bold uppercase tracking-widest text-slate-400 dark:text-slate-500">Help</p>
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+<span class="text-sm font-mono tracking-tight">Documentation</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50 rounded-xl transition-all duration-300" href="#">
+<span class="material-symbols-outlined text-[20px]">support_agent</span>
+<span class="text-sm font-mono tracking-tight">Support</span>
+</a>
+</div>
+</div>
+</nav>
+<!-- Bottom Actions -->
+<div class="p-6 mt-auto">
+<div class="pt-6 border-t border-slate-100 dark:border-slate-800">
+<button class="w-full flex items-center justify-center gap-2 bg-slate-900 dark:bg-slate-50 text-white dark:text-slate-900 rounded-2xl py-4 font-bold text-sm hover:opacity-90 active:scale-95 transition-all">
+<span class="material-symbols-outlined text-[20px]">logout</span>
+                    Log Out
+                </button>
+<div class="mt-4 flex justify-center">
+<span class="text-[10px] mono-accent text-slate-400 dark:text-slate-600">v2.4.0</span>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="pt-24 px-6 md:pl-80 transition-all duration-500">
+<div class="max-w-4xl mx-auto">
+<!-- Bento Grid Preview -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Large Feature Card -->
+<div class="md:col-span-2 aspect-video bg-gradient-to-br from-primary to-primary-container rounded-3xl p-8 relative overflow-hidden flex flex-col justify-end shadow-xl shadow-primary/20">
+<div class="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -mr-20 -mt-20 blur-3xl"></div>
+<div class="relative z-10">
+<span class="mono-accent text-[12px] text-white/80 uppercase tracking-widest mb-2 block">System Status</span>
+<h2 class="text-3xl font-bold text-white mb-2 leading-tight tracking-tight">AI Engine Pulse: Optimal</h2>
+<p class="text-white/70 max-w-sm mb-6">Your creative workflow is being enhanced by 12 active neural clusters.</p>
+<div class="h-1.5 w-full bg-white/20 rounded-full overflow-hidden">
+<div class="h-full bg-white w-3/4 rounded-full"></div>
+</div>
+</div>
+</div>
+<!-- Secondary Stat Card -->
+<div class="bg-surface-container-highest rounded-3xl p-6 flex flex-col justify-between">
+<div class="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shadow-sm">
+<span class="material-symbols-outlined text-primary">analytics</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-500 mb-1">Tokens Remaining</h3>
+<p class="text-4xl font-black text-on-surface">84.2k</p>
+</div>
+<div class="pt-4 flex items-center gap-2">
+<span class="text-[10px] mono-accent text-emerald-600 bg-emerald-50 px-2 py-1 rounded-full">+12% vs last week</span>
+</div>
+</div>
+<!-- Action Card 1 -->
+<div class="bg-white rounded-3xl p-6 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-violet-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-violet-600" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 leading-tight">New Project</h4>
+<p class="text-xs text-slate-500">Start from a template</p>
+</div>
+</div>
+<!-- Action Card 2 -->
+<div class="bg-white rounded-3xl p-6 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-amber-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-amber-600" style="font-variation-settings: 'FILL' 1;">bolt</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 leading-tight">Auto-Optimize</h4>
+<p class="text-xs text-slate-500">Run site diagnostics</p>
+</div>
+</div>
+<!-- Action Card 3 -->
+<div class="bg-white rounded-3xl p-6 shadow-sm flex items-center gap-4 hover:shadow-md transition-shadow cursor-pointer">
+<div class="w-14 h-14 rounded-2xl bg-emerald-100 flex items-center justify-center">
+<span class="material-symbols-outlined text-emerald-600" style="font-variation-settings: 'FILL' 1;">share</span>
+</div>
+<div>
+<h4 class="font-bold text-slate-900 leading-tight">Share Assets</h4>
+<p class="text-xs text-slate-500">Invite your team</p>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar for Mobile (Shared Component Logic) -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-[2rem] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<div class="flex justify-around items-center h-20 px-4 pb-safe">
+<a class="flex flex-col items-center justify-center text-violet-600 dark:text-violet-400 scale-110" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">grid_view</span>
+<span class="text-[10px] font-mono tracking-widest uppercase mt-1">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-violet-500 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span class="text-[10px] font-mono tracking-widest uppercase mt-1">Drafts</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-violet-500 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">inventory_2</span>
+<span class="text-[10px] font-mono tracking-widest uppercase mt-1">Assets</span>
+</a>
+<a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 hover:text-violet-500 transition-all duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-mono tracking-widest uppercase mt-1">Teams</span>
+</a>
+</div>
+</nav>
+</body></html>

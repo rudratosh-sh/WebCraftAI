@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#d2bbff",
+                        "tertiary-container": "#a15100",
+                        "secondary-container": "#c4a7ff",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "on-surface": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "surface": "#f9f9ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "tertiary": "#7d3d00",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#732ee4",
+                        "surface-dim": "#d3daea",
+                        "on-surface-variant": "#4a4455",
+                        "on-primary-container": "#ede0ff",
+                        "error": "#ba1a1a",
+                        "outline": "#7b7487",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#ccc3d8",
+                        "on-primary-fixed": "#25005a",
+                        "secondary": "#6a4fa0",
+                        "primary": "#630ed4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-container": "#7c3aed",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed": "#eaddff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed-dim": "#d2bbff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+        .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+        .custom-scrollbar::-webkit-scrollbar-thumb { background: #ccc3d8; border-radius: 10px; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary/20 overflow-hidden h-screen flex">
+<!-- SideNavBar (Suppressed as per "Destination" Rule for specific focused tasks, but including the SideNav logic if needed. However, the prompt asks for a full-screen split panel specific to Builder Chat, implying the focused workspace layout) -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 flex flex-col bg-slate-50 border-r border-outline-variant z-50">
+<div class="flex flex-col py-6 px-4 gap-8 h-full">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">auto_awesome_motion</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 tracking-tight">WebCraft AI</h1>
+<p class="text-[10px] font-mono uppercase tracking-widest text-primary font-bold">Pro Plan</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-violet-700 font-bold border-r-2 border-violet-600 bg-violet-50/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">folder</span>
+<span class="text-xs font-mono uppercase tracking-wider">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">auto_awesome_motion</span>
+<span class="text-xs font-mono uppercase tracking-wider">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">category</span>
+<span class="text-xs font-mono uppercase tracking-wider">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 hover:text-slate-900 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">bar_chart</span>
+<span class="text-xs font-mono uppercase tracking-wider">Analytics</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1">
+<a class="flex items-center gap-3 px-3 py-2 text-slate-500 hover:bg-slate-200/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined text-[20px]">help</span>
+<span class="text-xs font-mono uppercase tracking-wider">Help</span>
+</a>
+<div class="p-3 bg-surface-container-high rounded-xl mt-4">
+<p class="text-[10px] font-mono text-on-surface-variant mb-2">Usage 84% <span class="mx-1 text-slate-300">•</span> This build: 12 credits</p>
+<div class="h-1 bg-outline-variant rounded-full overflow-hidden">
+<div class="w-4/5 h-full bg-primary"></div>
+</div>
+<button class="mt-3 w-full py-2 bg-primary text-white text-[10px] font-mono uppercase tracking-tighter rounded-lg font-bold hover:bg-primary-container transition-all">Upgrade Plan</button>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Workspace Area -->
+<main class="flex-1 ml-[240px] flex flex-col h-screen">
+<!-- TopAppBar -->
+<header class="h-16 flex justify-between items-center w-full px-8 bg-white/80 backdrop-blur-xl shadow-sm z-40 border-b border-slate-100">
+<div class="flex items-center gap-6">
+<button class="w-10 h-10 flex items-center justify-center rounded-full hover:bg-surface-container-low transition-colors">
+<span class="material-symbols-outlined text-on-surface">arrow_back</span>
+</button>
+<div class="flex items-center gap-3">
+<input class="bg-transparent border-none text-lg font-bold text-on-surface focus:ring-0 p-0 w-auto min-w-[100px]" type="text" value="SaaS Dashboard Builder"/>
+<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-700 text-[10px] font-mono font-bold uppercase tracking-wider">Live Sync</span>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center bg-surface-container-low px-3 py-1.5 rounded-full gap-2 border border-outline-variant/20">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-[11px] font-mono uppercase font-bold tracking-tight text-on-surface-variant">Builder Active</span>
+</div>
+<div class="h-8 w-[1px] bg-outline-variant/30"></div>
+<button class="px-4 py-2 text-xs font-mono uppercase tracking-widest text-on-surface hover:text-primary transition-all">Share</button>
+<button class="px-6 py-2 bg-primary text-white rounded-full text-xs font-mono uppercase tracking-widest font-bold shadow-lg shadow-primary/20 hover:scale-[1.02] transition-transform">Deploy</button>
+<div class="flex items-center gap-2 ml-2">
+<span class="material-symbols-outlined text-on-surface-variant p-2 hover:bg-surface-container-low rounded-full cursor-pointer">notifications</span>
+<div class="w-8 h-8 rounded-full bg-surface-container-highest overflow-hidden">
+<img alt="User Profile" data-alt="User profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC_AhBouxJxx97OaG68k_IQjlp0uiSByUP1HBn8s9xpByM114BTpBuQKEbmR01S6hajA1OGmJbrVEwtfbiZvHw5eVzh_mi1rmDEGLUvvPSzIGE19z8MQcIp-46eyHnIfHVbu9Iq0jeYPtWHOQVgfvtrtUl67hFUETfccGk-K_scQ_NTuIeSljifiCff2G0RW-6CJTYHKTv09sHovAlJm1hujdZZdLwqgJaP4vXBAUT-i0ai4DQMXuzxuFCdYbyWNJBo2TFQMlRp_lM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- Split Panel Interface -->
+<section class="flex-1 flex overflow-hidden">
+<!-- Left Panel: Chat -->
+<div class="w-[450px] border-r border-outline-variant/30 bg-white flex flex-col">
+<div class="flex-1 overflow-y-auto p-6 space-y-8 custom-scrollbar">
+<!-- Message: User -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex-shrink-0">
+<img alt="User" class="w-full h-full object-cover" data-alt="Small avatar of user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCRdOmhaZiwUUdkOb56b9npBLtkJwGEXD79oeljXiLcmIE-fsKYXY4ueRNZTu7P10YhWDykrlTfKr2rno_J36UXmg5Suv4eHNQpAU-A5Ts7Lo75lolLBrCmdCAFg8Xzfw8ET5VPaPEjYEIUMU23IX9vCfauY0rJb4NkAP-qGvCisMJczSzNGDVQ7Z-gCmHWEYOAzc_IjQ_MqN1KsqSz7DpjUdTYhYa49Orr0LyJFgEgz-DmFDAcgQhjSbhsh0k9ZuvzZBHu3K7NDYk"/>
+</div>
+<div class="space-y-2 max-w-[85%]">
+<p class="text-xs font-mono text-on-surface-variant uppercase tracking-tighter font-bold">You</p>
+<div class="p-4 bg-surface-container-low rounded-2xl rounded-tl-none">
+<p class="text-sm leading-relaxed text-on-surface">Can you create a dark themed analytics dashboard with a custom violet-to-emerald gradient for the main growth chart?</p>
+</div>
+</div>
+</div>
+<!-- Message: Assistant Thinking -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<div class="space-y-3 max-w-[85%]">
+<p class="text-xs font-mono text-primary uppercase tracking-tighter font-bold">WebCraft AI</p>
+<!-- Thinking State -->
+<div class="flex items-center gap-2 py-1 px-3 bg-violet-50 text-violet-600 rounded-full w-fit">
+<span class="material-symbols-outlined text-sm animate-spin">cyclone</span>
+<span class="text-[10px] font-mono uppercase tracking-wider font-bold">Analyzing Architecture...</span>
+</div>
+<div class="p-4 bg-primary/5 rounded-2xl rounded-tl-none space-y-3">
+<p class="text-sm leading-relaxed text-on-surface">I'll design a high-precision dashboard with the requested theme. I'll need to define several custom color variables for the growth components.</p>
+<!-- Tool Call -->
+<div class="bg-white/50 border border-primary/20 rounded-xl p-3 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">terminal</span>
+<span class="text-[11px] font-mono text-on-surface-variant">tool: generate_component</span>
+</div>
+<span class="text-[10px] font-mono text-emerald-600 font-bold uppercase">Success</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Message: Result/Confirmation -->
+<div class="flex gap-4">
+<div class="w-8 h-8 rounded-full bg-primary flex-shrink-0 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_awesome</span>
+</div>
+<div class="space-y-2 max-w-[85%]">
+<p class="text-xs font-mono text-primary uppercase tracking-tighter font-bold">WebCraft AI</p>
+<div class="p-4 bg-primary/5 rounded-2xl rounded-tl-none">
+<p class="text-sm leading-relaxed text-on-surface">The layout is ready. You can now see the "Growth Analytics" module in the preview panel. I've implemented the violet-emerald mesh gradient as requested. How does it look?</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Input Area -->
+<div class="p-6 border-t border-outline-variant/30 bg-white">
+<div class="mb-4 p-3 bg-amber-50 border border-amber-200 rounded-xl flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-amber-600 text-sm">warning</span>
+<p class="text-xs text-amber-800 font-medium">Low credits: You have 2 credits remaining. Some features may be limited.</p>
+</div>
+<div class="flex gap-3">
+<a class="text-[11px] font-bold text-primary uppercase tracking-wider hover:underline" href="#">Upgrade</a>
+<a class="text-[11px] font-bold text-on-surface-variant uppercase tracking-wider hover:underline" href="#">Add API Key</a>
+</div>
+</div><div class="relative bg-surface-container-low rounded-2xl border border-outline-variant/20 focus-within:ring-2 focus-within:ring-primary/30 transition-all p-2 opacity-60 grayscale-[0.5]">
+<div class="flex gap-2 mb-3 overflow-x-auto pb-1 custom-scrollbar">
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-outline-variant/30 text-[11px] font-medium text-on-surface-variant hover:border-primary hover:text-primary transition-colors">Add a footer</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-outline-variant/30 text-[11px] font-medium text-on-surface-variant hover:border-primary hover:text-primary transition-colors">Change hero color</button>
+<button class="whitespace-nowrap px-3 py-1.5 rounded-full bg-white border border-outline-variant/30 text-[11px] font-medium text-on-surface-variant hover:border-primary hover:text-primary transition-colors">Make it mobile responsive</button>
+</div><textarea class="w-full bg-transparent border-none focus:ring-0 text-sm p-3 min-h-[100px] resize-none text-on-surface placeholder:text-on-surface-variant/50" disabled="true" placeholder="Type instructions here..."></textarea>
+<div class="flex items-center justify-between px-2 pb-1">
+<div class="flex gap-2">
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">attach_file</span>
+</button>
+<button class="p-2 text-on-surface-variant hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined">image</span>
+</button>
+</div>
+<button class="w-10 h-10 text-white rounded-xl shadow-lg shadow-primary/30 flex items-center justify-center hover:scale-105 transition-transform bg-slate-300 shadow-none cursor-not-allowed" disabled="true">
+<span class="material-symbols-outlined">send</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Panel: Preview -->
+<div class="flex-1 bg-surface-container-low flex flex-col relative">
+<!-- Viewport Toggles -->
+<div class="absolute top-6 left-1/2 -translate-x-1/2 z-30 flex items-center bg-white/60 backdrop-blur-md p-1.5 rounded-full border border-outline-variant/20 shadow-xl">
+<button class="px-4 py-1.5 rounded-full text-primary bg-white shadow-sm flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">desktop_windows</span>
+<span class="text-[10px] font-mono uppercase font-bold">Desktop</span>
+</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">tablet_mac</span>
+<span class="text-[10px] font-mono uppercase font-bold">Tablet</span>
+</button>
+<button class="px-4 py-1.5 rounded-full text-on-surface-variant hover:text-on-surface flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">smartphone</span>
+<span class="text-[10px] font-mono uppercase font-bold">Mobile</span>
+</button>
+</div>
+<!-- Preview Frame -->
+<div class="flex-1 p-12 pt-24">
+<div class="w-full h-full bg-white rounded-2xl shadow-2xl overflow-hidden border border-outline-variant/20 flex flex-col">
+<!-- Frame Header -->
+<div class="h-10 bg-surface-container-high border-b border-outline-variant/20 flex items-center px-4 gap-2">
+<div class="flex gap-1.5">
+<div class="w-2.5 h-2.5 rounded-full bg-rose-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-amber-400"></div>
+<div class="w-2.5 h-2.5 rounded-full bg-emerald-400"></div>
+</div>
+<div class="mx-auto bg-white/50 px-3 py-1 rounded text-[10px] font-mono text-on-surface-variant">localhost:3000/dashboard</div>
+</div>
+<!-- Content Loading Skeleton (AI Flux-Bar style) -->
+<div class="flex-1 p-8 space-y-6 overflow-hidden">
+<div class="flex items-center justify-between mb-8">
+<div class="h-8 w-48 bg-surface-container rounded-lg animate-pulse"></div>
+<div class="flex gap-4">
+<div class="h-10 w-10 bg-surface-container rounded-full animate-pulse"></div>
+<div class="h-10 w-32 bg-surface-container rounded-lg animate-pulse"></div>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-6 h-full">
+<!-- AI Flux-Bar / Gradient Component Placeholder -->
+<div class="col-span-8 h-80 bg-surface-container rounded-3xl relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-br from-primary/10 via-emerald-400/10 to-transparent animate-pulse"></div>
+<div class="absolute bottom-8 left-8 right-8 h-2/3 flex items-end gap-3">
+<!-- Placeholder Bar Chart -->
+<div class="flex-1 bg-primary/20 rounded-t-xl h-1/4"></div>
+<div class="flex-1 bg-primary/20 rounded-t-xl h-2/5"></div>
+<div class="flex-1 bg-primary/20 rounded-t-xl h-1/2"></div>
+<div class="flex-1 bg-primary/40 rounded-t-xl h-4/5 shadow-[0_0_20px_rgba(99,14,212,0.3)]"></div>
+<div class="flex-1 bg-primary/20 rounded-t-xl h-3/5"></div>
+<div class="flex-1 bg-primary/20 rounded-t-xl h-2/3"></div>
+</div>
+<div class="p-8 relative">
+<h3 class="text-lg font-bold text-on-surface">Growth Overview</h3>
+<p class="text-xs font-mono text-primary uppercase font-bold">Real-time Visualization</p>
+</div>
+</div>
+<div class="col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container rounded-3xl p-6">
+<div class="w-12 h-12 rounded-2xl bg-white/50 mb-4"></div>
+<div class="h-4 w-2/3 bg-white/50 rounded mb-2"></div>
+<div class="h-4 w-1/2 bg-white/50 rounded"></div>
+</div>
+<div class="flex-1 bg-surface-container-highest rounded-3xl p-6 border-2 border-primary/10">
+<div class="w-12 h-12 rounded-2xl bg-primary/10 mb-4 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">auto_fix_high</span>
+</div>
+<div class="h-4 w-3/4 bg-primary/10 rounded mb-2"></div>
+<div class="h-4 w-1/2 bg-primary/10 rounded"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Floating Zoom Controls -->
+<div class="absolute bottom-8 right-8 flex items-center gap-2 bg-white p-2 rounded-2xl shadow-xl border border-outline-variant/20">
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">remove</span></button>
+<span class="text-[10px] font-mono font-bold px-2">100%</span>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">add</span></button>
+<div class="w-[1px] h-4 bg-outline-variant mx-1"></div>
+<button class="w-8 h-8 flex items-center justify-center rounded-lg hover:bg-surface-container-low"><span class="material-symbols-outlined text-[18px]">fullscreen</span></button>
+</div>
+</div>
+</section>
+</main>
+</body></html>

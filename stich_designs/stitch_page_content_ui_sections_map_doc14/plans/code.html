@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Plan Selection | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#d2bbff",
+                        "tertiary-container": "#a15100",
+                        "secondary-container": "#c4a7ff",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "on-surface": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "surface": "#f9f9ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "tertiary": "#7d3d00",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#732ee4",
+                        "surface-dim": "#d3daea",
+                        "on-surface-variant": "#4a4455",
+                        "on-primary-container": "#ede0ff",
+                        "error": "#ba1a1a",
+                        "outline": "#7b7487",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#ccc3d8",
+                        "on-primary-fixed": "#25005a",
+                        "secondary": "#6a4fa0",
+                        "primary": "#630ed4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-container": "#7c3aed",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed": "#eaddff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed-dim": "#d2bbff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono-text { font-family: 'JetBrains Mono', monospace; }
+        .glass { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(20px); }
+        .flux-bar { background: linear-gradient(90deg, #630ed4, #d2bbff, #630ed4); background-size: 200% 100%; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- SideNavBar -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-950 py-6 px-4 gap-8">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">deployed_code</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">WebCraft AI</h1>
+<p class="text-[10px] font-mono text-violet-600 dark:text-violet-400 font-bold uppercase tracking-widest">Pro Plan</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">folder</span>
+<span class="text-xs font-mono font-bold">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">auto_awesome_motion</span>
+<span class="text-xs font-mono font-bold">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">category</span>
+<span class="text-xs font-mono font-bold">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">bar_chart</span>
+<span class="text-xs font-mono font-bold">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined">groups</span>
+<span class="text-xs font-mono font-bold">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-violet-700 dark:text-violet-300 font-bold border-r-2 border-violet-600 dark:border-violet-400 bg-violet-50/50 dark:bg-violet-900/20 active:scale-[0.98] transition-transform duration-300" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-xs font-mono font-bold">Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-4">
+<div class="bg-surface-container rounded-2xl p-4">
+<p class="text-[11px] font-mono font-bold text-on-surface-variant mb-2">STORAGE</p>
+<div class="h-1.5 w-full bg-outline-variant rounded-full overflow-hidden">
+<div class="h-full flux-bar w-3/4"></div>
+</div>
+<p class="text-[10px] font-mono mt-2 text-on-surface-variant">7.2 GB / 10 GB</p>
+</div>
+<button class="bg-primary text-white py-3 px-4 rounded-xl text-xs font-mono font-bold hover:bg-primary-container transition-all">
+                Upgrade Plan
+            </button>
+<div class="flex flex-col gap-1 border-t border-slate-200 pt-4">
+<a class="flex items-center gap-3 px-3 py-1 text-slate-500 hover:text-slate-900 text-xs font-mono" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+                    Help
+                </a>
+<a class="flex items-center gap-3 px-3 py-1 text-slate-500 hover:text-slate-900 text-xs font-mono" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+                    Documentation
+                </a>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="ml-[240px] min-h-screen">
+<!-- TopNavBar -->
+<header class="flex justify-between items-center w-full px-8 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl sticky top-0 z-30">
+<div class="flex items-center gap-8">
+<h2 class="text-lg font-bold text-violet-600 dark:text-violet-400">Builder</h2>
+<nav class="flex gap-6">
+<a class="text-[11px] uppercase tracking-wider font-mono font-bold text-slate-500" href="#">Drafts</a>
+<a class="text-[11px] uppercase tracking-wider font-mono font-bold text-slate-500" href="#">Published</a>
+<a class="text-[11px] uppercase tracking-wider font-mono font-bold text-slate-900 border-b-2 border-violet-600 pb-1" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-slate-100 rounded-full">notifications</span>
+<span class="material-symbols-outlined text-slate-500 cursor-pointer p-2 hover:bg-slate-100 rounded-full">account_circle</span>
+</div>
+<button class="px-4 py-2 text-xs font-mono font-bold text-slate-600 hover:text-slate-900 transition-all">Share</button>
+<button class="px-6 py-2 bg-primary text-white rounded-lg text-xs font-mono font-bold shadow-lg shadow-primary/20 hover:scale-105 active:scale-95 transition-all">Deploy</button>
+</div>
+</header>
+<!-- Page Content -->
+<div class="p-12 max-w-7xl mx-auto">
+<div class="flex flex-col items-center mb-16">
+<span class="px-3 py-1 bg-violet-100 text-violet-700 rounded-full text-[10px] font-mono font-black uppercase tracking-[0.2em] mb-4">Billing &amp; Plans</span>
+<h3 class="text-5xl font-black text-on-surface tracking-tight mb-6">Choose a plan</h3>
+<p class="text-on-surface-variant max-w-lg text-center leading-relaxed">Scale your creative workflow with AI-powered features. Upgrade or downgrade anytime as your project needs change.</p>
+<!-- Billing Toggle -->
+<div class="mt-10 p-1 bg-surface-container-high rounded-2xl flex items-center gap-1">
+<button class="px-6 py-2.5 rounded-xl text-sm font-bold bg-white shadow-sm text-on-surface transition-all">Monthly</button>
+<button class="px-6 py-2.5 rounded-xl text-sm font-bold text-on-surface-variant hover:text-on-surface transition-all">Yearly <span class="ml-1 text-[10px] text-emerald-600 font-mono">-20%</span></button>
+</div>
+</div>
+<!-- Plans Grid -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+<!-- Free Plan -->
+<div class="bg-surface-container-low rounded-3xl p-8 flex flex-col group hover:bg-white hover:shadow-2xl hover:shadow-primary/5 transition-all duration-300">
+<div class="mb-8">
+<h4 class="text-xl font-bold mb-2">Free</h4>
+<p class="text-sm text-on-surface-variant leading-snug">Essential tools for individuals and side projects.</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black tracking-tight">$0</span>
+<span class="text-on-surface-variant text-sm font-medium">/mo</span>
+</div>
+<div class="flex-1 space-y-4 mb-10">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">3 active projects</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">Basic AI generations</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-emerald-500 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">Community support</span>
+</div>
+<div class="flex items-start gap-3 opacity-40">
+<span class="material-symbols-outlined text-lg">block</span>
+<span class="text-sm text-on-surface line-through">Custom domains</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-2xl border-2 border-outline-variant text-sm font-black tracking-wide uppercase hover:bg-surface-container-high transition-all">Current Plan</button>
+</div>
+<!-- Pro Plan -->
+<div class="relative bg-white rounded-3xl p-8 flex flex-col shadow-2xl shadow-primary/10 border-2 border-primary group hover:scale-[1.02] transition-all duration-300">
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-primary text-white px-4 py-1.5 rounded-full text-[10px] font-mono font-black uppercase tracking-widest shadow-lg shadow-primary/30">
+                        Most popular
+                    </div>
+<div class="mb-8">
+<h4 class="text-xl font-bold mb-2 text-primary">Pro</h4>
+<p class="text-sm text-on-surface-variant leading-snug">Advanced features for power users and creators.</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black tracking-tight">$29</span>
+<span class="text-on-surface-variant text-sm font-medium">/mo</span>
+</div>
+<div class="flex-1 space-y-4 mb-10">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-semibold text-on-surface">Unlimited projects</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-semibold text-on-surface">Priority AI model access</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-semibold text-on-surface">5 Custom domains</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-semibold text-on-surface">Advanced analytics</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-primary text-lg" style="font-variation-settings: 'FILL' 1;">verified</span>
+<span class="text-sm font-semibold text-on-surface">24/7 Priority support</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-2xl bg-primary text-white text-sm font-black tracking-wide uppercase shadow-xl shadow-primary/25 hover:bg-primary-container hover:-translate-y-1 transition-all">Get Pro</button>
+</div>
+<!-- Enterprise Plan -->
+<div class="bg-surface-container-low rounded-3xl p-8 flex flex-col group hover:bg-white hover:shadow-2xl hover:shadow-primary/5 transition-all duration-300">
+<div class="mb-8">
+<h4 class="text-xl font-bold mb-2">Enterprise</h4>
+<p class="text-sm text-on-surface-variant leading-snug">Tailored solutions for large teams and agencies.</p>
+</div>
+<div class="mb-8">
+<span class="text-4xl font-black tracking-tight">Custom</span>
+</div>
+<div class="flex-1 space-y-4 mb-10">
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-700 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">Everything in Pro</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-700 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">SSO &amp; SAML Auth</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-700 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">Custom AI model training</span>
+</div>
+<div class="flex items-start gap-3">
+<span class="material-symbols-outlined text-slate-700 text-lg">check_circle</span>
+<span class="text-sm text-on-surface">Dedicated account manager</span>
+</div>
+</div>
+<button class="w-full py-4 rounded-2xl border-2 border-on-surface text-on-surface text-sm font-black tracking-wide uppercase hover:bg-on-surface hover:text-white transition-all">Contact Sales</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Payment Method Modal Overlay -->
+<div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm">
+<div class="bg-white w-full max-w-md rounded-3xl overflow-hidden shadow-2xl animate-in fade-in zoom-in duration-300">
+<!-- Modal Header -->
+<div class="p-8 pb-0 flex justify-between items-start">
+<div>
+<h5 class="text-2xl font-black tracking-tight mb-1">Payment Method</h5>
+<p class="text-sm text-on-surface-variant">Securely upgrade to Pro Plan</p>
+</div>
+<button class="p-2 hover:bg-surface-container rounded-full transition-colors">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<div class="p-8 space-y-6">
+<!-- Card Input Mockup -->
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="text-[10px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">Cardholder Name</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/30 text-sm font-mono transition-all" placeholder="ALEX RIVERA" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">Card Number</label>
+<div class="relative">
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/30 text-sm font-mono transition-all" placeholder="•••• •••• •••• 4242" type="text"/>
+<div class="absolute right-4 top-1/2 -translate-y-1/2 flex gap-2">
+<img class="h-6" data-alt="Visa credit card logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaKlC8uNI3Y4U2Q1zvy2_hcYGv7IevxI4lBfP4H4mZxh32A8lZNH2gOjRqQb1Zxi5V2sj-ebJNxFMEyvLG1jXyJmGxwLXVHbEuleyeosT7SgGeWqcilbQKr0XttewnzX2vkJ7fefNzyI71l3ku05Wx6v8uf_bphtXszKoEB8d38SfdJfa4gE--Ep1M3AJ7w_bVzPJixtIE9XvutDamtDgKd_m1RSqUalxvHoEolo6SCKAIcyZR89upENMldl7EJj26OLRgvkyhKhw"/>
+</div>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="text-[10px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">Expiry Date</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/30 text-sm font-mono transition-all" placeholder="MM/YY" type="text"/>
+</div>
+<div class="space-y-2">
+<label class="text-[10px] font-mono font-bold uppercase tracking-wider text-on-surface-variant">CVC</label>
+<input class="w-full px-4 py-3 rounded-xl bg-surface-container-low border-none focus:ring-2 focus:ring-primary/30 text-sm font-mono transition-all" placeholder="•••" type="text"/>
+</div>
+</div>
+</div>
+<!-- Plan Summary -->
+<div class="p-4 bg-violet-50 rounded-2xl border border-violet-100 flex items-center justify-between">
+<div>
+<p class="text-xs font-mono font-black text-violet-700 uppercase">Selected Plan</p>
+<p class="text-lg font-bold">Pro Monthly</p>
+</div>
+<div class="text-right">
+<p class="text-2xl font-black text-primary">$29</p>
+<p class="text-[10px] font-mono text-on-surface-variant">USD / Month</p>
+</div>
+</div>
+<!-- Submit -->
+<div class="space-y-3 pt-2">
+<button class="w-full py-4 bg-primary text-white rounded-2xl text-sm font-black tracking-widest uppercase shadow-xl shadow-primary/30 hover:bg-primary-container transition-all flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-lg" style="font-variation-settings: 'FILL' 1;">lock</span>
+                        Confirm Upgrade
+                    </button>
+<p class="text-[10px] text-center text-on-surface-variant leading-relaxed">By confirming, you authorize WebCraft AI to charge your card for the selected plan subscription until cancelled.</p>
+</div>
+</div>
+</div>
+</div>
+</body></html>

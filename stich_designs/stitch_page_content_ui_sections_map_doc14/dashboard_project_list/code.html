@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI Builder - Project Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-bright": "#f9f9ff",
+              "on-primary-fixed": "#25005a",
+              "secondary-fixed-dim": "#d2bbff",
+              "tertiary-fixed": "#ffdcc6",
+              "on-tertiary-container": "#ffe0cd",
+              "on-background": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-error": "#ffffff",
+              "surface-container-highest": "#dce2f3",
+              "secondary-fixed": "#eaddff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-tertiary": "#ffffff",
+              "on-primary-container": "#ede0ff",
+              "error-container": "#ffdad6",
+              "on-surface-variant": "#4a4455",
+              "surface-container": "#e7eefe",
+              "primary-fixed-dim": "#d2bbff",
+              "inverse-surface": "#2a313d",
+              "surface-variant": "#dce2f3",
+              "on-secondary-fixed": "#25005a",
+              "surface-dim": "#d3daea",
+              "outline": "#7b7487",
+              "tertiary-container": "#a15100",
+              "error": "#ba1a1a",
+              "primary": "#630ed4",
+              "on-secondary-fixed-variant": "#523787",
+              "on-secondary-container": "#523787",
+              "on-secondary": "#ffffff",
+              "inverse-primary": "#d2bbff",
+              "secondary": "#6a4fa0",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-surface": "#151c27",
+              "tertiary-fixed-dim": "#ffb784",
+              "inverse-on-surface": "#ebf1ff",
+              "primary-container": "#7c3aed",
+              "on-tertiary-fixed": "#301400",
+              "surface-container-low": "#f0f3ff",
+              "surface-container-high": "#e2e8f8",
+              "on-primary": "#ffffff",
+              "tertiary": "#7d3d00",
+              "background": "#f9f9ff",
+              "on-error-container": "#93000a",
+              "secondary-container": "#c4a7ff",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "outline-variant": "#ccc3d8",
+              "surface-container-lowest": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface antialiased">
+<!-- SideNavBar Component -->
+<aside class="h-screen w-64 fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-900 py-6 z-50 overflow-y-auto">
+<div class="px-6 mb-8">
+<h1 class="text-xl font-black tracking-tighter text-violet-700 dark:text-violet-400">AI Builder</h1>
+<p class="font-mono text-xs tracking-tight text-slate-500 mt-1 uppercase">Precision Engine</p>
+</div>
+<nav class="flex-1 space-y-1 px-4">
+<a class="flex items-center gap-3 px-4 py-2 text-violet-700 dark:text-violet-300 font-semibold border-r-4 border-violet-600 transition-all" href="#">
+<span class="material-symbols-outlined" data-icon="folder_open">folder_open</span>
+<span class="font-mono text-xs tracking-tight">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="font-mono text-xs tracking-tight">Files</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="payments">payments</span>
+<span class="font-mono text-xs tracking-tight">Billing</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="font-mono text-xs tracking-tight">Settings</span>
+</a>
+</nav>
+<div class="mt-auto px-4 space-y-1">
+<button class="w-full mb-6 bg-primary text-white py-3 px-4 rounded-xl font-semibold text-sm hover:bg-primary-container transition-all flex items-center justify-center gap-2 shadow-lg shadow-primary/20 active:scale-95 duration-300">
+<span class="material-symbols-outlined text-sm">add</span>
+                New Project
+            </button>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+<span class="font-mono text-xs tracking-tight">Profile</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="logout">logout</span>
+<span class="font-mono text-xs tracking-tight">Logout</span>
+</a>
+</div>
+</aside>
+<!-- TopNavBar Component -->
+<header class="fixed top-0 right-0 w-[calc(100%-16rem)] h-16 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md border-b border-slate-100 dark:border-slate-800 flex justify-between items-center px-8 shadow-sm dark:shadow-none">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-lg pl-10 pr-4 py-2 text-sm focus:ring-2 focus:ring-violet-500/20 outline-none transition-all" placeholder="Search projects..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="flex items-center gap-3">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-md transition-all relative">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-md transition-all">
+<span class="material-symbols-outlined" data-icon="help_outline">help_outline</span>
+</button>
+</div>
+<div class="h-8 w-px bg-slate-200 dark:bg-slate-800 mx-1"></div>
+<div class="flex items-center gap-3">
+<img alt="User Avatar" class="w-8 h-8 rounded-full border border-slate-200" data-alt="Portrait of a professional user avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBeZY-5fk4_T3rrREe_8r5ktGVeTkzfv-ddwmXpXxopMqwiQhieKbtad1NOvj62Dr1vSTk7HyUv14tTjxjBXr930MBIm0lkBTXP7MH-XIMskdSPE4Kmv1iaLJh30ZqRHcjiJzNk_PiXz1WMSJN6SxCsbxOBKFcl8pg3uf9qNlwkru2adLuJycKKDb_YeMNFUpJ9v2rLrNdKIcKeGZxQq-96p_3dNkeIIykM_1MX8_E7M84iOGeDNr2whx682Hhcv7dAGYpeWHgf2LY"/>
+<span class="font-mono text-xs font-bold text-slate-700">Alex Chen</span>
+</div>
+</div>
+</header>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface">
+<div class="max-w-7xl mx-auto px-8 py-10">
+<!-- Page Header Area -->
+<div class="flex items-end justify-between mb-12">
+<div>
+<h2 class="text-4xl font-black tracking-tight text-on-surface mb-2">Projects</h2>
+<p class="text-on-surface-variant font-body">Manage your AI-powered build environments and deployments.</p>
+</div>
+<div class="flex gap-4">
+<div class="bg-surface-container-high p-1 rounded-xl flex">
+<button class="px-6 py-2 rounded-lg bg-white shadow-sm text-sm font-semibold text-primary">All</button>
+<button class="px-6 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Starred</button>
+<button class="px-6 py-2 rounded-lg text-sm font-medium text-slate-500 hover:text-slate-900 transition-colors">Trash</button>
+</div>
+</div>
+</div>
+<!-- Dashboard Grid (Bento Style Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Project Card 1: Running -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/5 flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-6 h-40 rounded-xl overflow-hidden bg-slate-100 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Abstract vibrant purple and blue geometric digital art" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8jrIxPHsLP9YstttNGxc_1pt_J_U2UPGRNFsZMjlP_-5N9-0YBXCTLE3UqjYr6CgkuBdPHAJI8hCi3P1NxVI7Cff47eulIX6RBbBXz-HkZpVxQmMUePrfXirOEX3NiUtRddXXbtivYWgVABTyAbMAeczHKC4yRzkkJC785XWc3-iYvKk8bLrzkCB2Qhg8AK-3toy0AU-wyHXRi7VDoWKFqKkXrUUZ_VHizHkLq0eLznADHI64Wt20gqu2GOnuOBDdacQ237dB2bE"/>
+<div class="absolute top-3 left-3 flex gap-2">
+<span class="px-3 py-1 bg-emerald-500/90 backdrop-blur-md text-white font-mono text-[10px] font-bold rounded-full flex items-center gap-1">
+<span class="w-1.5 h-1.5 bg-white rounded-full animate-pulse"></span>
+                                LIVE
+                            </span>
+</div>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold tracking-tight">Ethereal Engine</h3>
+<span class="font-mono text-[10px] text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-100">RUNNING</span>
+</div>
+<p class="text-sm text-slate-500 mb-6 line-clamp-2">Next-gen neural processing for real-time visual synthesis and stylistic transfer.</p>
+</div>
+<div class="pt-6 border-t border-slate-50 flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Female team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBFT1qdIdOEdnMe9NwiheN8JxsYZPHJNvUNRgYflxJkgHwr15dMEiiAME5XAopHj_tQxmYYqgCic6RLYezatLUn_Urz_6und4cRdtlZhRvEzsavKe7cGJSZAswa7PWCE6HzGe7yAdqOxlhpLixJRap5KOakCkd27oPMXChqwNxFYH31M0dOLLZF0upOrfKzjyP2wqmSJWrtn1z812tYwqeHfUSC0JeWri4f266F0fC5qQPgmRsQYi474aL1iuh1XXxUZkpoP4D3uE4"/>
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Male team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDd7etBpcBqkbuLCLHL-3l3o7NhJAvGRCLqf7ryDZu-eq5CJXhldPmAPyeBwoUfq3CB7OHL-Hr21UcXVNNtB5X3Q_XmyR0VNI2B0Tb4zZla4buX_qOQGWJtH2JWZdCf_6rB66FECciI-PjbOI-NO2pZXa7T35Mo3-iJQGQeowMmiXiQSlTvYl1HLh-0iPvwl3o1Cyrx6PCmOJkdp27ekFpBc6iQSxg1-9MGEKNYvkFSm3aySbsTvvBm7aot5bFSPxIxtMldxYmir-U"/>
+<div class="w-6 h-6 rounded-full bg-slate-100 border-2 border-white flex items-center justify-center text-[8px] font-bold text-slate-500">+3</div>
+</div>
+<span class="font-mono text-[10px] text-slate-400">Updated 2m ago</span>
+</div>
+</div>
+<!-- Project Card 2: Idle -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/5 flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-6 h-40 rounded-xl overflow-hidden bg-slate-100 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="React components and code visualization abstract" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDqpheRv2FtJQGFa93VQh3YbaphcsL3NKxLeDsw2XccPo2-F6BdiBtqJbCNSTpwV8tUsCBumOhQ9aqPi5yFeGZc5sZcDr5k4kecGo-0X2IAnw4d-maue8L9T67A63fkEYdqZnuo_Q7-cwtMZvR3cCe3UY-b0gObhV3Be2mYF8MWaLQxA31LNBjytIJzPJ6KAWT_vYFFU-GnxDubNTk1MIS6DVdbCX5Q4UEtqFIzI4m9GN_D40HTdc3S8SpTub3gVITAJmqRzIivY8"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold tracking-tight">Nexus UI Core</h3>
+<span class="font-mono text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">IDLE</span>
+</div>
+<p class="text-sm text-slate-500 mb-6 line-clamp-2">A unified design system architecture optimized for cross-platform deployment.</p>
+</div>
+<div class="pt-6 border-t border-slate-50 flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Male team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuACXGvy7on37Bl3TPVr91LWv4VxOHVhBYR5X0zR6SXN21vBFXz7foZReocLCwENhmdQz1HW0BRx05dLCOq_gqkwpVKFkmpvgteej81ZYmr54QeV0tNwQmSmPmcvx__Y4JSeI5jltOYV0KRxjb_XfvZhxCbZN4PiEH9se_GyGryWCrkRq_uRpti5FqyhAOg_2vOXr1fv7CK_hE5v8ZtgJl_Aux8DBl2FulER-8tnJsO8_U8LCQ70ajQVDzmAejiEdVhliBJA3qHyS3E"/>
+</div>
+<span class="font-mono text-[10px] text-slate-400">Updated 4h ago</span>
+</div>
+</div>
+<!-- Project Card 3: New Feature (Asymmetric Promo Card) -->
+<div class="lg:col-span-1 bg-primary-container text-on-primary-container rounded-2xl p-8 flex flex-col justify-between relative overflow-hidden shadow-xl shadow-primary/10">
+<div class="absolute -top-10 -right-10 w-40 h-40 bg-white/10 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-10 -left-10 w-40 h-40 bg-white/5 rounded-full blur-3xl"></div>
+<div>
+<div class="w-12 h-12 bg-white/20 backdrop-blur-lg rounded-xl flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<h3 class="text-2xl font-black tracking-tight mb-3">Optimize your flows with AI Flux</h3>
+<p class="text-primary-fixed text-sm font-medium leading-relaxed opacity-90">Our new predictive model can reduce build times by up to 45% based on your project structure.</p>
+</div>
+<button class="mt-8 bg-white text-primary py-3 px-6 rounded-xl font-bold text-sm hover:bg-slate-50 transition-all w-fit active:scale-95">
+                        Upgrade Workspace
+                    </button>
+</div>
+<!-- Project Card 4: Processing -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/5 flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-6 h-40 rounded-xl overflow-hidden bg-slate-100 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="Cyberpunk blue neon blockchain visualization" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAI1NWIQDKaw22uNAm6d6D3Kf_iLfxnQbw3U9V5SNd4vJxlviP1_hzjlkJqKjSDemmUEafkW-z6yoMp7iZ1KSQZUMUmhn-P-Qc16WT2-HHNl9JRSP5SwdE5_gKIO_Ry2XXU2vshkEt7-afc_4qymvC88U-VBVX0NHqzGfRQUZacD7mI79MrlM2j3NvsReBDAewFYt4JgjIP4WRww_fc5Kxm6ccGzgZr6sjrnxmMFh3z75FjV9EVbwd7tZNcSO7z0xwVOt1hce0a-1g"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold tracking-tight">Sentinel Protocol</h3>
+<span class="font-mono text-[10px] text-amber-600 bg-amber-50 px-2 py-0.5 rounded border border-amber-100">DEPLOYING</span>
+</div>
+<p class="text-sm text-slate-500 mb-6 line-clamp-2">Advanced security auditing and automated threat detection for cloud environments.</p>
+<!-- AI Flux Bar Signature -->
+<div class="h-1.5 w-full bg-slate-100 rounded-full overflow-hidden mb-6">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim rounded-full" style="width: 65%;"></div>
+</div>
+</div>
+<div class="pt-6 border-t border-slate-50 flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Female team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtg8LiKxpAa5v_XjgtAcpzZZKyJTgEwF-SJsCYNfyTuSknnau3feMUTp6OkDlkelFIVTx5cZq61_ibPKGLtT40soooP9mKUtvYdpcNJfml4sKTEdrBz4wdZJMytf8TczsDgNv06ph6g4lri90FdZRukCl_yiOc8FyAKFHDenYATJI5nVPnEbTx4ID3RIMjKPvERiyZi838N6DoWJHG21lHxK6xCGMxogQ8EQRMwVsZiYm4PayUXk6bsxLe1nPku68JdY9L16EknCQ"/>
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Female team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaOs_kb3ZXu8mCMj3Dsc7OzeLFh5b81kKR9PtcKYUbtTtPDp7omAGE3eWLFJiSDgSku4lZFjLWXaw1hj4busyLXU_PZdueMbuVYP_eOCGbLGB5nbfeqwR1jixFgdk-HMg_5_UcWdXsGl25Wkrnxe7ntXc8QovWPKcsE9XO_NCOPbWmDvbMEAhek_V7RwyiumdgvHO92w6wFJ2AXWoQiVFDD_ZIv8rybtozm-U5usklDhebsvPR_fDzc7lAKqzIJ_NQXxwTV7UuM9s"/>
+</div>
+<span class="font-mono text-[10px] text-slate-400">Updated 15m ago</span>
+</div>
+</div>
+<!-- Project Card 5: Grid Layout -->
+<div class="group bg-surface-container-lowest rounded-2xl p-6 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl hover:shadow-primary/5 flex flex-col h-full relative overflow-hidden">
+<div class="absolute top-0 right-0 p-4">
+<button class="p-2 text-slate-400 hover:text-slate-900 transition-colors">
+<span class="material-symbols-outlined">more_vert</span>
+</button>
+</div>
+<div class="mb-6 h-40 rounded-xl overflow-hidden bg-slate-100 relative">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="High tech hardware and circuitry macro" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB8_xvn7zZDPs5y1MwJT3sdMCYeqVKvncIY7h1KTgy3Zk9cuaopoW3DKP8G0muOm3u-BlvAx0LyqCSl8J60KR0l1IkNnDXC2G_zDHDgzYwQj2Z3yLVDaM0Q6fbgA6Jh9hf5qtUzuA3mESW6s0qqar5B9DZw2LlM7CuMpiGyP46kctAXyrqfrWmDnIlUFcLy8EXlqTW0-9vhRMA62UjCZXXhYMccU3u90KggL-9gSDTOWP7MnkxSS5cJVXn4fP1_YJNDomumj6wuR4w"/>
+</div>
+<div class="flex-1">
+<div class="flex justify-between items-start mb-2">
+<h3 class="text-xl font-bold tracking-tight">Titan Mesh</h3>
+<span class="font-mono text-[10px] text-slate-400 bg-slate-100 px-2 py-0.5 rounded border border-slate-200">IDLE</span>
+</div>
+<p class="text-sm text-slate-500 mb-6 line-clamp-2">Decentralized compute resource allocation for intensive AI training tasks.</p>
+</div>
+<div class="pt-6 border-t border-slate-50 flex items-center justify-between mt-auto">
+<div class="flex -space-x-2">
+<img class="w-6 h-6 rounded-full border-2 border-white" data-alt="Male team member profile" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChR1fXLWl1QtapQBYGsQt86N1B-saFQpso7MjmKMIG1m2pzOhHbhHzlYMNbs6Z-N-64UTQBbFJSOjw-S9vldu77SlFLxUDhogvle_PXRF45_W5IZ65xI9pmTbBgX64SHYooMu7VICmDNb3ZaJclqKG747sv9uKvRfzcmtL8TJ9s0aAlgHCXrqH1XZFdmwLhU9tvuG2PBIBXBWGAZTeUQnRDU4zcA0vzl9yPkPMnZjXG8xbIuUSAuhdu3YsU9y0Gl8XfpejVZUIV_s"/>
+</div>
+<span class="font-mono text-[10px] text-slate-400">Updated 1d ago</span>
+</div>
+</div>
+<!-- Empty State/Add Card -->
+<button class="group bg-surface-container border-2 border-dashed border-outline-variant/30 rounded-2xl p-6 flex flex-col items-center justify-center h-full min-h-[340px] hover:bg-surface-container-high transition-all duration-300 hover:border-primary/40">
+<div class="w-16 h-16 rounded-full bg-white/50 flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">add</span>
+</div>
+<span class="font-bold text-lg">Create New Project</span>
+<p class="text-sm text-slate-400 mt-2">Start from a template or source</p>
+</button>
+</div>
+</div>
+</main>
+<!-- FAB Suppression: Not present as this is a dashboard/details style page -->
+</body></html>

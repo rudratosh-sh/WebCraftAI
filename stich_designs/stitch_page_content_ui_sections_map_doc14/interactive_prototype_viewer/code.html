@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Interactive Prototype Viewer | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "inverse-surface": "#2a313d",
+              "on-background": "#151c27",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "secondary-fixed": "#eaddff",
+              "tertiary": "#7d3d00",
+              "secondary-container": "#c4a7ff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary-fixed": "#ffdcc6",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-highest": "#dce2f3",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#ede0ff",
+              "on-surface-variant": "#4a4455",
+              "background": "#f9f9ff",
+              "tertiary-container": "#a15100",
+              "on-tertiary-container": "#ffe0cd",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#25005a",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e7eefe",
+              "primary-container": "#7c3aed",
+              "outline-variant": "#ccc3d8",
+              "primary": "#630ed4",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#d2bbff",
+              "primary-fixed": "#eaddff",
+              "surface-container-low": "#f0f3ff",
+              "primary-fixed-dim": "#d2bbff",
+              "surface-container-high": "#e2e8f8",
+              "on-tertiary-fixed": "#301400",
+              "on-primary": "#ffffff",
+              "outline": "#7b7487",
+              "on-secondary-container": "#523787",
+              "surface-bright": "#f9f9ff",
+              "inverse-primary": "#d2bbff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-secondary-fixed": "#25005a",
+              "on-secondary-fixed-variant": "#523787"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        .hide-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .device-shadow {
+            box-shadow: 0 24px 48px -12px rgba(21, 28, 39, 0.12);
+        }
+        .ai-flux-bar {
+            height: 2px;
+            width: 100%;
+            background: linear-gradient(90deg, transparent, #630ed4, transparent);
+            background-size: 200% 100%;
+            animation: flux 3s ease-in-out infinite;
+        }
+        @keyframes flux {
+            0% { background-position: 200% 0; }
+            100% { background-position: -200% 0; }
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body overflow-hidden">
+<!-- Top Navigation Anchor (Shared Component Mapping) -->
+<header class="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 py-3 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-6">
+<!-- Brand Logo -->
+<div class="flex items-center gap-2">
+<span class="text-xl font-black tracking-tight text-slate-900">WebCraft AI</span>
+<div class="h-4 w-[1px] bg-outline-variant/30 mx-2"></div>
+<!-- Breadcrumb -->
+<nav class="flex items-center gap-2 text-sm font-medium">
+<span class="text-slate-500 hover:text-primary transition-colors cursor-pointer">Project</span>
+<span class="material-symbols-outlined text-[16px] text-slate-400">chevron_right</span>
+<span class="text-slate-900 font-semibold">Preview</span>
+</nav>
+</div>
+</div>
+<!-- Viewport Switcher (Center) -->
+<div class="absolute left-1/2 -translate-x-1/2 flex items-center bg-surface-container-low p-1 rounded-xl">
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-primary bg-surface-container-lowest shadow-sm transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">desktop_windows</span>
+<span class="text-xs font-mono font-bold uppercase tracking-wider">Desktop</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-slate-500 hover:bg-white/50 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">tablet_mac</span>
+<span class="text-xs font-mono font-bold uppercase tracking-wider">Tablet</span>
+</button>
+<button class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-slate-500 hover:bg-white/50 transition-all duration-200">
+<span class="material-symbols-outlined text-[20px]">smartphone</span>
+<span class="text-xs font-mono font-bold uppercase tracking-wider">Mobile</span>
+</button>
+</div>
+<!-- Right Actions -->
+<div class="flex items-center gap-3">
+<div class="hidden md:flex items-center bg-surface-container px-4 py-2 rounded-full border border-outline-variant/20 mr-4">
+<span class="material-symbols-outlined text-[18px] text-slate-400 mr-2">lock</span>
+<span class="text-xs font-mono text-slate-600 truncate max-w-[200px]">webcraft-ai.preview/x72k9...</span>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 bg-primary text-on-primary rounded-lg font-semibold text-sm hover:bg-primary-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[18px]">share</span>
+<span>Share</span>
+</button>
+<button class="p-2 text-slate-600 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined">open_in_new</span>
+</button>
+</div>
+</header>
+<main class="h-[calc(100vh-64px)] w-full flex bg-surface-container-low overflow-hidden relative">
+<!-- Sidebar Navigation (Shared Component Mapping) -->
+<aside class="h-screen sticky left-0 w-72 flex flex-col border-r border-slate-200/50 bg-slate-50 p-4 space-y-2 justify-between hidden lg:flex">
+<div class="space-y-6">
+<div class="flex items-center gap-3 px-2">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined">rocket_launch</span>
+</div>
+<div>
+<h3 class="text-sm font-bold text-slate-900">Prototype Viewer</h3>
+<p class="text-[10px] font-mono text-slate-500 uppercase tracking-widest">Active Session</p>
+</div>
+</div>
+<nav class="space-y-1">
+<div class="flex items-center gap-3 bg-violet-50 text-violet-700 font-semibold rounded-xl px-4 py-3 cursor-pointer">
+<span class="material-symbols-outlined">widgets</span>
+<span class="text-sm">Component Library</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined">hub</span>
+<span class="text-sm">Team Management</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined">analytics</span>
+<span class="text-sm">Site Analytics</span>
+</div>
+<div class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-colors cursor-pointer">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-sm">System Settings</span>
+</div>
+</nav>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-surface-container-highest rounded-2xl">
+<p class="text-[11px] font-mono font-bold text-primary uppercase mb-2">Enterprise Tier</p>
+<p class="text-xs text-slate-600 mb-3 leading-relaxed">Unlock advanced multi-device synchronization for team reviews.</p>
+<button class="w-full py-2 bg-white text-primary text-xs font-bold rounded-lg border border-primary/20 hover:bg-primary hover:text-white transition-all">
+                        Upgrade Workspace
+                    </button>
+</div>
+<div class="flex items-center justify-between px-2">
+<div class="flex items-center gap-2">
+<img alt="User" class="w-6 h-6 rounded-full" data-alt="User profile avatar circle" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALCDbLxP8C4bG2nKaO2Ix_a9Pf4QA5uBFTXJyDljItVKhPCNJoTPmCOyWeDHPoeVIWf9y02i0SxNQeJwLhIJcopwn-S1wVFM9hrwIuYbTIhAuVF1giP5G2Wl-AsgTakD0dp-3Z8jw2vbTgQmc3-YlkQ5OZ7cTjE_3OxVlvd3SlKwe1cbayY4xNYDtu7t-fFXIanVqKrnabzaExdn9GrYjWtvEyktn_HB5OQvE5yRl4vLgnkJHNX0UOMMFwa1W_NpXe8sgo9fpGvyM"/>
+<span class="text-xs font-medium">Design Lead</span>
+</div>
+<span class="material-symbols-outlined text-slate-400 text-[18px]">more_vert</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<section class="flex-1 flex flex-col items-center justify-center p-8 relative overflow-hidden bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-white to-surface-container-low">
+<!-- AI Flux Bar (Signature Component) -->
+<div class="absolute top-0 left-0 w-full z-10">
+<div class="ai-flux-bar"></div>
+</div>
+<!-- Macbook Frame (Desktop Viewport) -->
+<div class="w-full max-w-5xl aspect-video bg-inverse-surface rounded-[2rem] p-4 device-shadow relative overflow-hidden">
+<!-- Device Details -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-32 h-6 bg-inverse-surface rounded-b-2xl z-20"></div>
+<!-- Screen Content -->
+<div class="w-full h-full bg-white rounded-xl overflow-hidden relative group">
+<!-- Website Content Placeholder -->
+<div class="w-full h-full bg-surface overflow-y-auto hide-scrollbar">
+<!-- Hero Section -->
+<div class="h-[400px] w-full relative flex items-center justify-center overflow-hidden">
+<img alt="Abstract gradient" class="absolute inset-0 w-full h-full object-cover opacity-20" data-alt="Soft purple and blue abstract mesh gradient" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCwlq4VKCx5y53KMptENzwLYOmfJJ5yrTd3Uo_Ui_x2Vi9zKE0nZnF1U0pnYXKRA7ze3yrKrFnH9p9uyV5mKXWo443s3_9C2oUM6OBhIlBjLa-0Bt82bb4IZ2b5pRTF8FWfsIqLUti8AslSfwshMXjKWSzl-nQYG_Iupbe2HfMK0m5Yr4GNNAjkoS9pp8F-eV1zWX_y8ja96UmO-qMbkiAHLQ5w46f7d77p6hW7MsomehtMu2DhVLxa9btplRvItC9YfX0Hdo9tbQ8"/>
+<div class="relative z-10 text-center space-y-6 px-12">
+<span class="px-4 py-1.5 bg-primary/10 text-primary text-[10px] font-mono font-bold uppercase tracking-[0.2em] rounded-full">New Release v2.4</span>
+<h1 class="text-5xl font-extrabold tracking-tight text-on-surface">Design at the <br/><span class="text-primary italic">Speed of Thought.</span></h1>
+<p class="text-slate-500 max-w-md mx-auto text-sm leading-relaxed">Generate high-fidelity prototypes in seconds using our advanced neural design engine.</p>
+<div class="flex items-center justify-center gap-4">
+<div class="h-10 px-6 bg-primary text-white text-xs font-bold flex items-center rounded-full">Start Creating</div>
+<div class="h-10 px-6 border border-outline-variant text-slate-600 text-xs font-bold flex items-center rounded-full">View Demos</div>
+</div>
+</div>
+</div>
+<!-- Bento Grid Preview -->
+<div class="p-12 grid grid-cols-12 gap-4">
+<div class="col-span-8 h-64 bg-surface-container-low rounded-2xl p-8 flex flex-col justify-end">
+<span class="material-symbols-outlined text-primary mb-4 text-3xl">auto_awesome</span>
+<h3 class="text-xl font-bold mb-2">Neural Components</h3>
+<p class="text-slate-500 text-sm max-w-sm">Every element reacts to your brand's unique design DNA automatically.</p>
+</div>
+<div class="col-span-4 h-64 bg-primary text-on-primary rounded-2xl p-8 flex flex-col justify-between">
+<div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<h3 class="text-xl font-bold">Fast Deployment</h3>
+</div>
+<div class="col-span-4 h-48 bg-surface-container-highest rounded-2xl"></div>
+<div class="col-span-8 h-48 bg-slate-900 rounded-2xl overflow-hidden">
+<img alt="Tech grid" class="w-full h-full object-cover opacity-50" data-alt="High tech dark circuit board pattern" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAIDJK2BwC4DBBqSJh1QwGzrP_77dgb-v2rTVmXHefDvtS7wK8OzZLCqswRdK6iU-lTtP34WJmpHOP8DFgunqDC5DJsDLaKux4IqYhYA3Wo-DZXhnEt2_iOHw6FQco2Qq7BFReHAG_xgR6yXMsHXeV23b-pTLDX0Y4u8xSLdYMU2ICGqEaU2THcjs2n80gTsJYhh-R15vy6mVvAA7yqrtSy5LFJT9YcrQeY4AGWTBzh8u4qdITTO0S9h7nf6btnRmPEKatOUAzrTGY"/>
+</div>
+</div>
+</div>
+<!-- Overlay Controls (Appear on Hover) -->
+<div class="absolute inset-0 bg-primary/5 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none flex items-center justify-center">
+<div class="px-6 py-3 glass-panel rounded-2xl shadow-xl flex items-center gap-4 border border-white/50 pointer-events-auto scale-90 group-hover:scale-100 transition-transform duration-300">
+<div class="flex flex-col">
+<span class="text-[10px] font-mono font-bold text-slate-500 uppercase">Current View</span>
+<span class="text-sm font-bold">Responsive Canvas</span>
+</div>
+<div class="w-[1px] h-8 bg-slate-200"></div>
+<button class="flex items-center gap-2 text-primary">
+<span class="material-symbols-outlined">edit</span>
+<span class="text-xs font-bold">Edit Code</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Device Metadata (Precise Brand Pillar) -->
+<div class="mt-8 flex items-center gap-8">
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Resolution</span>
+<span class="text-sm font-bold text-slate-700">1920 x 1080</span>
+</div>
+<div class="w-[1px] h-6 bg-slate-300"></div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Scale</span>
+<span class="text-sm font-bold text-slate-700">100% (Actual)</span>
+</div>
+<div class="w-[1px] h-6 bg-slate-300"></div>
+<div class="flex flex-col items-center">
+<span class="text-[10px] font-mono text-slate-400 uppercase tracking-widest mb-1">Latency</span>
+<span class="text-sm font-bold text-emerald-600">12ms</span>
+</div>
+</div>
+</section>
+<!-- Contextual FAB (Shared Component Logic - Suppressed per rules for Viewer/Transactional) -->
+<!-- Suppressing FAB because this is a focused Preview Task -->
+</main>
+<!-- Floating UI Helper (Glassmorphism) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="glass-panel p-3 rounded-2xl shadow-2xl border border-white/40 flex flex-col gap-2">
+<button class="p-3 bg-primary text-white rounded-xl shadow-lg hover:rotate-12 transition-transform">
+<span class="material-symbols-outlined">psychology</span>
+</button>
+<button class="p-3 hover:bg-slate-100 rounded-xl transition-colors">
+<span class="material-symbols-outlined text-slate-600">comment</span>
+</button>
+</div>
+</div>
+</body></html>

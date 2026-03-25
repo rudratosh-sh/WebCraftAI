@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Account Status | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error": "#ba1a1a",
+              "background": "#f9f9ff",
+              "on-primary-container": "#ede0ff",
+              "on-background": "#151c27",
+              "surface-container-lowest": "#ffffff",
+              "surface-container-low": "#f0f3ff",
+              "inverse-surface": "#2a313d",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-secondary-fixed": "#25005a",
+              "surface-bright": "#f9f9ff",
+              "on-tertiary": "#ffffff",
+              "on-secondary-fixed-variant": "#523787",
+              "on-error-container": "#93000a",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "surface-variant": "#dce2f3",
+              "tertiary-fixed": "#ffdcc6",
+              "outline": "#7b7487",
+              "surface-container-high": "#e2e8f8",
+              "tertiary-fixed-dim": "#ffb784",
+              "secondary-fixed-dim": "#d2bbff",
+              "primary": "#630ed4",
+              "on-tertiary-fixed": "#301400",
+              "on-surface-variant": "#4a4455",
+              "on-primary-fixed-variant": "#5a00c6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-highest": "#dce2f3",
+              "secondary-container": "#c4a7ff",
+              "error-container": "#ffdad6",
+              "primary-fixed": "#eaddff",
+              "inverse-on-surface": "#ebf1ff",
+              "on-tertiary-container": "#ffe0cd",
+              "on-primary": "#ffffff",
+              "on-secondary": "#ffffff",
+              "secondary": "#6a4fa0",
+              "inverse-primary": "#d2bbff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary": "#7d3d00",
+              "outline-variant": "#ccc3d8",
+              "on-error": "#ffffff",
+              "on-surface": "#151c27",
+              "tertiary-container": "#a15100",
+              "on-secondary-container": "#523787",
+              "surface-container": "#e7eefe",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed": "#25005a"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .pulse-dot {
+            animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: .5; transform: scale(1.2); }
+        }
+        .flux-bar {
+            background: linear-gradient(90deg, #630ed4 0%, #7c3aed 50%, #630ed4 100%);
+            background-size: 200% 100%;
+            animation: flow 2s linear infinite;
+        }
+        @keyframes flow {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen flex flex-col items-center justify-center p-6 space-y-12">
+<!-- Header Section (Supressed Shell Style) -->
+<header class="text-center mb-4">
+<h1 class="font-headline font-black text-2xl tracking-tight text-primary">WebCraft AI</h1>
+<p class="font-label text-xs uppercase tracking-widest text-outline mt-2">Enterprise Security Layer</p>
+</header>
+<!-- State 1: Processing Request -->
+<section class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex flex-col items-center text-center">
+<div class="relative mb-6">
+<div class="w-16 h-16 rounded-full bg-primary-container/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-3xl">hourglass_empty</span>
+</div>
+<div class="absolute -top-1 -right-1">
+<div class="w-4 h-4 bg-primary rounded-full pulse-dot"></div>
+</div>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface mb-2">Processing Request</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">
+                We are currently verifying your identity and preparing your data for permanent removal. This may take a few moments.
+            </p>
+<div class="w-full space-y-3">
+<div class="flex justify-between items-end">
+<span class="font-label text-[10px] text-outline uppercase">System Status</span>
+<span class="font-label text-[10px] text-primary uppercase">Syncing...</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-high rounded-full overflow-hidden">
+<div class="flux-bar h-full w-2/3 rounded-full"></div>
+</div>
+<p class="font-label text-[10px] text-outline text-left">ESTIMATED TIME: &lt; 1 MIN</p>
+</div>
+</div>
+</section>
+<!-- State 2: Deletion Cancelled -->
+<section class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-8 shadow-sm relative overflow-hidden">
+<div class="absolute top-0 left-0 w-full h-1 bg-emerald-500"></div>
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-emerald-50 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-emerald-600 text-3xl" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface mb-2">Deletion Cancelled</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">
+                Your account has been successfully restored. All your projects, team settings, and billing data remain intact.
+            </p>
+<button class="w-full py-3.5 bg-primary text-on-primary rounded-xl font-semibold hover:bg-primary-container transition-all duration-200 active:scale-95 flex items-center justify-center gap-2 group">
+                Go to Dashboard
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<div class="mt-6 pt-6 border-t border-surface-container-high w-full">
+<p class="font-label text-[10px] text-outline">SECURE ACTION COMPLETED AT 14:02 UTC</p>
+</div>
+</div>
+</section>
+<!-- State 3: Link Expired -->
+<section class="w-full max-w-md bg-surface-container-lowest rounded-2xl p-8 shadow-sm">
+<div class="flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-rose-50 flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-rose-600 text-3xl">warning</span>
+</div>
+<h2 class="font-headline text-xl font-bold text-on-surface mb-2">Link Expired</h2>
+<p class="text-on-surface-variant text-sm leading-relaxed mb-8">
+                For your security, account modification links expire after 24 hours. Please request a new link to continue.
+            </p>
+<button class="w-full py-3.5 bg-surface-container-high text-on-surface rounded-xl font-semibold hover:bg-surface-container-highest transition-all duration-200 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                Request New Link
+            </button>
+<a class="mt-4 font-label text-[10px] text-primary hover:underline uppercase tracking-wider" href="#">Contact Support</a>
+</div>
+</section>
+<!-- Footer Decoration -->
+<footer class="opacity-30 pointer-events-none pb-12">
+<div class="flex items-center gap-4">
+<div class="h-px w-12 bg-outline"></div>
+<span class="font-label text-xs">WEBCRAFT_AI_SECURE_AUTH_v4.0.1</span>
+<div class="h-px w-12 bg-outline"></div>
+</div>
+</footer>
+<!-- Background Decoration -->
+<div class="fixed inset-0 -z-10 overflow-hidden">
+<div class="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-primary/5 rounded-full blur-3xl"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[40%] h-[40%] bg-secondary/5 rounded-full blur-3xl"></div>
+</div>
+</body></html>

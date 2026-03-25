@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "surface-container-high": "#e2e8f8",
+              "tertiary": "#7d3d00",
+              "on-surface": "#151c27",
+              "on-tertiary-fixed-variant": "#713700",
+              "secondary-fixed-dim": "#d2bbff",
+              "on-secondary": "#ffffff",
+              "surface-container": "#e7eefe",
+              "on-background": "#151c27",
+              "surface-dim": "#d3daea",
+              "on-secondary-fixed-variant": "#523787",
+              "error": "#ba1a1a",
+              "on-tertiary-container": "#ffe0cd",
+              "on-tertiary": "#ffffff",
+              "on-surface-variant": "#4a4455",
+              "surface-container-highest": "#dce2f3",
+              "error-container": "#ffdad6",
+              "outline": "#7b7487",
+              "primary-fixed-dim": "#d2bbff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "inverse-primary": "#d2bbff",
+              "surface-variant": "#dce2f3",
+              "secondary-fixed": "#eaddff",
+              "surface": "#f9f9ff",
+              "inverse-surface": "#2a313d",
+              "outline-variant": "#ccc3d8",
+              "secondary-container": "#c4a7ff",
+              "secondary": "#6a4fa0",
+              "primary-fixed": "#eaddff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary-container": "#a15100",
+              "on-error-container": "#93000a",
+              "background": "#f9f9ff",
+              "on-primary": "#ffffff",
+              "surface-container-low": "#f0f3ff",
+              "on-secondary-fixed": "#25005a",
+              "on-primary-container": "#ede0ff",
+              "primary": "#630ed4",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-bright": "#f9f9ff",
+              "surface-tint": "#732ee4",
+              "primary-container": "#7c3aed",
+              "on-primary-fixed": "#25005a",
+              "on-secondary-container": "#523787",
+              "on-tertiary-fixed": "#301400",
+              "tertiary-fixed": "#ffdcc6",
+              "surface-container-lowest": "#ffffff",
+              "on-error": "#ffffff"
+            },
+            fontFamily: {
+              "headline": ["Inter", "sans-serif"],
+              "body": ["Inter", "sans-serif"],
+              "label": ["JetBrains Mono", "monospace"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono-accent { font-family: 'JetBrains Mono', monospace; }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopNavBar -->
+<header class="sticky top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<nav class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">WebCraft AI</div>
+<div class="hidden md:flex items-center space-x-8 font-sans text-sm font-medium tracking-tight">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:text-violet-500 transition-colors duration-200" href="#">Features</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:text-violet-500 transition-colors duration-200" href="#">Pricing</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:text-violet-500 transition-colors duration-200" href="#">Showcase</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:text-violet-500 transition-colors duration-200" href="#">Docs</a>
+</div>
+<div class="flex items-center space-x-4">
+<button class="text-slate-600 dark:text-slate-400 font-medium text-sm hover:text-violet-500 transition-colors">Sign In</button>
+<button class="bg-primary text-on-primary px-5 py-2 rounded-lg text-sm font-semibold active:scale-95 duration-150 transition-all shadow-lg shadow-primary/20">Get Started</button>
+</div>
+</nav>
+</header>
+<main class="min-h-screen pt-12 pb-24 px-6">
+<div class="max-w-4xl mx-auto">
+<!-- Hero Header Section -->
+<div class="mb-16">
+<div class="flex flex-col gap-4">
+<span class="mono-accent text-xs font-medium uppercase tracking-[0.2em] text-primary bg-primary/5 w-fit px-3 py-1 rounded-full">Legal Resource</span>
+<h1 class="text-5xl md:text-6xl font-extrabold tracking-tight text-on-surface leading-tight">Privacy Policy</h1>
+<div class="flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">history</span>
+<p class="mono-accent text-xs font-medium uppercase tracking-wider">Last updated: January 1, 2026</p>
+</div>
+</div>
+</div>
+<!-- Tonal Shift Intro Card -->
+<div class="bg-surface-container-low p-8 md:p-12 rounded-2xl mb-16 relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-2xl font-bold mb-4 tracking-tight">Commitment to Clarity</h2>
+<p class="text-on-surface-variant leading-relaxed text-lg max-w-2xl">
+                        At WebCraft AI, transparency is at the core of our "Living Blueprint." We believe your data should be handled with the same precision and care as our generated code. This policy explains how we collect, use, and protect your information across our ecosystem.
+                    </p>
+</div>
+<!-- Abstract visual element -->
+<div class="absolute -right-20 -top-20 w-64 h-64 bg-primary/10 rounded-full blur-3xl"></div>
+</div>
+<!-- Privacy Content Sections -->
+<div class="space-y-24">
+<!-- Section 1 -->
+<section class="grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+<div class="pt-2">
+<span class="mono-accent text-[10px] font-bold text-outline uppercase tracking-widest">Section 01</span>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-6 tracking-tight text-on-surface">Information We Collect</h2>
+<div class="prose prose-slate max-w-none text-on-surface-variant space-y-6 text-base leading-relaxed">
+<p>We collect information to provide better services to all our users. The types of personal information we collect include:</p>
+<ul class="space-y-4 list-none pl-0">
+<li class="flex gap-4">
+<span class="text-primary material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span><strong>Account Information:</strong> Name, email address, and billing details when you register for an account.</span>
+</li>
+<li class="flex gap-4">
+<span class="text-primary material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span><strong>Project Data:</strong> UI components, shared JSON objects, and configurations created within the WebCraft AI editor.</span>
+</li>
+<li class="flex gap-4">
+<span class="text-primary material-symbols-outlined flex-shrink-0" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span><strong>Technical Metadata:</strong> IP address, browser type, and device identifiers collected through our "Living Precision Engine."</span>
+</li>
+</ul>
+</div>
+</div>
+</section>
+<!-- Section 2 -->
+<section class="grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+<div class="pt-2">
+<span class="mono-accent text-[10px] font-bold text-outline uppercase tracking-widest">Section 02</span>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-6 tracking-tight text-on-surface">How We Use Your Information</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>WebCraft AI uses the data we collect for the following essential purposes:</p>
+<div class="grid md:grid-cols-2 gap-4 mt-8">
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">Service Optimization</h4>
+<p class="text-sm">To maintain and improve the responsiveness of our AI-driven design tools.</p>
+</div>
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">Communication</h4>
+<p class="text-sm">To provide technical updates, security alerts, and administrative messages.</p>
+</div>
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">Personalization</h4>
+<p class="text-sm">To tailor the design suggestions based on your specific visual tokens and brand anchors.</p>
+</div>
+<div class="bg-surface-container-highest p-6 rounded-xl">
+<h4 class="font-bold text-on-surface mb-2">Compliance</h4>
+<p class="text-sm">To prevent fraudulent activity and ensure adherence to our platform terms.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3 -->
+<section class="grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+<div class="pt-2">
+<span class="mono-accent text-[10px] font-bold text-outline uppercase tracking-widest">Section 03</span>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-6 tracking-tight text-on-surface">Data Sharing</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>We do not sell your personal data. We only share information in the following limited circumstances:</p>
+<p>We may disclose information to third-party service providers who assist us in operating our platform, such as cloud storage providers or payment processors. All partners are strictly bound by confidentiality agreements consistent with our <a class="text-primary font-semibold hover:underline decoration-2 underline-offset-4" href="#">Security Standards</a>.</p>
+</div>
+</div>
+</section>
+<!-- Section 4 -->
+<section class="grid md:grid-cols-[200px_1fr] gap-8 md:gap-16">
+<div class="pt-2">
+<span class="mono-accent text-[10px] font-bold text-outline uppercase tracking-widest">Section 04</span>
+</div>
+<div>
+<h2 class="text-3xl font-bold mb-6 tracking-tight text-on-surface">Your Rights</h2>
+<div class="space-y-6 text-on-surface-variant leading-relaxed">
+<p>You have control over your data. Depending on your location, you may have the following rights:</p>
+<div class="border-l-4 border-primary/20 pl-8 space-y-8 mt-4">
+<div>
+<h3 class="text-lg font-bold text-on-surface">Right to Access</h3>
+<p>You can request a copy of the personal data we hold about you at any time.</p>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Right to Erasure</h3>
+<p>You can request that we delete your personal information, subject to certain legal obligations.</p>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface">Right to Portability</h3>
+<p>You can request to receive your data in a structured, commonly used, and machine-readable format.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Contact CTA Section -->
+<section class="mt-32 pt-16 border-t border-outline-variant">
+<div class="flex flex-col md:flex-row items-center justify-between gap-8">
+<div>
+<h2 class="text-2xl font-bold tracking-tight mb-2">Questions about your privacy?</h2>
+<p class="text-on-surface-variant">Our legal team is here to help you understand our "Living Precision" approach.</p>
+</div>
+<a class="inline-flex items-center gap-2 px-8 py-4 bg-primary text-on-primary rounded-xl font-bold hover:bg-primary-container transition-colors shadow-lg shadow-primary/20 group" href="mailto:privacy@webcraft.ai">
+                            Contact Privacy Officer
+                            <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+</div>
+</section>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-lg font-black text-slate-900 dark:text-white mb-4">WebCraft AI</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-400">Built with precision.</p>
+</div>
+<div class="flex flex-col space-y-4">
+<span class="font-mono text-xs uppercase tracking-widest text-violet-600 dark:text-violet-400 font-bold">Product</span>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Features</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Pricing</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">API</a>
+</div>
+<div class="flex flex-col space-y-4">
+<span class="font-mono text-xs uppercase tracking-widest text-violet-600 dark:text-violet-400 font-bold">Company</span>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">About</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Blog</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Careers</a>
+</div>
+<div class="flex flex-col space-y-4">
+<span class="font-mono text-xs uppercase tracking-widest text-violet-600 dark:text-violet-400 font-bold">Legal</span>
+<a class="font-mono text-xs uppercase tracking-widest text-violet-600 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Privacy</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Terms</a>
+<a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-opacity duration-300" href="#">Security</a>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 py-8 border-t border-slate-200 dark:border-slate-800">
+<p class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400">© 2024 WebCraft AI. Built with precision.</p>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Settings | WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "inverse-primary": "#d2bbff",
+                        "tertiary-container": "#a15100",
+                        "secondary-container": "#c4a7ff",
+                        "on-tertiary-fixed": "#301400",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary-fixed": "#25005a",
+                        "on-tertiary": "#ffffff",
+                        "on-primary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "surface-container-highest": "#dce2f3",
+                        "on-surface": "#151c27",
+                        "surface-container": "#e7eefe",
+                        "surface": "#f9f9ff",
+                        "surface-variant": "#dce2f3",
+                        "surface-bright": "#f9f9ff",
+                        "background": "#f9f9ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "tertiary": "#7d3d00",
+                        "surface-container-high": "#e2e8f8",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-tertiary-container": "#ffe0cd",
+                        "tertiary-fixed": "#ffdcc6",
+                        "error-container": "#ffdad6",
+                        "surface-tint": "#732ee4",
+                        "surface-dim": "#d3daea",
+                        "on-surface-variant": "#4a4455",
+                        "on-primary-container": "#ede0ff",
+                        "error": "#ba1a1a",
+                        "outline": "#7b7487",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-container": "#523787",
+                        "on-secondary": "#ffffff",
+                        "outline-variant": "#ccc3d8",
+                        "on-primary-fixed": "#25005a",
+                        "secondary": "#6a4fa0",
+                        "primary": "#630ed4",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "primary-container": "#7c3aed",
+                        "surface-container-low": "#f0f3ff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "secondary-fixed": "#eaddff",
+                        "primary-fixed": "#eaddff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "secondary-fixed-dim": "#d2bbff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono-label { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<aside class="w-[240px] h-screen fixed left-0 top-0 flex flex-col bg-slate-50 dark:bg-slate-950 py-6 px-4 gap-8 z-50">
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-white text-lg" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+</div>
+<div>
+<h1 class="text-xl font-black text-slate-900 dark:text-slate-100 tracking-tight">WebCraft AI</h1>
+<p class="text-[10px] font-mono uppercase tracking-widest text-primary">Pro Plan</p>
+</div>
+</div>
+<nav class="flex flex-col gap-1 flex-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="folder">folder</span>
+<span class="text-xs font-mono">Projects</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="auto_awesome_motion">auto_awesome_motion</span>
+<span class="text-xs font-mono">Templates</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="category">category</span>
+<span class="text-xs font-mono">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="bar_chart">bar_chart</span>
+<span class="text-xs font-mono">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-colors duration-200" href="#">
+<span class="material-symbols-outlined" data-icon="groups">groups</span>
+<span class="text-xs font-mono">Team</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-violet-700 dark:text-violet-300 font-bold border-r-2 border-violet-600 dark:border-violet-400 bg-violet-50/50 dark:bg-violet-900/20" href="#">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+<span class="text-xs font-mono">Settings</span>
+</a>
+</nav>
+<div class="mt-auto flex flex-col gap-1 border-t border-slate-100 pt-4">
+<button class="w-full bg-primary text-white py-2.5 rounded-xl text-xs font-bold hover:bg-primary-container transition-all mb-4">Upgrade Plan</button>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="help">help</span>
+<span class="text-xs font-mono">Help</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-lg text-slate-500 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+<span class="text-xs font-mono">Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-[240px] min-h-screen bg-surface">
+<!-- TopNavBar (Shared Component Integration) -->
+<header class="flex justify-between items-center w-full pl-10 pr-10 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm sticky top-0 z-40">
+<div class="flex items-center gap-8">
+<span class="text-lg font-bold text-violet-600 dark:text-violet-400">Builder</span>
+<nav class="flex gap-6">
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Drafts</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">Published</a>
+<a class="text-[11px] uppercase tracking-wider font-mono text-slate-500 hover:text-violet-500 transition-all" href="#">History</a>
+</nav>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-surface-container-low rounded-full transition-colors">
+<span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-100 mx-2"></div>
+<div class="flex items-center gap-3">
+<button class="text-[11px] uppercase tracking-wider font-mono font-bold text-violet-600 border border-violet-200 px-4 py-1.5 rounded-full hover:bg-violet-50 transition-colors">Share</button>
+<button class="text-[11px] uppercase tracking-wider font-mono font-bold bg-violet-600 text-white px-4 py-1.5 rounded-full hover:bg-violet-700 transition-colors">Deploy</button>
+</div>
+</div>
+</header>
+<!-- Settings Page Content -->
+<div class="max-w-5xl mx-auto px-10 py-12">
+<!-- Page Header -->
+<div class="mb-12">
+<h2 class="text-4xl font-black text-on-surface tracking-tight mb-2">Profile Settings</h2>
+<p class="text-on-surface-variant font-body">Manage your account preferences, security, and data usage.</p>
+</div>
+<!-- Bento Grid Layout for Settings -->
+<div class="grid grid-cols-12 gap-8">
+<!-- Profile & Avatar Section -->
+<section class="col-span-12 lg:col-span-4 flex flex-col gap-8">
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex flex-col items-center text-center">
+<div class="relative group cursor-pointer mb-6">
+<div class="w-32 h-32 rounded-full overflow-hidden ring-4 ring-primary/10 group-hover:ring-primary transition-all duration-300">
+<img alt="User Profile" class="w-full h-full object-cover" data-alt="Modern professional headshot of a person" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC7IcyRXD0dfII9ga8ZaxdHgpOCpxFaoa1gJJ7b8QThVX5TeErXx25q34jdAC75cLY8wt8dacirPbTQ0RDKf3hJV3JwXvFV5HVDTJx0HkLWS1SMmyYD3ceBM49S8vqkp4gx6QOkBJlDGtqBxXtWbiTJw2M3e3L5t_0_p_qwBkSVB5IB93PrVIjt9NjuS6TH2UZ9h_fhzDR3AjKIzLt5GV8tuW77iVEFp2pdEwCO9S83spV-5lcn4s1zH-fFYPc-sPQbGHfoZvmya_E"/>
+</div>
+<div class="absolute bottom-0 right-0 bg-primary text-white p-2 rounded-full shadow-lg border-2 border-white">
+<span class="material-symbols-outlined text-sm" data-icon="photo_camera">photo_camera</span>
+</div>
+</div>
+<h3 class="text-xl font-bold text-on-surface">Alex Thompson</h3>
+<p class="text-xs font-mono text-primary font-bold mb-4">alex.t@webcraft.ai</p>
+<button class="text-xs font-mono font-bold border border-outline-variant py-2 px-6 rounded-xl hover:bg-surface-container-low transition-colors">Change Avatar</button>
+</div>
+</div>
+<div class="bg-primary/5 p-6 rounded-2xl border border-primary/10">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary" data-icon="verified_user" style="font-variation-settings: 'FILL' 1;">verified_user</span>
+<span class="text-sm font-bold text-on-surface">Verification Status</span>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Your account is currently verified for the Pro tier. Next billing cycle: <span class="font-mono font-bold">Oct 12, 2024</span>.</p>
+</div>
+</section>
+<!-- Information Forms Section -->
+<section class="col-span-12 lg:col-span-8 flex flex-col gap-8">
+<!-- Personal Info Card -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="badge">badge</span>
+<h4 class="text-lg font-bold text-on-surface">Personal Information</h4>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-mono font-bold uppercase tracking-widest text-on-surface-variant">Full Name</label>
+<input class="bg-surface-container-low border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all outline-none" type="text" value="Alex Thompson"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-mono font-bold uppercase tracking-widest text-on-surface-variant">Email Address</label>
+<input class="bg-surface-container-low border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all outline-none" type="email" value="alex.t@webcraft.ai"/>
+</div>
+<div class="flex flex-col gap-1.5 md:col-span-2">
+<label class="text-[10px] font-mono font-bold uppercase tracking-widest text-on-surface-variant">Bio</label>
+<textarea class="bg-surface-container-low border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all outline-none resize-none" rows="3">Product Designer and AI Enthusiast. Building the future of the web with WebCraft AI tools.</textarea>
+</div>
+</div>
+<div class="mt-8 flex justify-end">
+<button class="bg-primary text-white font-mono text-xs font-bold py-3 px-8 rounded-xl shadow-lg shadow-primary/20 hover:scale-[0.98] transition-all">Save Changes</button>
+</div>
+</div>
+<!-- Security Section -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl shadow-sm border border-outline-variant/10">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-primary" data-icon="lock">lock</span>
+<h4 class="text-lg font-bold text-on-surface">Change Password</h4>
+</div>
+<div class="grid grid-cols-1 gap-6 max-w-md">
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-mono font-bold uppercase tracking-widest text-on-surface-variant">Current Password</label>
+<input class="bg-surface-container-low border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all outline-none" placeholder="••••••••" type="password"/>
+</div>
+<div class="flex flex-col gap-1.5">
+<label class="text-[10px] font-mono font-bold uppercase tracking-widest text-on-surface-variant">New Password</label>
+<input class="bg-surface-container-low border-0 rounded-xl px-4 py-3 text-sm focus:ring-2 focus:ring-primary/30 transition-all outline-none" placeholder="Min. 12 characters" type="password"/>
+</div>
+</div>
+<div class="mt-8">
+<button class="font-mono text-xs font-bold text-primary hover:underline transition-all">Enable Two-Factor Authentication</button>
+</div>
+</div>
+<!-- Critical Actions Section -->
+<div class="bg-surface-container-low p-8 rounded-2xl border border-rose-100/30">
+<div class="flex items-center gap-2 mb-8">
+<span class="material-symbols-outlined text-rose-500" data-icon="dangerous">dangerous</span>
+<h4 class="text-lg font-bold text-on-surface">Danger Zone</h4>
+</div>
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-4 rounded-xl border border-dashed border-outline-variant/50">
+<div>
+<h5 class="text-sm font-bold text-on-surface">Export Workspace Data</h5>
+<p class="text-xs text-on-surface-variant">Get a JSON archive of all your projects and templates.</p>
+</div>
+<button class="bg-surface-container-lowest text-on-surface font-mono text-[10px] font-bold py-2 px-6 rounded-lg border border-outline-variant/20 hover:bg-white transition-all">Export Data</button>
+</div>
+<div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 p-4 rounded-xl mt-4 bg-rose-50/50">
+<div>
+<h5 class="text-sm font-bold text-rose-700">Delete Account</h5>
+<p class="text-xs text-rose-600/70">Permanently remove your account and all associated data. This action is irreversible.</p>
+</div>
+<button class="bg-rose-600 text-white font-mono text-[10px] font-bold py-2 px-6 rounded-lg hover:bg-rose-700 transition-all">Delete Account</button>
+</div>
+</div>
+</section>
+</div>
+</div>
+<!-- Footer Accent -->
+<footer class="mt-20 py-12 px-10 border-t border-slate-100 flex flex-col md:flex-row justify-between items-center gap-6">
+<div class="flex items-center gap-4">
+<span class="text-xs font-mono text-slate-400">© 2024 WebCraft AI Systems</span>
+<span class="h-1 w-1 bg-slate-300 rounded-full"></span>
+<a class="text-xs font-mono text-slate-400 hover:text-primary" href="#">Privacy Policy</a>
+<span class="h-1 w-1 bg-slate-300 rounded-full"></span>
+<a class="text-xs font-mono text-slate-400 hover:text-primary" href="#">Terms of Service</a>
+</div>
+<div class="flex items-center gap-2 bg-emerald-50 text-emerald-700 px-3 py-1 rounded-full border border-emerald-100">
+<span class="w-1.5 h-1.5 bg-emerald-500 rounded-full"></span>
+<span class="text-[10px] font-mono font-bold uppercase tracking-widest">All systems operational</span>
+</div>
+</footer>
+</main>
+<!-- Floating Action Button (FAB) - Suppressed as per context rules for settings pages -->
+</body></html>

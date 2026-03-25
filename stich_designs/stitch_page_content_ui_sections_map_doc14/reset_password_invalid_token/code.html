@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "primary": "#630ed4",
+            "on-error-container": "#93000a",
+            "secondary-fixed-dim": "#d2bbff",
+            "primary-fixed": "#eaddff",
+            "outline-variant": "#ccc3d8",
+            "surface-container": "#e7eefe",
+            "primary-container": "#7c3aed",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed": "#25005a",
+            "on-secondary-fixed-variant": "#523787",
+            "outline": "#7b7487",
+            "on-secondary-container": "#523787",
+            "surface-bright": "#f9f9ff",
+            "inverse-primary": "#d2bbff",
+            "on-primary-fixed-variant": "#5a00c6",
+            "surface-container-low": "#f0f3ff",
+            "primary-fixed-dim": "#d2bbff",
+            "surface-container-high": "#e2e8f8",
+            "on-tertiary-fixed": "#301400",
+            "on-primary": "#ffffff",
+            "surface-variant": "#dce2f3",
+            "on-surface": "#151c27",
+            "secondary-fixed": "#eaddff",
+            "secondary": "#6a4fa0",
+            "inverse-surface": "#2a313d",
+            "on-background": "#151c27",
+            "surface-tint": "#732ee4",
+            "surface": "#f9f9ff",
+            "error-container": "#ffdad6",
+            "on-error": "#ffffff",
+            "surface-dim": "#d3daea",
+            "tertiary-container": "#a15100",
+            "on-tertiary-container": "#ffe0cd",
+            "error": "#ba1a1a",
+            "on-tertiary-fixed-variant": "#713700",
+            "on-tertiary": "#ffffff",
+            "on-primary-fixed": "#25005a",
+            "on-surface-variant": "#4a4455",
+            "background": "#f9f9ff",
+            "secondary-container": "#c4a7ff",
+            "inverse-on-surface": "#ebf1ff",
+            "tertiary-fixed": "#ffdcc6",
+            "tertiary-fixed-dim": "#ffb784",
+            "surface-container-highest": "#dce2f3",
+            "on-secondary": "#ffffff",
+            "on-primary-container": "#ede0ff",
+            "tertiary": "#7d3d00"
+          },
+          fontFamily: {
+            "headline": ["Inter"],
+            "body": ["Inter"],
+            "label": ["JetBrains Mono"]
+          },
+          borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+        },
+      },
+    }
+  </script>
+<style>
+    .glass-effect {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 48;
+    }
+    .ambient-shadow {
+      box-shadow: 0 12px 24px -12px rgba(21, 28, 39, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface font-body text-on-surface selection:bg-primary-fixed selection:text-on-primary-fixed-variant">
+<!-- Suppression of Navigation Shell for Transactional State -->
+<main class="min-h-screen flex flex-col items-center justify-center p-6 relative overflow-hidden">
+<!-- Signature Background Element (Living Blueprint) -->
+<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-[20%] -right-[10%] w-[60%] h-[60%] bg-gradient-to-br from-primary/5 to-transparent rounded-full blur-[120px]"></div>
+<div class="absolute -bottom-[10%] -left-[5%] w-[40%] h-[40%] bg-gradient-to-tr from-secondary/5 to-transparent rounded-full blur-[100px]"></div>
+</div>
+<!-- Centered Auth Card -->
+<div class="z-10 w-full max-w-[440px]">
+<!-- Header Anchor (Identity) -->
+<div class="text-center mb-8">
+<span class="font-headline text-2xl font-extrabold tracking-tighter text-on-surface">AIGenius</span>
+</div>
+<!-- Main Container (The Living Blueprint Surface) -->
+<div class="surface-container-lowest glass-effect rounded-2xl p-8 md:p-12 ambient-shadow border border-outline-variant/15 flex flex-col items-center text-center">
+<!-- Error State Icon -->
+<div class="mb-6 flex items-center justify-center w-20 h-20 rounded-full bg-error-container/30">
+<span class="material-symbols-outlined text-error text-[48px]" data-icon="error">error</span>
+</div>
+<!-- Typography Hierarchy -->
+<h1 class="font-headline text-2xl font-bold tracking-tight text-on-surface mb-3">Link expired or invalid</h1>
+<p class="text-sm text-on-surface-variant leading-relaxed mb-10 max-w-[280px]">
+          This password reset link has expired or already been used.
+        </p>
+<!-- Primary Action -->
+<a class="w-full bg-primary hover:bg-primary-container text-on-primary py-4 px-6 rounded-xl font-headline font-semibold text-sm transition-all duration-300 flex items-center justify-center gap-2 group" href="/forgot-password">
+          Request a new link
+          <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1" data-icon="arrow_forward">arrow_forward</span>
+</a>
+<!-- Precise Detail / Technical Accent -->
+<div class="mt-8 pt-8 border-t border-outline-variant/10 w-full">
+<p class="font-label text-[10px] uppercase tracking-widest text-outline">Reference ID: TOKEN_EXPIRED_SEC_14</p>
+</div>
+</div>
+<!-- Navigation Fallback -->
+<div class="mt-8 text-center">
+<a class="text-sm font-medium text-on-surface-variant hover:text-primary transition-colors inline-flex items-center gap-2" href="/login">
+<span class="material-symbols-outlined text-sm" data-icon="chevron_left">chevron_left</span>
+          Back to Login
+        </a>
+</div>
+</div>
+</main>
+<!-- Shared Component: Footer -->
+<footer class="w-full border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+<div class="flex flex-col md:flex-row justify-between items-center px-8 py-12 gap-6 max-w-7xl mx-auto">
+<div class="flex flex-col gap-2">
+<p class="font-jetbrains-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-500">
+          © 2024 AIGenius Labs. Precision in every pixel.
+        </p>
+</div>
+<div class="flex flex-wrap justify-center gap-8">
+<a class="font-jetbrains-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-violet-500 hover:underline transition-all" href="#">Privacy Policy</a>
+<a class="font-jetbrains-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-violet-500 hover:underline transition-all" href="#">Terms of Service</a>
+<a class="font-jetbrains-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-violet-500 hover:underline transition-all" href="#">Security</a>
+<a class="font-jetbrains-mono text-[10px] uppercase tracking-widest text-slate-500 dark:text-slate-500 hover:text-violet-500 hover:underline transition-all" href="#">Status</a>
+</div>
+</div>
+</footer>
+</body></html>

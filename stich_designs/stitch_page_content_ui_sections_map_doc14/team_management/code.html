@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "error-container": "#ffdad6",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "surface-tint": "#732ee4",
+              "surface": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "inverse-surface": "#2a313d",
+              "on-background": "#151c27",
+              "surface-variant": "#dce2f3",
+              "on-surface": "#151c27",
+              "secondary-fixed": "#eaddff",
+              "tertiary": "#7d3d00",
+              "secondary-container": "#c4a7ff",
+              "inverse-on-surface": "#ebf1ff",
+              "tertiary-fixed": "#ffdcc6",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-highest": "#dce2f3",
+              "on-secondary": "#ffffff",
+              "on-primary-container": "#ede0ff",
+              "on-surface-variant": "#4a4455",
+              "background": "#f9f9ff",
+              "tertiary-container": "#a15100",
+              "on-tertiary-container": "#ffe0cd",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-primary-fixed": "#25005a",
+              "surface-container-lowest": "#ffffff",
+              "surface-container": "#e7eefe",
+              "primary-container": "#7c3aed",
+              "outline-variant": "#ccc3d8",
+              "primary": "#630ed4",
+              "on-error-container": "#93000a",
+              "secondary-fixed-dim": "#d2bbff",
+              "primary-fixed": "#eaddff",
+              "surface-container-low": "#f0f3ff",
+              "primary-fixed-dim": "#d2bbff",
+              "surface-container-high": "#e2e8f8",
+              "on-tertiary-fixed": "#301400",
+              "on-primary": "#ffffff",
+              "outline": "#7b7487",
+              "on-secondary-container": "#523787",
+              "surface-bright": "#f9f9ff",
+              "inverse-primary": "#d2bbff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-secondary-fixed": "#25005a",
+              "on-secondary-fixed-variant": "#523787"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-card {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+      }
+    </style>
+</head>
+<body class="bg-surface font-body text-on-surface flex min-h-screen">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen sticky left-0 w-72 flex flex-col bg-slate-50 border-r border-slate-200/50 z-50">
+<div class="p-6 flex flex-col justify-between h-full">
+<div class="space-y-8">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center">
+<span class="material-symbols-outlined text-white" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-violet-600 tracking-tight">WebCraft AI</h1>
+<p class="font-mono text-[11px] uppercase text-slate-500 tracking-widest">Enterprise Tier</p>
+</div>
+</div>
+<nav class="space-y-2">
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-medium">Prototype Viewer</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">widgets</span>
+<span class="font-medium">Component Library</span>
+</a>
+<a class="flex items-center gap-3 bg-violet-50 text-violet-700 font-semibold rounded-xl px-4 py-3 active:translate-x-1 transition-transform duration-300" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">hub</span>
+<span class="font-medium">Team Management</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Site Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 px-4 py-3 hover:bg-white rounded-xl transition-all duration-200" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">System Settings</span>
+</a>
+</nav>
+<div class="pt-4">
+<button class="w-full bg-primary text-white font-semibold py-3 px-4 rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98]">
+                        Create New Asset
+                    </button>
+</div>
+</div>
+<div class="space-y-2 pt-8 border-t border-slate-200">
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">help</span>
+<span class="text-sm">Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-slate-500 px-4 py-2 hover:text-slate-900 transition-colors" href="#">
+<span class="material-symbols-outlined text-sm">description</span>
+<span class="text-sm">Documentation</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="flex-1 flex flex-col h-screen overflow-hidden">
+<!-- TopAppBar (Shared Component) -->
+<header class="sticky top-0 w-full z-40 bg-white/80 backdrop-blur-md shadow-sm">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<div class="flex items-center gap-6">
+<a class="text-slate-500 hover:text-slate-900 transition-all text-sm font-medium" href="#">Dashboard</a>
+<a class="text-slate-500 hover:text-slate-900 transition-all text-sm font-medium" href="#">Projects</a>
+<a class="text-slate-500 hover:text-slate-900 transition-all text-sm font-medium" href="#">Gallery</a>
+</div>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden lg:block">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="bg-surface-container-low border-none rounded-full pl-10 pr-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all" placeholder="Search team members..." type="text"/>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-all">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+</div>
+<div class="h-8 w-[1px] bg-slate-200"></div>
+<div class="flex items-center gap-3 pl-2">
+<div class="text-right">
+<p class="text-xs font-bold text-slate-900">Alex Rivers</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">Lead Designer</p>
+</div>
+<img alt="Lead Designer Profile" class="w-9 h-9 rounded-full bg-slate-200 object-cover" data-alt="Close up portrait of a professional male designer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe0b79y2UY6Px1ACjIO2-EOoL7cm7Ey3_4hj1jJ3T7ebtrl4eo8-OnqPK2Ff4r_ccjSDgYdmwDrhauegHzC--baVFv0kfidz96JtpK-zTBC4yEtHZU4DU95Do0CPyhGXjBoWztooZdhI_x0Q572F_qZah4f1vSXj1TQ1oK89I8ct79sETaz8K6MYWBk5DKHdcZIzfS61tdx-ZLVDzUKNVzKbMxu3Jm4d7JnEUhRTyG4kxrKRdAIi24IfoGhCxOyZ_ulv5AyKCcd8A"/>
+</div>
+</div>
+</div>
+</header>
+<section class="flex-1 overflow-y-auto p-8 space-y-10">
+<!-- Header Section -->
+<div class="flex justify-between items-end">
+<div class="space-y-1">
+<h2 class="text-4xl font-black text-slate-900 tracking-tight">Team Management</h2>
+<p class="text-slate-500 font-medium">Manage permissions and collaborate with your workspace members.</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-6 py-3 bg-white text-slate-700 font-semibold rounded-xl border border-slate-200 hover:bg-slate-50 transition-all shadow-sm">
+<span class="material-symbols-outlined text-xl">file_download</span>
+                        Export List
+                    </button>
+<button class="flex items-center gap-2 px-6 py-3 bg-primary text-white font-semibold rounded-xl hover:bg-primary-container transition-all shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-xl">person_add</span>
+                        Invite member
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats / Bento Grid Lite -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-violet-600 bg-violet-50 p-2 rounded-lg">group</span>
+<span class="font-mono text-[10px] text-emerald-600 font-bold bg-emerald-50 px-2 py-1 rounded">+12%</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 text-sm font-medium">Total Members</p>
+<h3 class="text-3xl font-black text-slate-900">48</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-amber-600 bg-amber-50 p-2 rounded-lg">hourglass_empty</span>
+<span class="font-mono text-[10px] text-amber-600 font-bold bg-amber-50 px-2 py-1 rounded">Action Needed</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 text-sm font-medium">Pending Invites</p>
+<h3 class="text-3xl font-black text-slate-900">7</h3>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border border-slate-100/50 flex flex-col justify-between">
+<div class="flex justify-between items-start">
+<span class="material-symbols-outlined text-primary bg-primary/5 p-2 rounded-lg">shield_person</span>
+<span class="font-mono text-[10px] text-slate-400 font-bold">Workspace Security</span>
+</div>
+<div class="mt-4">
+<p class="text-slate-500 text-sm font-medium">Admin Accounts</p>
+<h3 class="text-3xl font-black text-slate-900">4</h3>
+</div>
+</div>
+</div>
+<!-- Main Content Area: Members Table -->
+<div class="bg-white rounded-2xl overflow-hidden shadow-sm border border-slate-100">
+<div class="px-8 py-6 border-b border-slate-50 flex items-center justify-between bg-slate-50/30">
+<h3 class="font-bold text-lg text-slate-900">Active Workspace Members</h3>
+<div class="flex items-center gap-4">
+<div class="flex rounded-lg border border-slate-200 p-1 bg-white">
+<button class="px-3 py-1.5 text-xs font-bold bg-slate-900 text-white rounded-md">All</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">Active</button>
+<button class="px-3 py-1.5 text-xs font-semibold text-slate-500 hover:text-slate-900 transition-colors">Pending</button>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-white">
+<th class="px-8 py-4 font-mono text-[11px] uppercase text-slate-400 tracking-wider border-b border-slate-100">User</th>
+<th class="px-8 py-4 font-mono text-[11px] uppercase text-slate-400 tracking-wider border-b border-slate-100">Role</th>
+<th class="px-8 py-4 font-mono text-[11px] uppercase text-slate-400 tracking-wider border-b border-slate-100">Status</th>
+<th class="px-8 py-4 font-mono text-[11px] uppercase text-slate-400 tracking-wider border-b border-slate-100 text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-50">
+<!-- Row 1 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-violet-100 text-violet-600 flex items-center justify-center font-bold">JD</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Julianne Devis</p>
+<p class="text-xs text-slate-500">julianne@webcraft.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-900 text-white uppercase tracking-tight">Owner</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium text-slate-700">Active</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Marcus" class="w-full h-full object-cover" data-alt="Portrait of a developer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCrE583L1H-mp5MSjo5oaTXjs_YW_5LS6pOdZRoDWQRwXn0mvW3YDxRcu8fQ7Plx9e7DQYdulBpfK-QM_miKVR4v5_LlSjNNVUkbW3ezP7Ux-4mKkinJcCo8Jd4y20JQufN3wJrTRe_IO0Vpn2E0N8r36R39cNRIdNNX9e0lsdVNNSvsRcHQsAluTH-2mfEdUj9V4y4ZD-m1sQZFmU81oXKlLZBm6XFa1lR-rCBcla8XZZdyVRjlqxlogiUtsoYRQAXwtjZeGw7Esk"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Marcus Bennett</p>
+<p class="text-xs text-slate-500">m.bennett@webcraft.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-violet-100 text-violet-700 uppercase tracking-tight">Admin</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium text-slate-700">Active</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-amber-100 text-amber-600 flex items-center justify-center font-bold">SH</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Sarah Huang</p>
+<p class="text-xs text-slate-500">s.huang@gmail.com</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 uppercase tracking-tight">Editor</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-amber-400"></div>
+<span class="text-sm font-medium text-slate-700 italic">Pending Invite</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right flex items-center justify-end gap-2">
+<button class="text-xs font-bold text-violet-600 hover:underline">Resend</button>
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-slate-50/50 transition-colors">
+<td class="px-8 py-5">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-slate-200 overflow-hidden">
+<img alt="Toby" class="w-full h-full object-cover" data-alt="Portrait of a team member" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDslFHMEOS9xtQIx0kGBwqEfbZ4b_l-Snx_V0SlZMhez2P2SVDlvd932dTgzZvMyGupnOd06U_PEGvzlloRQlISVLF6q2tx_YZ5Ii3Q_HqLzJlvkJ-o_XaqMNMhSeRJjfrmjqgUIwCpE3efsY4XOKoTY6ihOIGV7-f0GCLLZUJr6c4VOaZveL4-Puz5VwwiVY-LfGlSq7rd1GkGWLQPt1XD2SgZhjPr41RRVYOkBt4rZCAVFVHij9YBoaHI-457-ieLsF7cdEFB6Us"/>
+</div>
+<div>
+<p class="text-sm font-bold text-slate-900">Toby Reed</p>
+<p class="text-xs text-slate-500">t.reed@webcraft.ai</p>
+</div>
+</div>
+</td>
+<td class="px-8 py-5">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600 uppercase tracking-tight">Viewer</span>
+</td>
+<td class="px-8 py-5">
+<div class="flex items-center gap-2">
+<div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+<span class="text-sm font-medium text-slate-700">Active</span>
+</div>
+</td>
+<td class="px-8 py-5 text-right">
+<button class="p-2 text-slate-400 hover:text-primary transition-colors">
+<span class="material-symbols-outlined">more_horiz</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-8 py-4 bg-slate-50/50 border-t border-slate-100 flex justify-between items-center">
+<p class="text-xs text-slate-500 font-medium">Showing 4 of 48 members</p>
+<div class="flex gap-2">
+<button class="p-1.5 rounded bg-white border border-slate-200 text-slate-400 disabled:opacity-50" disabled="">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="p-1.5 rounded bg-white border border-slate-200 text-slate-600 hover:bg-slate-50">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Role Management Section -->
+<div class="space-y-6">
+<div class="flex items-center gap-4">
+<h3 class="text-2xl font-black text-slate-900 tracking-tight">Role Management</h3>
+<div class="h-[2px] flex-1 bg-slate-100"></div>
+</div>
+<div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+<!-- Permission Definition Card -->
+<div class="bg-surface-container-low p-8 rounded-3xl space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h4 class="text-lg font-bold text-slate-900">Define Custom Permissions</h4>
+<p class="text-sm text-slate-500">Configure granular access levels for your team roles.</p>
+</div>
+<span class="material-symbols-outlined text-violet-600">security</span>
+</div>
+<div class="space-y-4">
+<div class="p-4 bg-white rounded-xl flex items-center justify-between border border-slate-100 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">edit_note</span>
+<div>
+<p class="text-sm font-bold text-slate-900">Project Editing</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">Allow modification of canvases</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-primary rounded-full relative">
+<div class="absolute right-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="p-4 bg-white rounded-xl flex items-center justify-between border border-slate-100 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">cloud_upload</span>
+<div>
+<p class="text-sm font-bold text-slate-900">Deployment Rights</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">Push to production domains</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-slate-200 rounded-full relative">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+<div class="p-4 bg-white rounded-xl flex items-center justify-between border border-slate-100 shadow-sm">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-slate-400">payments</span>
+<div>
+<p class="text-sm font-bold text-slate-900">Billing Access</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase">View and pay invoices</p>
+</div>
+</div>
+<div class="w-12 h-6 bg-slate-200 rounded-full relative">
+<div class="absolute left-1 top-1 w-4 h-4 bg-white rounded-full"></div>
+</div>
+</div>
+</div>
+<button class="w-full py-3 bg-white text-slate-900 font-bold border-2 border-slate-900 rounded-xl hover:bg-slate-900 hover:text-white transition-all">
+                            Save Changes
+                        </button>
+</div>
+<!-- Role Breakdown Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+<div>
+<h5 class="font-black text-slate-900">Owner</h5>
+<p class="text-xs text-slate-500 mt-1">Full access to all settings and financial data.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between">
+<span class="text-[10px] font-mono font-bold text-primary">1 USER</span>
+<button class="text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors">Manage</button>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+<div>
+<h5 class="font-black text-slate-900">Admin</h5>
+<p class="text-xs text-slate-500 mt-1">Can manage members and project settings.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between">
+<span class="text-[10px] font-mono font-bold text-primary">3 USERS</span>
+<button class="text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors">Manage</button>
+</div>
+</div>
+<div class="bg-white p-6 rounded-2xl border border-slate-100 flex flex-col justify-between">
+<div>
+<h5 class="font-black text-slate-900">Editor</h5>
+<p class="text-xs text-slate-500 mt-1">Full project editing capabilities.</p>
+</div>
+<div class="mt-4 pt-4 border-t border-slate-50 flex items-center justify-between">
+<span class="text-[10px] font-mono font-bold text-primary">24 USERS</span>
+<button class="text-xs font-bold text-slate-400 hover:text-slate-900 transition-colors">Manage</button>
+</div>
+</div>
+<div class="bg-slate-900 p-6 rounded-2xl flex flex-col justify-center items-center text-center gap-2 group cursor-pointer">
+<span class="material-symbols-outlined text-white text-3xl group-hover:scale-110 transition-transform">add_circle</span>
+<p class="text-sm font-bold text-white">New Custom Role</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Invite Modal (Floating Layer) -->
+<div class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4 hidden">
+<div class="bg-white w-full max-w-lg rounded-[2rem] shadow-2xl overflow-hidden">
+<div class="p-8 space-y-6">
+<div class="flex justify-between items-start">
+<div>
+<h3 class="text-2xl font-black text-slate-900">Invite Team Member</h3>
+<p class="text-slate-500 text-sm font-medium">Add someone to your workspace to start collaborating.</p>
+</div>
+<button class="p-2 hover:bg-slate-100 rounded-full transition-colors">
+<span class="material-symbols-outlined text-slate-400">close</span>
+</button>
+</div>
+<div class="space-y-4">
+<div class="space-y-2">
+<label class="font-mono text-[10px] uppercase font-bold text-slate-400">Email Address</label>
+<input class="w-full px-4 py-3 bg-slate-50 border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-slate-900 placeholder:text-slate-400" placeholder="colleague@company.com" type="email"/>
+</div>
+<div class="space-y-2">
+<label class="font-mono text-[10px] uppercase font-bold text-slate-400">Assign Role</label>
+<select class="w-full px-4 py-3 bg-slate-50 border-none rounded-xl focus:ring-2 focus:ring-primary/20 text-slate-900 appearance-none">
+<option>Viewer (Read-only)</option>
+<option>Editor (Can edit projects)</option>
+<option>Admin (Can manage users)</option>
+</select>
+</div>
+</div>
+<div class="bg-violet-50 p-4 rounded-2xl flex items-start gap-3">
+<span class="material-symbols-outlined text-violet-600">info</span>
+<p class="text-xs text-violet-700 leading-relaxed">Invited members will receive an email with a link to join your workspace. They must accept before they can access projects.</p>
+</div>
+<div class="flex gap-4 pt-2">
+<button class="flex-1 py-4 text-slate-900 font-bold hover:bg-slate-50 transition-colors rounded-xl">Cancel</button>
+<button class="flex-1 py-4 bg-primary text-white font-bold rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all">Send Invitation</button>
+</div>
+</div>
+</div>
+</div>
+</body></html>

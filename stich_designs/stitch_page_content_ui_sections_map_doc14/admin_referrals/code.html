@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Admin Referrals</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-secondary": "#ffffff",
+              "inverse-on-surface": "#ebf1ff",
+              "surface-container-highest": "#dce2f3",
+              "secondary": "#6a4fa0",
+              "tertiary-fixed": "#ffdcc6",
+              "surface": "#f9f9ff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "surface-bright": "#f9f9ff",
+              "on-error": "#ffffff",
+              "surface-dim": "#d3daea",
+              "primary-container": "#7c3aed",
+              "tertiary-container": "#a15100",
+              "surface-tint": "#732ee4",
+              "error-container": "#ffdad6",
+              "secondary-fixed": "#eaddff",
+              "surface-container-lowest": "#ffffff",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-fixed-variant": "#523787",
+              "background": "#f9f9ff",
+              "on-surface": "#151c27",
+              "primary-fixed": "#eaddff",
+              "on-secondary-container": "#523787",
+              "inverse-primary": "#d2bbff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-tertiary": "#ffffff",
+              "on-error-container": "#93000a",
+              "on-background": "#151c27",
+              "error": "#ba1a1a",
+              "outline": "#7b7487",
+              "tertiary": "#7d3d00",
+              "on-primary-fixed": "#25005a",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "secondary-container": "#c4a7ff",
+              "surface-container-high": "#e2e8f8",
+              "on-surface-variant": "#4a4455",
+              "primary": "#630ed4",
+              "surface-container": "#e7eefe",
+              "on-primary": "#ffffff",
+              "on-secondary-fixed": "#25005a",
+              "surface-variant": "#dce2f3",
+              "on-primary-container": "#ede0ff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["Inter"],
+              "mono": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary-container selection:text-on-primary-container">
+<!-- SideNavBar (Shared Component) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 dark:bg-slate-900 z-50 hidden md:block">
+<div class="flex flex-col gap-1 p-4 h-full">
+<div class="mb-8 px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-xl bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">fluid</span>
+</div>
+<div>
+<h1 class="font-sans font-black text-violet-600 text-lg leading-tight">WebCraft AI</h1>
+<p class="text-[10px] uppercase tracking-widest text-slate-500 font-mono">Admin Console</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">group</span> Users
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">security</span> Roles
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">payments</span> Plans
+                </a>
+<a class="flex items-center gap-3 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg px-4 py-2.5 font-bold shadow-sm font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">autorenew</span> Subscriptions
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Transactions
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">construction</span> Builders
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">cloud_done</span> Providers
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span> Templates
+                </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+                </a>
+</nav>
+<div class="mt-auto p-4">
+<button class="w-full bg-primary text-white font-bold py-3 px-4 rounded-xl shadow-lg hover:bg-primary-container transition-all flex items-center justify-center gap-2 active:scale-95">
+<span class="material-symbols-outlined">add</span>
+<span>New Project</span>
+</button>
+</div>
+</div>
+</aside>
+<!-- Main Content Shell -->
+<main class="md:ml-64 min-h-screen">
+<!-- TopAppBar (Shared Component) -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-6">
+<div class="md:hidden flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-600">menu</span>
+<span class="text-xl font-bold tracking-tighter text-violet-600 dark:text-violet-400">WebCraft AI</span>
+</div>
+<div class="hidden md:flex items-center relative">
+<span class="material-symbols-outlined absolute left-3 text-slate-400">search</span>
+<input class="bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-full py-2 pl-10 pr-4 text-sm w-64 focus:ring-2 focus:ring-primary/20 transition-all font-sans" placeholder="Search records..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors text-slate-500">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 dark:hover:bg-slate-900 transition-colors text-slate-500">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-8 rounded-full overflow-hidden border-2 border-primary/20">
+<img alt="Admin Profile" class="w-full h-full object-cover" data-alt="Close up of professional admin user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA8iMLnKht_bVqRWfKu7MsQ0FOu7jkm-XrTTmEdYEd7kuPWKyIm_8ayqsoKDr8tWn6Mkaqen-WrbflnzK5d3vbYHcpEMLCzidDdlV8MlDGRyz53r0ObfIbjqVZcXljA0fz918pydAS1hh2vA0wX178BH9ETFlKNF63nkhugXQPYe9IrYfCBc_fbv8InlLTfAV6XCrlX6MfMoFyigsPancf23RCbdilVxtaC2Dc8DSAnEAkjeQs1nKTdE0JMhTkNyr9mylQ97rNITKU"/>
+</div>
+</div>
+</div>
+<div class="bg-slate-100/50 dark:bg-slate-800/50 h-[1px]"></div>
+</header>
+<!-- Page Canvas -->
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Header Section with Asymmetry -->
+<div class="mb-10 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+<div>
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-violet-50 text-violet-600 font-mono text-[10px] font-bold uppercase tracking-tighter mb-4">
+<span class="w-1.5 h-1.5 rounded-full bg-violet-500 animate-pulse"></span>
+                        Module 1.6.1 Monitoring
+                    </div>
+<h2 class="text-4xl font-black tracking-tight text-on-surface leading-none mb-2">Program Referrals</h2>
+<p class="text-on-surface-variant font-body">Real-time performance tracking and credit reconciliation.</p>
+</div>
+<div class="flex items-center gap-2">
+<button class="bg-surface-container-highest text-on-surface font-mono text-[11px] uppercase tracking-widest px-6 py-3 rounded-xl hover:bg-surface-container-high transition-colors">
+                        Export CSV
+                    </button>
+<button class="bg-primary text-on-primary font-mono text-[11px] uppercase tracking-widest px-6 py-3 rounded-xl shadow-lg hover:shadow-violet-200 transition-all">
+                        Referral Settings
+                    </button>
+</div>
+</div>
+<!-- Program Monitoring Stats (Bento Style) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+<!-- Stat Card 1 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-6xl">person_add</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1">Total Referrals</p>
+<div class="flex items-baseline gap-3">
+<h3 class="text-5xl font-black text-on-surface tracking-tighter">12,482</h3>
+<span class="text-emerald-500 text-sm font-bold flex items-center">+12%</span>
+</div>
+<div class="mt-6 w-full h-1 bg-slate-100 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[72%]"></div>
+</div>
+</div>
+<!-- Stat Card 2 -->
+<div class="bg-primary-container p-8 rounded-2xl relative overflow-hidden text-on-primary-container">
+<div class="absolute top-0 right-0 p-6 opacity-20">
+<span class="material-symbols-outlined text-6xl text-white">bolt</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest opacity-70 mb-1">Conversion Rate</p>
+<div class="flex items-baseline gap-3">
+<h3 class="text-5xl font-black tracking-tighter">24.8%</h3>
+<span class="bg-white/20 text-[10px] font-bold px-2 py-0.5 rounded-full">Optimal</span>
+</div>
+<div class="mt-6 font-mono text-[10px] uppercase tracking-widest flex justify-between items-center">
+<span>Benchmark: 18%</span>
+<span class="material-symbols-outlined text-sm">trending_up</span>
+</div>
+</div>
+<!-- Stat Card 3 -->
+<div class="bg-surface-container-lowest p-8 rounded-2xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-6 opacity-10 group-hover:scale-110 transition-transform duration-500">
+<span class="material-symbols-outlined text-6xl">token</span>
+</div>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-400 mb-1">Credits Issued</p>
+<div class="flex items-baseline gap-3">
+<h3 class="text-5xl font-black text-on-surface tracking-tighter">$42.1k</h3>
+<span class="text-rose-500 text-sm font-bold flex items-center">-2%</span>
+</div>
+<p class="mt-6 text-on-surface-variant text-xs font-medium">Payout cycle ends in 4 days</p>
+</div>
+</div>
+<!-- Referral Records DataTable Section -->
+<div class="bg-surface-container-low rounded-2xl overflow-hidden shadow-sm">
+<!-- Table Controls -->
+<div class="px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-4 border-b border-outline-variant/10">
+<h4 class="font-headline font-bold text-lg">Referral Records</h4>
+<div class="flex items-center gap-3">
+<div class="flex rounded-lg bg-surface p-1 shadow-inner">
+<button class="px-4 py-1.5 text-xs font-bold rounded-md bg-white shadow-sm text-primary">All</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Pending</button>
+<button class="px-4 py-1.5 text-xs font-medium text-on-surface-variant hover:text-on-surface transition-colors">Verified</button>
+</div>
+<button class="flex items-center gap-2 px-4 py-2 rounded-lg bg-surface text-on-surface-variant text-sm border border-outline-variant/20">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+                            Filters
+                        </button>
+</div>
+</div>
+<!-- Table Content -->
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-high/50">
+<th class="px-8 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">Referrer</th>
+<th class="px-6 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">Referral Code</th>
+<th class="px-6 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">New User</th>
+<th class="px-6 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">Date Issued</th>
+<th class="px-6 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">Status</th>
+<th class="px-6 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500">Credits</th>
+<th class="px-8 py-4 font-mono text-[10px] uppercase tracking-widest text-slate-500 text-right">Action</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors group">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-violet-100 flex items-center justify-center text-primary font-bold text-[10px]">AM</div>
+<div>
+<p class="text-sm font-bold leading-none">Alex Morgan</p>
+<p class="text-[11px] text-on-surface-variant">alex@studio.io</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-primary font-medium tracking-tight">SUMMER-24-AM</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium">Jordan Smith</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-on-surface-variant">May 24, 2024</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs font-bold">$25.00</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors group">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600 font-bold text-[10px]">SH</div>
+<div>
+<p class="text-sm font-bold leading-none">Sarah Hughes</p>
+<p class="text-[11px] text-on-surface-variant">s.hughes@web.com</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-primary font-medium tracking-tight">CRAFT-DEAL-02</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium">Marcus Chen</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-on-surface-variant">May 23, 2024</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-amber-100 text-amber-700 uppercase">Pending</span>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs font-bold text-on-surface-variant">$10.00</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors group">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 font-bold text-[10px]">DK</div>
+<div>
+<p class="text-sm font-bold leading-none">David Kim</p>
+<p class="text-[11px] text-on-surface-variant">kim.d@corp.tech</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-primary font-medium tracking-tight">ELITE-INVITE</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium">Lisa Ray</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-on-surface-variant">May 21, 2024</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-emerald-100 text-emerald-700 uppercase">Verified</span>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs font-bold">$50.00</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-highest/20 transition-colors group">
+<td class="px-8 py-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 font-bold text-[10px]">JB</div>
+<div>
+<p class="text-sm font-bold leading-none">Jessica Bell</p>
+<p class="text-[11px] text-on-surface-variant">jess@creative.co</p>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 font-mono text-xs text-primary font-medium tracking-tight">SUMMER-24-JB</td>
+<td class="px-6 py-4">
+<p class="text-sm font-medium">Tom Hardy</p>
+</td>
+<td class="px-6 py-4">
+<p class="text-xs text-on-surface-variant">May 20, 2024</p>
+</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-rose-100 text-rose-700 uppercase">Rejected</span>
+</td>
+<td class="px-6 py-4">
+<span class="font-mono text-xs font-bold text-rose-300 line-through">$25.00</span>
+</td>
+<td class="px-8 py-4 text-right">
+<button class="p-2 opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="material-symbols-outlined text-on-surface-variant">more_vert</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-8 py-4 bg-surface-container-lowest flex items-center justify-between">
+<p class="text-xs text-on-surface-variant font-mono">Showing 1-4 of 1,280 results</p>
+<div class="flex items-center gap-1">
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant text-xs font-medium">2</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant text-xs font-medium">3</button>
+<span class="text-on-surface-variant text-xs mx-1">...</span>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant text-xs font-medium">128</button>
+<button class="w-8 h-8 rounded-lg flex items-center justify-center hover:bg-surface-container-high transition-colors text-on-surface-variant">
+<span class="material-symbols-outlined text-sm">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Program Analytics Signature Component -->
+<div class="mt-12 p-10 bg-white rounded-2xl relative overflow-hidden flex flex-col md:flex-row items-center gap-10">
+<div class="flex-1 space-y-4">
+<h3 class="text-2xl font-black tracking-tight">AI Conversion Analysis</h3>
+<p class="text-on-surface-variant text-sm leading-relaxed max-w-md">Our predictive engine identifies high-value advocates. Referrals from "Top 10%" users convert <span class="text-primary font-bold">3.2x faster</span> than standard signups.</p>
+<div class="h-1.5 w-full max-w-sm bg-slate-100 rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-container animate-pulse" style="width: 85%"></div>
+</div>
+<div class="flex gap-4 pt-2">
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-mono text-slate-400">Retention</span>
+<span class="text-lg font-bold">+44%</span>
+</div>
+<div class="w-[1px] h-10 bg-slate-100"></div>
+<div class="flex flex-col">
+<span class="text-[10px] uppercase font-mono text-slate-400">LTV Increase</span>
+<span class="text-lg font-bold">+2.8x</span>
+</div>
+</div>
+</div>
+<div class="w-full md:w-72 h-48 bg-slate-50 rounded-xl relative overflow-hidden">
+<!-- Abstract Visualization Data -->
+<div class="absolute inset-0 flex items-end gap-1 px-4 py-4">
+<div class="flex-1 bg-violet-200 h-[30%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-300 h-[45%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-400 h-[35%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-500 h-[65%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-600 h-[55%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-700 h-[85%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-400 h-[40%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-300 h-[25%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-200 h-[60%] rounded-t-sm"></div>
+<div class="flex-1 bg-violet-100 h-[15%] rounded-t-sm"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center backdrop-blur-[2px] bg-white/10">
+<span class="material-symbols-outlined text-4xl text-primary drop-shadow-lg">insights</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom Padding for Mobile -->
+<div class="h-20 md:hidden"></div>
+</main>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-white/90 backdrop-blur-lg z-50 flex items-center justify-around py-3 px-6 shadow-[0_-4px_12px_rgba(0,0,0,0.05)]">
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="text-[10px] font-bold">Home</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">group</span>
+<span class="text-[10px] font-bold">Users</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-violet-600">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">autorenew</span>
+<span class="text-[10px] font-bold">Referrals</span>
+</button>
+<button class="flex flex-col items-center gap-1 text-slate-400">
+<span class="material-symbols-outlined">settings</span>
+<span class="text-[10px] font-bold">Settings</span>
+</button>
+</nav>
+</body></html>

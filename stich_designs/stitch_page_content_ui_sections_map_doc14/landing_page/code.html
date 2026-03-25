@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI — Build Websites with AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              colors: {
+                "surface-container-high": "#e2e8f8",
+                "tertiary": "#7d3d00",
+                "on-surface": "#151c27",
+                "on-tertiary-fixed-variant": "#713700",
+                "secondary-fixed-dim": "#d2bbff",
+                "on-secondary": "#ffffff",
+                "surface-container": "#e7eefe",
+                "on-background": "#151c27",
+                "surface-dim": "#d3daea",
+                "on-secondary-fixed-variant": "#523787",
+                "error": "#ba1a1a",
+                "on-tertiary-container": "#ffe0cd",
+                "on-tertiary": "#ffffff",
+                "on-surface-variant": "#4a4455",
+                "surface-container-highest": "#dce2f3",
+                "error-container": "#ffdad6",
+                "outline": "#7b7487",
+                "primary-fixed-dim": "#d2bbff",
+                "on-primary-fixed-variant": "#5a00c6",
+                "inverse-primary": "#d2bbff",
+                "surface-variant": "#dce2f3",
+                "secondary-fixed": "#eaddff",
+                "surface": "#f9f9ff",
+                "inverse-surface": "#2a313d",
+                "outline-variant": "#ccc3d8",
+                "secondary-container": "#c4a7ff",
+                "secondary": "#6a4fa0",
+                "primary-fixed": "#eaddff",
+                "inverse-on-surface": "#ebf1ff",
+                "tertiary-container": "#a15100",
+                "on-error-container": "#93000a",
+                "background": "#f9f9ff",
+                "on-primary": "#ffffff",
+                "surface-container-low": "#f0f3ff",
+                "on-secondary-fixed": "#25005a",
+                "on-primary-container": "#ede0ff",
+                "primary": "#630ed4",
+                "tertiary-fixed-dim": "#ffb784",
+                "surface-bright": "#f9f9ff",
+                "surface-tint": "#732ee4",
+                "primary-container": "#7c3aed",
+                "on-primary-fixed": "#25005a",
+                "on-secondary-container": "#523787",
+                "on-tertiary-fixed": "#301400",
+                "tertiary-fixed": "#ffdcc6",
+                "surface-container-lowest": "#ffffff",
+                "on-error": "#ffffff"
+              },
+              fontFamily: {
+                "headline": ["Inter"],
+                "body": ["Inter"],
+                "label": ["JetBrains Mono"]
+              },
+              borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+            },
+          },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        .ai-flux-bar {
+            height: 4px;
+            width: 100%;
+            background: linear-gradient(90deg, #630ed4, #d2bbff, #630ed4);
+            background-size: 200% 100%;
+            animation: flux 3s ease-in-out infinite;
+        }
+        @keyframes flux {
+            0% { background-position: 100% 0%; }
+            100% { background-position: -100% 0%; }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface font-body selection:bg-primary-fixed selection:text-primary">
+<!-- Top Navigation -->
+<nav class="sticky top-0 w-full z-50 bg-white/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex justify-between items-center px-6 py-4 max-w-7xl mx-auto">
+<div class="text-xl font-bold tracking-tighter text-slate-900 dark:text-white">WebCraft AI</div>
+<div class="hidden md:flex items-center gap-8 font-sans text-sm font-medium tracking-tight">
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Features</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Pricing</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Showcase</a>
+<a class="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Docs</a>
+</div>
+<div class="flex items-center gap-4">
+<button class="text-slate-600 dark:text-slate-400 font-medium text-sm px-4 py-2 hover:text-primary transition-colors">Sign In</button>
+<button class="bg-primary text-white font-medium text-sm px-5 py-2.5 rounded-xl hover:bg-primary-container transition-all active:scale-95 duration-150">Get Started</button>
+</div>
+</div>
+<div class="ai-flux-bar opacity-30"></div>
+</nav>
+<main>
+<!-- Hero Section -->
+<section class="relative pt-24 pb-32 overflow-hidden px-6">
+<div class="max-w-7xl mx-auto text-center relative z-10">
+<span class="inline-block font-label text-xs uppercase tracking-[0.2em] text-primary mb-6 px-4 py-1.5 bg-primary-fixed/30 rounded-full">The Next Frontier of Design</span>
+<h1 class="text-6xl md:text-8xl font-black tracking-tighter mb-8 leading-[0.9]">
+                    Build websites with <br/>
+<span class="bg-clip-text text-transparent bg-gradient-to-r from-primary via-primary-container to-secondary">AI</span>
+</h1>
+<p class="text-on-surface-variant text-lg md:text-xl max-w-2xl mx-auto mb-12 leading-relaxed">
+                    Transform your wildest ideas into production-ready websites in seconds. WebCraft AI pairs the logic of engineering with the soul of design.
+                </p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6 mb-16">
+<button class="bg-primary text-on-primary px-8 py-4 rounded-xl font-semibold text-lg hover:bg-primary-container transition-all shadow-lg shadow-primary/20">
+                        Start building for free
+                    </button>
+<button class="text-on-surface border border-outline-variant px-8 py-4 rounded-xl font-semibold text-lg hover:bg-surface-container-low transition-all">
+                        See how it works
+                    </button>
+</div>
+<!-- Social Proof -->
+<div class="flex flex-col items-center gap-4">
+<div class="flex -space-x-3">
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface" data-alt="Portrait of a diverse male user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA5p7Jdcwt3gu6O1Vkku7WWWR8XePqdxwJ5v1HuK9TQAF56Lu_kXqiUVjNdbzHtZXgtbd8-eZ9AjZYTyl_Xkr2jF9yP9xTNRQeoAv6DzO6CZ4egsdUGIdqZqTxKxM9avsEIuCmNLqmXuko4xx1QknHAalwuExonI1u5waGtEc6LRF-uOihLMtDc5WOSvbpDyNjk_tqeLA-SwaC_vMLV70swf5P4xo8yjUCizMF0JDUC83QcAXRzpCoLuRid2Erl9W5eMTizfjkw1fs"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface" data-alt="Portrait of a diverse female user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCWlLRFqoYyxtmnZHcO6iHhKQXjQCe1eq5rACovtzYnrGpExHMhf1u5CvTKvb9agJxeP8O7Gq9CyYVfb3tJiUxsn4aGU6bxb4NKkoaNRxs48ZTtGpltfSzwK2AbxaYNOUdh8T_ZSXiXf187YaVEINktqsxfpUR3Ve0qhwyq_5bwrfh2Bk-dy2_cQ3UTgcb_mofmfZJuCPWhbbuJXCUuoB3rm-2oqu7_5P5Ic2fCaNi3ln0oX9yR-RoIvfKvmQeVBfCUKmCjRjIRds4"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface" data-alt="Portrait of a smiling male user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuADPXTvaLXuQZf4MzuUkZnIDAxELsWrRQgiIk5-yqkvZDzYHMZ48sft9whXiE5yKewS7JtYOULNSQQCd5jb63Mf2BkILp2NJZUcFTBBWDEYIx1Fmj3P7Wfq5OeDPZn31bgy30a9FBi_haX7TDnlR90GO-AwK7kmMYXcpxfbyOFCSkGS85_lQYGGJPQZyw9WuFyViBZuhn-0avDzLQwgl-vj6TnQ6s0IwUwk3chPObRc2TQRcpTihE8zIqS_IFrHoj-PXPxC8B4LLjE"/>
+<img alt="User" class="w-10 h-10 rounded-full border-2 border-surface" data-alt="Portrait of a creative female user" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAmDX35GYSGN7DIKx3VidRuVTXHZ2IwC__EZ8-ypboNpFxlhkDBi5vxbdTKACVGjejy6s8kwgvvLVQmvb9RqWTdMj3I9AVLNvc__Cdt6slZaT_zI240sbUz3xTUtoI0FqDEYau7aAPejWEV6_2vtObIl1kDRHic_CJOfPy4CE0dkiliH4FmUvK1Aggrhe4UH-TKQRXdP1bEFUO4pLntOEEBAZkUT9KEIN2kDpFc0AC-nOt1lbC9lRgsI_ZXiLW5zpMR2wdN_qxY828"/>
+</div>
+<p class="font-label text-sm text-on-surface-variant tracking-wide uppercase">Join <span class="text-primary font-bold">10,000+</span> builders worldwide</p>
+</div>
+</div>
+<!-- Background Mesh -->
+<div class="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full opacity-10 pointer-events-none -z-10">
+<div class="absolute top-[-10%] left-[-10%] w-[120%] h-[120%]" style="background: radial-gradient(circle at center, #630ed4 0%, transparent 70%)"></div>
+</div>
+</section>
+<!-- Stats Grid (Bento Style) -->
+<section class="py-20 px-6 bg-surface-container-low">
+<div class="max-w-7xl mx-auto">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] flex flex-col justify-between aspect-square md:aspect-auto">
+<span class="material-symbols-outlined text-primary text-4xl mb-4">public</span>
+<div>
+<div class="text-4xl font-black tracking-tighter mb-1">2.4M</div>
+<div class="font-label text-xs uppercase text-on-surface-variant tracking-widest">Websites built</div>
+</div>
+</div>
+<div class="bg-primary text-on-primary p-10 rounded-[2rem] md:col-span-2 flex flex-col justify-center">
+<div class="text-5xl font-black tracking-tighter mb-2">12+ AI Engines</div>
+<p class="opacity-80 text-lg">Harness the collective intelligence of the world's most advanced LLMs tuned specifically for high-conversion UI/UX.</p>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] flex flex-col justify-between">
+<span class="material-symbols-outlined text-emerald-600 text-4xl mb-4">check_circle</span>
+<div>
+<div class="text-4xl font-black tracking-tighter mb-1">99.9%</div>
+<div class="font-label text-xs uppercase text-on-surface-variant tracking-widest">Uptime</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-[2rem] md:col-span-2 flex items-center justify-between">
+<div>
+<div class="text-4xl font-black tracking-tighter mb-1">&lt; 15s</div>
+<div class="font-label text-xs uppercase text-on-surface-variant tracking-widest">Average Build Time</div>
+</div>
+<div class="w-32 h-32 bg-primary-fixed/20 rounded-full flex items-center justify-center">
+<span class="material-symbols-outlined text-primary text-5xl" data-weight="fill">bolt</span>
+</div>
+</div>
+<div class="bg-secondary text-on-secondary p-10 rounded-[2rem] md:col-span-2 flex flex-col justify-center">
+<div class="text-3xl font-bold mb-2">Zero Latency Publishing</div>
+<p class="opacity-80">Ship to edge networks globally in the blink of an eye. Performance isn't a feature; it's our foundation.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Feature Grid -->
+<section class="py-32 px-6">
+<div class="max-w-7xl mx-auto">
+<div class="mb-20">
+<h2 class="text-4xl md:text-5xl font-black tracking-tighter mb-6">Engineered for Perfection.</h2>
+<p class="text-on-surface-variant max-w-xl text-lg">Every pixel and line of code is scrutinized by our AI to ensure maximum accessibility, performance, and conversion.</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-12">
+<!-- Feature 1 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Lightning Generation</h3>
+<p class="text-on-surface-variant leading-relaxed">Prompt to live URL in under a minute. Our proprietary Flux-Engine renders layouts as you think of them.</p>
+</div>
+<!-- Feature 2 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="visibility">visibility</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Precision Vision</h3>
+<p class="text-on-surface-variant leading-relaxed">Pixel-perfect alignment and color theory application. The AI understands visual balance better than any grid.</p>
+</div>
+<!-- Feature 3 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="public">public</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Global Deployment</h3>
+<p class="text-on-surface-variant leading-relaxed">Auto-optimized for 100+ edge locations. Your site is fast everywhere, for everyone, instantly.</p>
+</div>
+<!-- Feature 4 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="code">code</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Clean Architecture</h3>
+<p class="text-on-surface-variant leading-relaxed">Export semantic HTML5 and modern Tailwind CSS. No bloat, no technical debt, just pure performance.</p>
+</div>
+<!-- Feature 5 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="auto_awesome">auto_awesome</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Adaptive Branding</h3>
+<p class="text-on-surface-variant leading-relaxed">Input your logo, and WebCraft AI generates a complete design system with matching color ramps.</p>
+</div>
+<!-- Feature 6 -->
+<div class="group">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center mb-6 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined" data-icon="security">security</span>
+</div>
+<h3 class="text-xl font-bold mb-3">Fortified Security</h3>
+<p class="text-on-surface-variant leading-relaxed">Enterprise-grade SSL, DDoS protection, and automated backups come standard with every project.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Testimonials -->
+<section class="py-32 px-6 bg-surface-container-highest/30">
+<div class="max-w-7xl mx-auto">
+<div class="text-center mb-20">
+<h2 class="text-4xl font-black tracking-tighter">Loved by Designers &amp; Devs.</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="bg-surface-container-lowest p-10 rounded-[2.5rem] relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xl leading-relaxed mb-8 font-medium">"WebCraft AI didn't just speed up our workflow; it fundamentally changed how we brainstorm. We can now prototype and ship landing pages in the same meeting."</p>
+<div class="flex items-center gap-4">
+<img alt="Sarah" class="w-12 h-12 rounded-full" data-alt="Portrait of a female creative director" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4FTO6sWxDZK9ocJqUWhWCkNoIlVyNrObit_yYzkF0OTX2aoaJ8IXnAVXX-CRtxkQdL6z43UzbxNo--EMxcZmbYKwlLj97jQOpu3dozfTY_UNwpcwntVynqrA7oiVjm19O1IPNzaRkM-1AiUyl51R4eIkLI4aaUZlPLMc_v5P5xB-oGMgoAkdYESwkM11C4QRcvRMbtd9TqfPl6WIVkYCltgUqI5NTPzQdXyRB2adJdX9HRNPAMs_BO2rX4EgbNLnNkL9q9qgR4DY"/>
+<div>
+<div class="font-bold">Sarah Jenkins</div>
+<div class="font-label text-xs uppercase text-on-surface-variant tracking-wider">Product Lead, Horizon</div>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-10 rounded-[2.5rem] relative overflow-hidden">
+<div class="relative z-10">
+<p class="text-xl leading-relaxed mb-8 font-medium">"The code quality is surprisingly clean. Most AI builders spit out spaghetti, but WebCraft gives me components I’d actually write myself."</p>
+<div class="flex items-center gap-4">
+<img alt="Marcus" class="w-12 h-12 rounded-full" data-alt="Portrait of a male senior engineer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_tdVli4hycdx010YUHOlFFvB1yIrJUIdMBn6D1Cq1PhqqgEElgmKmFdFspftMiDHJ_5ey7cVoQqgXm7wSbBmNJEAxfhGwwIIoPYlkqX7nS_dPTT3BxhxPgqrdngLoUH2p4bZhuRM9DoLSJnZn57ywBJ3fQZunc68wYwU0DUj0bQuHamAiK3NJD0AsKra_Kcf6ZArmhb2zDZEFh4D2hsWWVqWPTQDn0uqA6txelczHpLX1Tc2-SBMsyRV-5AD7ZFN6zuDOvpbC4jI"/>
+<div>
+<div class="font-bold">Marcus Thorne</div>
+<div class="font-label text-xs uppercase text-on-surface-variant tracking-wider">Sr. Developer, ScaleUp</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FAQ Accordion -->
+<section class="py-32 px-6">
+<div class="max-w-3xl mx-auto">
+<h2 class="text-4xl font-black tracking-tighter mb-12 text-center">Frequently Asked.</h2>
+<div class="space-y-4">
+<div class="bg-surface-container-low rounded-2xl p-6">
+<div class="flex justify-between items-center cursor-pointer group">
+<h4 class="font-bold text-lg">Can I export the code for my website?</h4>
+<span class="material-symbols-outlined text-primary">add</span>
+</div>
+<div class="mt-4 text-on-surface-variant leading-relaxed">
+                            Yes, absolutely. You can export clean, production-ready Tailwind CSS and HTML code at any time with our Pro and Enterprise plans.
+                        </div>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-6">
+<div class="flex justify-between items-center cursor-pointer">
+<h4 class="font-bold text-lg">Does WebCraft AI support custom domains?</h4>
+<span class="material-symbols-outlined text-primary">add</span>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-2xl p-6">
+<div class="flex justify-between items-center cursor-pointer">
+<h4 class="font-bold text-lg">Is there a free trial available?</h4>
+<span class="material-symbols-outlined text-primary">add</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final CTA -->
+<section class="py-24 px-6">
+<div class="max-w-5xl mx-auto bg-primary text-on-primary rounded-[3rem] p-12 md:p-24 text-center relative overflow-hidden">
+<div class="relative z-10">
+<h2 class="text-4xl md:text-6xl font-black tracking-tighter mb-8">Ready to build?</h2>
+<p class="text-xl opacity-90 mb-12 max-w-xl mx-auto">Join the 10,000+ builders who are already shaping the future of the web with AI.</p>
+<div class="flex flex-col md:flex-row items-center justify-center gap-6">
+<button class="bg-white text-primary px-10 py-5 rounded-2xl font-bold text-xl hover:bg-surface-container-low transition-all">Get Started Now</button>
+<button class="bg-primary-container text-white px-10 py-5 rounded-2xl font-bold text-xl hover:brightness-110 transition-all">Contact Sales</button>
+</div>
+</div>
+<!-- Abstract Deco -->
+<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-secondary-container/20 blur-[100px] rounded-full"></div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800">
+<div class="grid grid-cols-2 md:grid-cols-4 gap-8 px-6 py-12 max-w-7xl mx-auto">
+<div class="col-span-2 md:col-span-1">
+<div class="text-lg font-black text-slate-900 dark:text-white mb-6">WebCraft AI</div>
+<p class="text-slate-500 dark:text-slate-400 font-mono text-xs uppercase tracking-widest leading-loose">
+                    © 2024 WebCraft AI. <br/>Built with precision.
+                </p>
+</div>
+<div>
+<h5 class="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">Product</h5>
+<ul class="space-y-4">
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Features</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Pricing</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">API</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">Company</h5>
+<ul class="space-y-4">
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">About</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Blog</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Careers</a></li>
+</ul>
+</div>
+<div>
+<h5 class="font-mono text-xs uppercase tracking-[0.2em] text-primary mb-6">Legal</h5>
+<ul class="space-y-4">
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Terms</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Privacy</a></li>
+<li><a class="font-mono text-xs uppercase tracking-widest text-slate-500 dark:text-slate-400 hover:text-violet-500 underline-offset-4 hover:underline transition-all duration-300" href="#">Security</a></li>
+</ul>
+</div>
+</div>
+</footer>
+</body></html>

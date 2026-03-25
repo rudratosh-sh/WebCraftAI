@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft Lumina - Admin Builder</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "tertiary-container": "#a15100",
+              "primary-fixed-dim": "#d2bbff",
+              "on-error": "#ffffff",
+              "tertiary-fixed": "#ffdcc6",
+              "outline": "#7b7487",
+              "error-container": "#ffdad6",
+              "on-tertiary": "#ffffff",
+              "secondary-container": "#c4a7ff",
+              "on-secondary-fixed-variant": "#523787",
+              "surface-container-highest": "#dce2f3",
+              "surface": "#f9f9ff",
+              "on-secondary": "#ffffff",
+              "secondary-fixed-dim": "#d2bbff",
+              "surface-container-low": "#f0f3ff",
+              "on-surface-variant": "#4a4455",
+              "secondary-fixed": "#eaddff",
+              "on-primary-container": "#ede0ff",
+              "surface-variant": "#dce2f3",
+              "outline-variant": "#ccc3d8",
+              "inverse-surface": "#2a313d",
+              "inverse-primary": "#d2bbff",
+              "surface-container-lowest": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "secondary": "#6a4fa0",
+              "primary-fixed": "#eaddff",
+              "on-primary": "#ffffff",
+              "on-primary-fixed-variant": "#5a00c6",
+              "on-surface": "#151c27",
+              "inverse-on-surface": "#ebf1ff",
+              "primary": "#630ed4",
+              "surface-tint": "#732ee4",
+              "on-tertiary-container": "#ffe0cd",
+              "on-primary-fixed": "#25005a",
+              "on-secondary-fixed": "#25005a",
+              "background": "#f9f9ff",
+              "tertiary-fixed-dim": "#ffb784",
+              "surface-container-high": "#e2e8f8",
+              "on-background": "#151c27",
+              "surface-container": "#e7eefe",
+              "primary-container": "#7c3aed",
+              "on-error-container": "#93000a",
+              "on-tertiary-fixed": "#301400",
+              "on-secondary-container": "#523787",
+              "tertiary": "#7d3d00",
+              "surface-dim": "#d3daea",
+              "error": "#ba1a1a",
+              "on-tertiary-fixed-variant": "#713700"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      .glass-morphism {
+        background: rgba(255, 255, 255, 0.8);
+        backdrop-filter: blur(20px);
+        -webkit-backdrop-filter: blur(20px);
+      }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed-dim selection:text-on-primary-fixed">
+<!-- TopAppBar Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex items-center justify-between px-6 h-16 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl border-b border-slate-100 shadow-sm">
+<div class="flex items-center gap-8">
+<span class="text-xl font-bold tracking-tight text-slate-900 dark:text-white">WebCraft Lumina</span>
+<nav class="hidden md:flex items-center gap-6 font-sans antialiased text-sm font-medium">
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-violet-600 border-b-2 border-violet-600 pb-2" href="#">Templates</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-200" href="#">Analytics</a>
+<a class="text-slate-500 hover:text-slate-900 transition-colors duration-200" href="#">Settings</a>
+</nav>
+</div>
+<div class="flex items-center gap-3">
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">help</span>
+</button>
+<button class="p-2 rounded-full hover:bg-slate-50 transition-colors duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">notifications</span>
+</button>
+<div class="h-8 w-[1px] bg-outline-variant mx-1"></div>
+<button class="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-900 transition-colors">Preview</button>
+<button class="px-6 py-2 bg-primary text-on-primary rounded-xl font-semibold shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-95">Publish</button>
+</div>
+</header>
+<!-- SideNavBar Shell -->
+<aside class="fixed left-0 top-16 bottom-0 w-64 z-40 flex flex-col py-4 bg-slate-50 border-r border-slate-100">
+<div class="px-6 mb-8">
+<div class="flex items-center gap-3 mb-1">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-on-primary">
+<span class="material-symbols-outlined text-sm">auto_awesome_motion</span>
+</div>
+<div>
+<h3 class="font-bold text-sm tracking-tight">Landing Page</h3>
+<p class="font-label text-[10px] uppercase tracking-wider text-slate-400">v1.2.0 - Editing</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 px-3 space-y-1">
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-violet-600 font-bold border-r-2 border-violet-600 bg-violet-50 transition-transform duration-300 translate-x-1" href="#">
+<span class="material-symbols-outlined">layers</span>
+<span class="font-label text-xs uppercase tracking-wider">Sections</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">extension</span>
+<span class="font-label text-xs uppercase tracking-wider">Components</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">account_tree</span>
+<span class="font-label text-xs uppercase tracking-wider">Layers</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">image</span>
+<span class="font-label text-xs uppercase tracking-wider">Assets</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-3 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-violet-50 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span class="font-label text-xs uppercase tracking-wider">History</span>
+</a>
+</nav>
+<div class="px-3 mt-auto space-y-1 pt-4 border-t border-slate-200/50">
+<button class="w-full flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-700 transition-colors">
+<span class="material-symbols-outlined">contact_support</span>
+<span class="font-label text-xs uppercase tracking-wider">Support</span>
+</button>
+<button class="w-full flex items-center gap-3 px-4 py-2 text-slate-400 hover:text-slate-700 transition-colors">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label text-xs uppercase tracking-wider">Account</span>
+</button>
+</div>
+</aside>
+<!-- Main Content Canvas -->
+<main class="ml-64 pt-16 min-h-screen bg-surface p-8">
+<!-- Canvas Header -->
+<div class="max-w-5xl mx-auto flex justify-between items-end mb-12">
+<div class="space-y-2">
+<span class="font-label text-xs text-primary font-bold uppercase tracking-[0.2em]">Editor Canvas</span>
+<h1 class="text-4xl font-extrabold text-on-surface tracking-tight">Main Section Layout</h1>
+</div>
+<div class="flex gap-4">
+<button class="px-5 py-2.5 font-label text-xs uppercase tracking-widest text-on-surface-variant hover:bg-surface-container-high rounded-xl transition-all">Discard Changes</button>
+<button class="px-5 py-2.5 bg-on-surface text-surface-container-lowest rounded-xl font-bold transition-all shadow-lg hover:shadow-on-surface/10 active:scale-95">Save Section</button>
+</div>
+</div>
+<!-- Bento Grid Editor Mockup -->
+<div class="max-w-5xl mx-auto grid grid-cols-12 gap-6 pb-24">
+<!-- Large Image Placeholder -->
+<div class="col-span-8 h-96 bg-surface-container-highest rounded-2xl overflow-hidden group relative">
+<img alt="Tech Workspace" class="w-full h-full object-cover opacity-80 group-hover:scale-105 transition-transform duration-700" data-alt="A modern tech workspace with a laptop and clean desk" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDTLJY2Ts3vDqasEDyvjBUoqi_qOho29r5oYbkTE415t7Bq_WmKEoGHxx72PUqVxLNKE0_3UI5gNZ4dDgiNv-DiddeqQMlLIWI7Vt0ewsaIMjpTVSKLU4ycrWajEtpjI7uS1PiB5vBiBXjLyrVTm3qgSOaXxfK2U9dChcg3vAGfxoJ_NRVdrjKt8zHILufPu4dZwmvHxjVXroddxGNmWCYpDtX8-T_E7gkA7C8eI88ebxrLkZ897ypTWlQEtOzasPxhpVGXMipVWwU"/>
+<div class="absolute inset-0 bg-gradient-to-t from-on-surface/40 to-transparent"></div>
+<div class="absolute bottom-6 left-6 text-white">
+<span class="font-label text-[10px] uppercase tracking-widest bg-white/20 backdrop-blur-md px-2 py-1 rounded">Hero Component</span>
+<h2 class="text-2xl font-bold mt-2">Visual Header Section</h2>
+</div>
+</div>
+<!-- Side Controls -->
+<div class="col-span-4 flex flex-col gap-6">
+<div class="flex-1 bg-surface-container-low rounded-2xl p-6 border-b-8 border-primary/10">
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-primary text-lg">palette</span>
+<h4 class="font-bold text-sm tracking-tight">Style Variables</h4>
+</div>
+<div class="space-y-4">
+<div class="h-2 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary w-2/3"></div>
+</div>
+<div class="flex justify-between font-label text-[10px] text-slate-500">
+<span>Saturation</span>
+<span>68%</span>
+</div>
+</div>
+</div>
+<div class="flex-1 bg-primary-container text-on-primary-container rounded-2xl p-6 flex flex-col justify-between">
+<span class="material-symbols-outlined text-4xl" data-weight="fill">auto_fix_high</span>
+<div>
+<p class="font-bold text-lg leading-tight">AI Layout Optimization Active</p>
+<p class="text-xs opacity-80 mt-1">Refining grid alignment...</p>
+</div>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="col-span-4 h-64 bg-surface-container-lowest rounded-2xl p-6 flex flex-col justify-center border-l-4 border-violet-200">
+<span class="font-label text-[10px] text-primary uppercase mb-2">Typography</span>
+<h3 class="text-3xl font-bold tracking-tighter">Inter Semi-Bold 32px</h3>
+</div>
+<div class="col-span-8 h-64 bg-surface-container-highest rounded-2xl overflow-hidden">
+<div class="p-8 h-full flex flex-col justify-between">
+<div class="flex gap-4">
+<div class="w-12 h-12 bg-white rounded-xl shadow-sm"></div>
+<div class="w-12 h-12 bg-white/50 rounded-xl shadow-sm"></div>
+<div class="w-12 h-12 bg-white/20 rounded-xl shadow-sm"></div>
+</div>
+<p class="text-on-surface-variant max-w-md italic text-lg leading-relaxed">"The Living Blueprint blends mathematical rigor with organic warmth."</p>
+</div>
+</div>
+</div>
+</main>
+<!-- CONFIRMATION MODAL OVERLAY (DISCARD CHANGES) -->
+<!-- This overlay shows how the system handles critical user decisions -->
+<div class="fixed inset-0 z-[100] flex items-center justify-center p-6">
+<!-- Backdrop -->
+<div class="absolute inset-0 bg-on-surface/40 backdrop-blur-sm"></div>
+<!-- Modal Container -->
+<div class="relative glass-morphism w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col animate-in fade-in zoom-in duration-300">
+<!-- Modal Header / Visual -->
+<div class="bg-error-container/20 p-8 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-error-container flex items-center justify-center text-on-error-container mb-4">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<h2 class="text-2xl font-extrabold text-on-surface tracking-tight">Discard changes?</h2>
+<p class="mt-2 text-on-surface-variant text-sm leading-relaxed px-4">
+                    You have unsaved modifications to the <span class="font-label text-xs font-bold text-primary">Landing Page</span> sections. This action cannot be undone.
+                </p>
+</div>
+<!-- Modal Actions -->
+<div class="p-6 bg-surface-container-lowest flex gap-3">
+<button class="flex-1 py-3 text-sm font-bold text-on-surface-variant hover:bg-surface-container-low rounded-xl transition-colors">
+                    Keep Editing
+                </button>
+<button class="flex-1 py-3 text-sm font-bold bg-error text-on-error rounded-xl shadow-lg shadow-error/20 hover:bg-on-error-container transition-all active:scale-95">
+                    Discard All
+                </button>
+</div>
+</div>
+</div>
+<!-- SAVE CONFIRMATION MODAL (HIDDEN BY DEFAULT IN REAL APP, RENDERED HERE FOR DESIGN REVIEW) -->
+<div class="fixed inset-0 z-[101] flex items-center justify-center p-6 pointer-events-none opacity-0 translate-y-12">
+<div class="relative glass-morphism w-full max-w-md rounded-2xl shadow-2xl overflow-hidden flex flex-col">
+<div class="bg-primary/5 p-8 flex flex-col items-center text-center">
+<div class="w-16 h-16 rounded-full bg-primary-container flex items-center justify-center text-on-primary-container mb-4">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">cloud_done</span>
+</div>
+<h2 class="text-2xl font-extrabold text-on-surface tracking-tight">Save progress?</h2>
+<p class="mt-2 text-on-surface-variant text-sm leading-relaxed px-4">
+                    This will update the project to <span class="font-label text-xs font-bold text-primary">v1.2.1</span> and trigger an auto-snapshot for the version history.
+                </p>
+</div>
+<div class="p-6 bg-surface-container-lowest flex gap-3">
+<button class="flex-1 py-3 text-sm font-bold text-on-surface-variant hover:bg-surface-container-low rounded-xl transition-colors">
+                    Cancel
+                </button>
+<button class="flex-1 py-3 text-sm font-bold bg-primary text-on-primary rounded-xl shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-95">
+                    Confirm &amp; Save
+                </button>
+</div>
+</div>
+</div>
+<!-- Signature AI Flux-Bar (Bottom Indicator) -->
+<div class="fixed bottom-0 left-64 right-0 h-1 z-50 overflow-hidden bg-surface-container-low">
+<div class="h-full w-full bg-gradient-to-r from-primary via-primary-fixed-dim to-primary animate-pulse" style="background-size: 200% 100%;"></div>
+</div>
+</body></html>

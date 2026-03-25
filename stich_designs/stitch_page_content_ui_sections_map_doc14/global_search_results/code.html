@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Search Results - WebCraft AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary-container": "#523787",
+                        "on-tertiary": "#ffffff",
+                        "surface-container-low": "#f0f3ff",
+                        "outline-variant": "#ccc3d8",
+                        "on-error-container": "#93000a",
+                        "inverse-primary": "#d2bbff",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-surface-variant": "#4a4455",
+                        "on-secondary-fixed-variant": "#523787",
+                        "on-background": "#151c27",
+                        "inverse-surface": "#2a313d",
+                        "surface-dim": "#d3daea",
+                        "on-primary-container": "#ede0ff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "secondary-container": "#c4a7ff",
+                        "on-error": "#ffffff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface-bright": "#f9f9ff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "background": "#f9f9ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "primary-container": "#7c3aed",
+                        "error": "#ba1a1a",
+                        "error-container": "#ffdad6",
+                        "outline": "#7b7487",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface": "#f9f9ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-secondary": "#ffffff",
+                        "surface-tint": "#732ee4",
+                        "primary": "#630ed4",
+                        "on-surface": "#151c27",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container-high": "#e2e8f8",
+                        "on-secondary-fixed": "#25005a",
+                        "tertiary-container": "#a15100",
+                        "surface-variant": "#dce2f3",
+                        "surface-container-highest": "#dce2f3",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "primary-fixed": "#eaddff",
+                        "on-primary": "#ffffff",
+                        "secondary-fixed": "#eaddff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "tertiary": "#7d3d00",
+                        "on-tertiary-fixed": "#301400",
+                        "secondary": "#6a4fa0"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f9f9ff;
+            color: #151c27;
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-24">
+<!-- TopAppBar -->
+<header class="fixed top-0 w-full z-40 bg-slate-50/80 dark:bg-slate-950/80 backdrop-blur-xl shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-6 h-16 w-full">
+<div class="flex items-center gap-4">
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors duration-200 active:scale-95" data-icon="menu">menu</button>
+<span class="text-lg font-bold tracking-tighter text-slate-900 dark:text-slate-50">WebCraft AI</span>
+</div>
+<div class="flex items-center gap-2">
+<nav class="hidden md:flex items-center gap-6 mr-6">
+<a class="text-violet-600 dark:text-violet-400 font-semibold font-sans text-sm tracking-tight" href="#">Search</a>
+<a class="text-slate-500 dark:text-slate-400 font-sans text-sm tracking-tight hover:text-violet-600" href="#">Projects</a>
+<a class="text-slate-500 dark:text-slate-400 font-sans text-sm tracking-tight hover:text-violet-600" href="#">Files</a>
+</nav>
+<button class="material-symbols-outlined text-slate-500 hover:bg-slate-100 p-2 rounded-full transition-colors duration-200 active:scale-95" data-icon="search">search</button>
+</div>
+</div>
+<div class="bg-slate-200/50 dark:bg-slate-800/50 h-[1px] w-full"></div>
+</header>
+<main class="pt-24 px-6 max-w-7xl mx-auto">
+<!-- Search Input Section -->
+<section class="mb-16">
+<div class="relative max-w-3xl mx-auto group">
+<div class="absolute inset-y-0 left-6 flex items-center pointer-events-none">
+<span class="material-symbols-outlined text-primary text-2xl" data-icon="search">search</span>
+</div>
+<input class="w-full bg-surface-container-low border-none rounded-3xl py-6 pl-16 pr-16 text-xl font-medium focus:ring-4 focus:ring-primary/10 transition-all duration-300 placeholder:text-outline shadow-sm" placeholder="Search projects, files, or documentation..." type="text" value="E-commerce Redesign"/>
+<button class="absolute inset-y-0 right-6 flex items-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-outline hover:text-error transition-colors" data-icon="close">close</span>
+</button>
+</div>
+<div class="mt-4 flex justify-center gap-3">
+<span class="text-xs font-label text-outline uppercase tracking-widest">Quick Filters:</span>
+<button class="text-xs font-label text-primary hover:underline transition-all">Projects (4)</button>
+<button class="text-xs font-label text-slate-400 hover:text-primary transition-all">Files (12)</button>
+<button class="text-xs font-label text-slate-400 hover:text-primary transition-all">Docs (2)</button>
+</div>
+</section>
+<!-- Search Results Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+<!-- Left Column: Projects & Files -->
+<div class="lg:col-span-8 space-y-12">
+<!-- Projects Section (Bento Grid) -->
+<div>
+<div class="flex items-end justify-between mb-6 px-2">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Projects</h2>
+<span class="text-xs font-label text-primary bg-primary/10 px-3 py-1 rounded-full">4 matches</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Project Card 1 -->
+<div class="group relative bg-surface-container-highest rounded-3xl p-6 hover:shadow-lg transition-all duration-300 cursor-pointer overflow-hidden">
+<div class="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full -mr-16 -mt-16 group-hover:scale-150 transition-transform duration-500"></div>
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" data-icon="web">web</span>
+</div>
+<span class="text-[10px] font-label text-outline uppercase tracking-tighter">Active</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors">E-commerce Redesign</h3>
+<p class="text-sm text-on-surface-variant mt-1 mb-6">Last edited 2 hours ago by Alex</p>
+<div class="flex -space-x-2">
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-surface-container-highest" data-alt="Small circular user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAtl9tDPMAr4R4GkcG11SuWHlke3e5wLmScs_PCB8ku8-uiZ06dwcXXXG2F1EuJORCNWnRUOb0GDT_M_w4-JNPhBlT_XCFHY6WpjQ64lf682yzL5f0k1V7HVr-y4GCBo4Fpx1dvezysAA_eXt6DFIwRBPOwreQ9JNwTLA7ehtobgNGYRSKlB7E6JYapzSWRdgnAMHDtDu7dn9n3Vu35MKawODGH727TLQIvBj88x3Qbv4IfA6uTdIBeOcb5-eFbGks6fgMRLIeslB0"/>
+<img alt="User" class="w-8 h-8 rounded-full border-2 border-surface-container-highest" data-alt="Small circular user profile avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC8E89FxmZU_eIRVucTE_MU6ukNGkeLgin5IT7_9uGAuLuvnLZe2JcAUq0xT0jj4vrCSF4bnDnb6Y8haxqqt8c3TFaKJrv-n6QAcyrlKsg74sZE37L23Bsw2jQvm3U97Hqc2AMopkE_mzWTC8ZNvHOBwuPapbd6rFK0y6LrpdnaiAMaA46ON1aE-QF44oJEw8c9MJ3YkUYQIUfhG3BJpfjVW7KFU9wNSByuD4SlGMDSY6GxkkFAfvz4U1_XDHHhjBm0rBIWCOqHuvU"/>
+<div class="w-8 h-8 rounded-full border-2 border-surface-container-highest bg-surface-container flex items-center justify-center text-[10px] font-bold">+3</div>
+</div>
+</div>
+<!-- Project Card 2 -->
+<div class="group bg-surface-container-highest rounded-3xl p-6 hover:shadow-lg transition-all duration-300 cursor-pointer">
+<div class="flex justify-between items-start mb-4">
+<div class="w-12 h-12 rounded-2xl bg-surface-container flex items-center justify-center text-primary">
+<span class="material-symbols-outlined" data-icon="shopping_bag">shopping_bag</span>
+</div>
+<span class="text-[10px] font-label text-outline uppercase tracking-tighter">Draft</span>
+</div>
+<h3 class="text-lg font-bold text-on-surface group-hover:text-primary transition-colors">Checkout Flow v2</h3>
+<p class="text-sm text-on-surface-variant mt-1 mb-6">Last edited Oct 24, 2023</p>
+<div class="flex items-center gap-2">
+<span class="px-2 py-1 rounded bg-secondary-container text-on-secondary-container text-[10px] font-label">MOBILE</span>
+<span class="px-2 py-1 rounded bg-surface-container text-outline text-[10px] font-label">UI/UX</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Files Section (List) -->
+<div>
+<div class="flex items-end justify-between mb-6 px-2">
+<h2 class="text-2xl font-bold tracking-tight text-on-surface">Files</h2>
+<button class="text-sm font-medium text-primary hover:underline">View all</button>
+</div>
+<div class="space-y-1">
+<!-- File Item -->
+<div class="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-amber-100 flex items-center justify-center text-amber-700">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">ecommerce_hero_final.png</h4>
+<p class="text-xs text-outline font-label uppercase tracking-tighter">Updated 12m ago</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<span class="text-xs font-label text-outline">4.2 MB</span>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- File Item -->
+<div class="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-blue-100 flex items-center justify-center text-blue-700">
+<span class="material-symbols-outlined" data-icon="description">description</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">redesign_requirements.pdf</h4>
+<p class="text-xs text-outline font-label uppercase tracking-tighter">Updated yesterday</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<span class="text-xs font-label text-outline">1.8 MB</span>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+<!-- File Item -->
+<div class="group flex items-center justify-between p-4 rounded-2xl hover:bg-surface-container-low transition-colors cursor-pointer">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700">
+<span class="material-symbols-outlined" data-icon="table_chart">table_chart</span>
+</div>
+<div>
+<h4 class="text-sm font-semibold text-on-surface">conversion_metrics_q4.csv</h4>
+<p class="text-xs text-outline font-label uppercase tracking-tighter">Updated 3 days ago</p>
+</div>
+</div>
+<div class="flex items-center gap-8">
+<span class="text-xs font-label text-outline">842 KB</span>
+<button class="material-symbols-outlined text-outline opacity-0 group-hover:opacity-100 transition-opacity" data-icon="more_vert">more_vert</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Right Column: Documentation -->
+<div class="lg:col-span-4">
+<div class="sticky top-24">
+<div class="flex items-end justify-between mb-6 px-2">
+<h2 class="text-xl font-bold tracking-tight text-on-surface">Documentation</h2>
+</div>
+<div class="bg-surface-container-lowest rounded-3xl p-2 shadow-sm border border-outline-variant/10">
+<div class="space-y-1">
+<!-- Doc Link -->
+<a class="block p-4 rounded-2xl hover:bg-surface-container-low group transition-all" href="#">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="article">article</span>
+<h4 class="text-sm font-bold text-on-surface">E-commerce UI Guide</h4>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">Comprehensive breakdown of all components used in the shop redesign...</p>
+<div class="mt-3 flex items-center gap-2 text-[10px] font-label text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                    READ ARTICLE <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</a>
+<div class="h-[1px] bg-outline-variant/20 mx-4"></div>
+<!-- Doc Link -->
+<a class="block p-4 rounded-2xl hover:bg-surface-container-low group transition-all" href="#">
+<div class="flex items-center gap-3 mb-2">
+<span class="material-symbols-outlined text-primary group-hover:scale-110 transition-transform" data-icon="book">book</span>
+<h4 class="text-sm font-bold text-on-surface">Asset Export Best Practices</h4>
+</div>
+<p class="text-xs text-on-surface-variant leading-relaxed">How to properly name and export assets for the dev handoff process.</p>
+<div class="mt-3 flex items-center gap-2 text-[10px] font-label text-primary opacity-0 group-hover:opacity-100 transition-opacity">
+                                    READ ARTICLE <span class="material-symbols-outlined text-xs" data-icon="arrow_forward">arrow_forward</span>
+</div>
+</a>
+</div>
+<div class="mt-4 p-4">
+<button class="w-full py-3 rounded-xl bg-primary/5 text-primary text-xs font-bold hover:bg-primary hover:text-white transition-all duration-300">
+                                Search Documentation Portal
+                            </button>
+</div>
+</div>
+<!-- AI Suggestion Box -->
+<div class="mt-8 relative overflow-hidden bg-gradient-to-br from-primary to-primary-container rounded-3xl p-6 text-white shadow-xl shadow-primary/20">
+<div class="absolute -top-4 -right-4 w-24 h-24 bg-white/10 rounded-full blur-2xl"></div>
+<div class="flex items-center gap-2 mb-3">
+<span class="material-symbols-outlined" data-icon="bolt">bolt</span>
+<span class="text-[10px] font-label tracking-widest uppercase">AI Insight</span>
+</div>
+<p class="text-sm font-medium leading-relaxed mb-4">You frequently access "ecommerce_hero_final.png" when working on this project. Should I pin it to your dashboard?</p>
+<button class="bg-white text-primary px-4 py-2 rounded-lg text-xs font-bold hover:bg-on-primary-container transition-colors">Yes, Pin it</button>
+</div>
+</div>
+</div>
+</div>
+<!-- No Results State (Hidden by default, shown for empty/invalid queries) -->
+<section class="hidden py-32 flex flex-col items-center text-center">
+<div class="w-24 h-24 rounded-full bg-surface-container flex items-center justify-center mb-6">
+<span class="material-symbols-outlined text-outline text-4xl" data-icon="search_off">search_off</span>
+</div>
+<h2 class="text-2xl font-bold text-on-surface mb-2">No results found</h2>
+<p class="text-on-surface-variant max-w-sm mx-auto">We couldn't find anything matching your search. Try adjusting your keywords or filters.</p>
+<button class="mt-8 text-primary font-bold flex items-center gap-2 hover:gap-3 transition-all">
+                Clear all filters <span class="material-symbols-outlined" data-icon="refresh">refresh</span>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="md:hidden fixed bottom-0 w-full z-50 rounded-t-[2rem] bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-[0_-4px_20px_rgba(0,0,0,0.05)] border-t border-slate-100 dark:border-slate-800">
+<div class="flex justify-around items-center h-20 px-4 pb-safe">
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="grid_view">grid_view</span>
+<span class="text-[10px] font-label tracking-widest uppercase mt-1">Home</span>
+</button>
+<button class="flex flex-col items-center justify-center text-violet-600 dark:text-violet-400 scale-110 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="search" style="font-variation-settings: 'FILL' 1;">search</span>
+<span class="text-[10px] font-label tracking-widest uppercase mt-1">Search</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="inventory_2">inventory_2</span>
+<span class="text-[10px] font-label tracking-widest uppercase mt-1">Assets</span>
+</button>
+<button class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 active:scale-90 transition-all duration-200">
+<span class="material-symbols-outlined" data-icon="group">group</span>
+<span class="text-[10px] font-label tracking-widest uppercase mt-1">Teams</span>
+</button>
+</div>
+</nav>
+</body></html>

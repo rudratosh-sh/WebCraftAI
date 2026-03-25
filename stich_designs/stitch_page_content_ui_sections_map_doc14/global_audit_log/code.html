@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Audit Log | WebCraft AI Admin</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              "on-primary-fixed-variant": "#5a00c6",
+              "primary": "#630ed4",
+              "on-tertiary-fixed-variant": "#713700",
+              "on-background": "#151c27",
+              "outline": "#7b7487",
+              "tertiary-fixed-dim": "#ffb784",
+              "tertiary-container": "#a15100",
+              "on-surface": "#151c27",
+              "tertiary": "#7d3d00",
+              "surface-container": "#e7eefe",
+              "on-tertiary": "#ffffff",
+              "primary-fixed": "#eaddff",
+              "on-secondary-fixed": "#25005a",
+              "on-surface-variant": "#4a4455",
+              "surface": "#f9f9ff",
+              "secondary-fixed-dim": "#d2bbff",
+              "secondary-fixed": "#eaddff",
+              "on-error": "#ffffff",
+              "error": "#ba1a1a",
+              "outline-variant": "#ccc3d8",
+              "surface-container-highest": "#dce2f3",
+              "on-secondary-fixed-variant": "#523787",
+              "on-error-container": "#93000a",
+              "secondary": "#6a4fa0",
+              "primary-container": "#7c3aed",
+              "on-tertiary-fixed": "#301400",
+              "primary-fixed-dim": "#d2bbff",
+              "on-tertiary-container": "#ffe0cd",
+              "on-secondary-container": "#523787",
+              "surface-container-lowest": "#ffffff",
+              "on-primary": "#ffffff",
+              "background": "#f9f9ff",
+              "secondary-container": "#c4a7ff",
+              "on-primary-container": "#ede0ff",
+              "surface-container-low": "#f0f3ff",
+              "inverse-surface": "#2a313d",
+              "on-primary-fixed": "#25005a",
+              "surface-tint": "#732ee4",
+              "surface-variant": "#dce2f3",
+              "surface-dim": "#d3daea",
+              "inverse-on-surface": "#ebf1ff",
+              "on-secondary": "#ffffff",
+              "surface-bright": "#f9f9ff",
+              "surface-container-high": "#e2e8f8",
+              "tertiary-fixed": "#ffdcc6",
+              "error-container": "#ffdad6",
+              "inverse-primary": "#d2bbff"
+            },
+            fontFamily: {
+              "headline": ["Inter"],
+              "body": ["Inter"],
+              "label": ["JetBrains Mono"]
+            },
+            borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .font-mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface selection:bg-primary/20 selection:text-primary overflow-hidden">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 border-b border-slate-200/50 dark:border-slate-800/50 bg-white/80 dark:bg-slate-900/80 backdrop-blur-xl shadow-sm dark:shadow-none flex items-center justify-between px-6 h-16 w-full max-w-full">
+<div class="flex items-center gap-8">
+<span class="text-xl font-black tracking-tighter text-slate-900 dark:text-white">WebCraft AI</span>
+<div class="hidden md:flex items-center space-x-6 font-sans text-sm font-medium tracking-tight">
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Dashboard</a>
+<a class="text-violet-600 dark:text-violet-400 border-b-2 border-violet-600 pb-1" href="#">Audit Log</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Token Monitor</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 transition-colors duration-200" href="#">Support</a>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200 rounded-lg scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-slate-500">notifications</span>
+</button>
+<button class="p-2 hover:bg-slate-50 dark:hover:bg-slate-800/50 transition-colors duration-200 rounded-lg scale-95 active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-slate-500">settings</span>
+</button>
+<img alt="Administrator Profile" class="h-8 w-8 rounded-full ring-2 ring-primary/20" data-alt="Administrator user profile picture" src="https://lh3.googleusercontent.com/aida-public/AB6AXuATBltcY3k6MEtT9T2mh8HG5lxvY1THuGD55ZusSfb6mvBfF7wUvbxO3pDPU5O0G_baRTYzhs-TwqDodhc6miKTGvsfag9T0EzXbICZMLyIr8kHSzRj7QQTbhPaGB3MIGRuCH4FmAvbO_lQD2cqnXrFvODtl4-22Vv68jqq0xWaAZ2B0oErC6n8U4Uzkx2ELEnig0Gmaav043I5Wh6jcBbcSkE0Re1svG1Cxns8Z-d449b-Q6NigqbwoZXLTNnsRIWSRTYonTmahvY"/>
+</div>
+</nav>
+<!-- SideNavBar -->
+<aside class="fixed left-0 h-full w-64 z-40 border-r border-slate-200/50 dark:border-slate-800/50 bg-slate-50 dark:bg-slate-950 pt-20 hidden md:block">
+<div class="flex flex-col h-full p-4 space-y-2">
+<div class="px-4 py-2 mb-4">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-primary flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">auto_fix_high</span>
+</div>
+<div>
+<p class="text-lg font-bold text-slate-900 dark:text-white leading-tight">WebCraft Admin</p>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">System Control</p>
+</div>
+</div>
+</div>
+<nav class="space-y-1">
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">dashboard</span>
+<span>Overview</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 rounded-lg font-bold font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">list_alt</span>
+<span>Activity Logs</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">monetization_on</span>
+<span>Token Metrics</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+<span>User Access</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2.5 text-slate-500 hover:bg-slate-100 transition-transform duration-300 hover:translate-x-1 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">build</span>
+<span>Maintenance</span>
+</a>
+</nav>
+<div class="pt-8 px-4">
+<button class="w-full py-3 bg-primary text-white rounded-lg font-bold text-sm shadow-lg shadow-primary/20 hover:bg-primary-container transition-all scale-95 active:scale-90">
+                    Generate Report
+                </button>
+</div>
+<div class="mt-auto border-t border-slate-200/50 pt-4 pb-12">
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">menu_book</span>
+<span>Documentation</span>
+</a>
+<a class="flex items-center gap-3 px-4 py-2 text-slate-500 hover:bg-slate-100 font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined text-xl">logout</span>
+<span>Log Out</span>
+</a>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="md:ml-64 pt-16 h-screen overflow-y-auto">
+<div class="p-8 max-w-[1400px] mx-auto space-y-8">
+<!-- Page Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+<div>
+<span class="font-mono text-xs font-medium text-primary uppercase tracking-[0.2em] mb-2 block">System Integrity</span>
+<h1 class="text-4xl font-black text-on-surface tracking-tighter">Audit Log</h1>
+<p class="text-on-surface-variant mt-1 text-sm">Real-time surveillance of administrative operations and system modifications.</p>
+</div>
+<div class="flex items-center gap-3">
+<button class="px-4 py-2 bg-surface-container-highest text-on-surface-variant rounded-lg font-bold text-xs flex items-center gap-2 hover:bg-outline-variant transition-colors">
+<span class="material-symbols-outlined text-sm">download</span>
+                        Export CSV
+                    </button>
+<button class="px-4 py-2 bg-primary text-white rounded-lg font-bold text-xs flex items-center gap-2 shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined text-sm">refresh</span>
+                        Refresh Logs
+                    </button>
+</div>
+</header>
+<!-- Advanced Filters -->
+<section class="bg-surface-container-low p-6 rounded-2xl">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-4 items-end">
+<div class="space-y-1.5">
+<label class="font-mono text-[10px] uppercase text-outline tracking-wider font-bold">Search Entity</label>
+<div class="relative">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-2 pl-10 pr-4 text-sm focus:ring-2 focus:ring-primary/20 placeholder:text-slate-400" placeholder="ID or Target Name..." type="text"/>
+</div>
+</div>
+<div class="space-y-1.5">
+<label class="font-mono text-[10px] uppercase text-outline tracking-wider font-bold">Admin User</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg py-2 px-4 text-sm focus:ring-2 focus:ring-primary/20">
+<option>All Administrators</option>
+<option>Alex Rivera</option>
+<option>Jordan Smith</option>
+<option>Security Bot</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="font-mono text-[10px] uppercase text-outline tracking-wider font-bold">Action Category</label>
+<select class="w-full bg-surface-container-lowest border-none rounded-lg py-2 px-4 text-sm focus:ring-2 focus:ring-primary/20">
+<option>All Actions</option>
+<option>System Update</option>
+<option>User Moderation</option>
+<option>Financial Adjustment</option>
+<option>Access Management</option>
+</select>
+</div>
+<div class="space-y-1.5">
+<label class="font-mono text-[10px] uppercase text-outline tracking-wider font-bold">Date Range</label>
+<div class="flex items-center gap-2">
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-2 px-3 text-xs focus:ring-2 focus:ring-primary/20" type="date"/>
+<span class="text-outline">to</span>
+<input class="w-full bg-surface-container-lowest border-none rounded-lg py-2 px-3 text-xs focus:ring-2 focus:ring-primary/20" type="date"/>
+</div>
+</div>
+</div>
+</section>
+<!-- Data Table Container -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full border-collapse">
+<thead>
+<tr class="bg-surface-container-high border-b border-outline-variant/20">
+<th class="px-6 py-4 text-left font-mono text-[10px] uppercase tracking-widest text-outline font-bold">Timestamp</th>
+<th class="px-6 py-4 text-left font-mono text-[10px] uppercase tracking-widest text-outline font-bold">Admin User</th>
+<th class="px-6 py-4 text-left font-mono text-[10px] uppercase tracking-widest text-outline font-bold">Action Type</th>
+<th class="px-6 py-4 text-left font-mono text-[10px] uppercase tracking-widest text-outline font-bold">Target</th>
+<th class="px-6 py-4 text-right font-mono text-[10px] uppercase tracking-widest text-outline font-bold">Details</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-outline-variant/10">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low transition-colors group">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-on-surface">2023-10-24</div>
+<div class="font-mono text-[10px] text-outline">14:32:05 UTC</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Alex Rivera" class="h-8 w-8 rounded-full" data-alt="Avatar of Alex Rivera admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdt8oujCWRz3WKJdQHujDeN7wbKiWK39yDTcM-2GGeR3e_b1rQcEgC6c8MiR5eKqvvokBZ_CD0_3ogKQH4p_NryeEe0s904dyWgOPhqGVoNEXU64WYzsMw3XOYRA_GFfwy57Dt_7RPuIiQ5tKPLr_Rba18Ok4qpFZ0BUSfyeYbjg2R38Uw4IxeRoInOgYXVYmc2lFg-5RlHJIe5OzFI18EEh2L3I1eha8B1b78-CZPiBvzUEg9dyJ1PcQng3mwxPuA7Gly5grh0u4"/>
+<div>
+<div class="text-sm font-semibold">Alex Rivera</div>
+<div class="text-[10px] text-primary bg-primary/10 px-1.5 py-0.5 rounded inline-block font-mono uppercase">Superadmin</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-amber-500"></span>
+<span class="text-sm font-medium">Plan Price Changed</span>
+</div>
+<span class="text-[10px] text-outline font-mono">Financial Adjustment</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<span class="font-mono text-outline">#</span>Enterprise_Tier_V2
+                                </td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors group">
+<span class="material-symbols-outlined text-xl">code</span>
+</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-on-surface">2023-10-24</div>
+<div class="font-mono text-[10px] text-outline">12:15:11 UTC</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Jordan Smith" class="h-8 w-8 rounded-full" data-alt="Avatar of Jordan Smith admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDwf7O5VXCtPJcsiyBWK-jXRTsNuGLfyeKs_ipsOkkDVcfbwV6l3NV6kmjFwd5nbWoL1hd9j6_67sY7GKBt17uWEPlrDra0aMe7payKvM0DimJKax4D9xP0dkiFhSrFd43qz_rNX2FRYE7rgL0Os_ZuPfki0CzA6FejgZOZcc3qjXAX6AdCm3NtNCTzYFbrMg1oLd7N8Vv3zB8RwjIsSotx0sGizef6ytq07No9LHkyrkidFR9zSS2sMjxhf7i6EyLHpLRAH8b2bQ"/>
+<div>
+<div class="text-sm font-semibold">Jordan Smith</div>
+<div class="text-[10px] text-secondary bg-secondary/10 px-1.5 py-0.5 rounded inline-block font-mono uppercase">Moderator</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-rose-500"></span>
+<span class="text-sm font-medium">User Banned</span>
+</div>
+<span class="text-[10px] text-outline font-mono">User Moderation</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<span class="font-mono text-outline">UID:</span> k.thompson@dev.io
+                                </td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">code</span>
+</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="bg-surface-container-low/30">
+<td class="px-6 py-4" colspan="5">
+<div class="bg-slate-900 rounded-xl p-4 font-mono text-xs text-emerald-400 overflow-x-auto shadow-inner">
+<div class="flex justify-between items-start mb-2">
+<span class="text-slate-500">// Action: System Setting Updated</span>
+<span class="material-symbols-outlined text-slate-500 text-sm cursor-pointer hover:text-white">content_copy</span>
+</div>
+<pre>{
+  "event": "SETTING_OVERRIDE",
+  "actor": "Alex Rivera",
+  "target": "auth_provider_config",
+  "delta": {
+    "prev": { "jwt_expiry": 3600, "mfa_required": false },
+    "new": { "jwt_expiry": 1800, "mfa_required": true }
+  },
+  "ip_address": "192.168.1.104",
+  "user_agent": "Mozilla/5.0 (AdminPanel/1.2)"
+}</pre>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-on-surface">2023-10-23</div>
+<div class="font-mono text-[10px] text-outline">23:59:44 UTC</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="h-8 w-8 rounded-full bg-slate-800 flex items-center justify-center text-white">
+<span class="material-symbols-outlined text-sm">smart_toy</span>
+</div>
+<div>
+<div class="text-sm font-semibold">Security Bot</div>
+<div class="text-[10px] text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded inline-block font-mono uppercase">Automated</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+<span class="text-sm font-medium">Backup Succeeded</span>
+</div>
+<span class="text-[10px] text-outline font-mono">Maintenance</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<span class="font-mono text-outline">BUCKET:</span> main_db_prod
+                                </td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">code</span>
+</button>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low transition-colors">
+<td class="px-6 py-4">
+<div class="text-sm font-medium text-on-surface">2023-10-23</div>
+<div class="font-mono text-[10px] text-outline">18:10:02 UTC</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah Chen" class="h-8 w-8 rounded-full" data-alt="Avatar of Sarah Chen admin" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSg-3QEPNX_TY-fOdJHwV1cGHNkX8rXiI_CkN8cjiSsr1mqmu00mOH9SKc6B6Pob5fcyDtYgY60hNn-HRak3ZXU8aBATwDbLIk1HbLCBcOejexOxUijc-xTJIVyXQjZp1gwDXx40hHixZ2r_xGbUk2Lsc5cnwKy_rJpd2osLrTxE667PgaTDfk44hzOCBgqlWy-Ge42vs5cogPOyOvpRxLztNAD6EFKnJQEzQfPcHZA-tqv0QpJHuvdDJUSDqj8_iWTMvh5fxfIbc"/>
+<div>
+<div class="text-sm font-semibold">Sarah Chen</div>
+<div class="text-[10px] text-secondary bg-secondary/10 px-1.5 py-0.5 rounded inline-block font-mono uppercase">DevOps</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<span class="w-2 h-2 rounded-full bg-blue-500"></span>
+<span class="text-sm font-medium">API Keys Rotated</span>
+</div>
+<span class="text-[10px] text-outline font-mono">Access Management</span>
+</td>
+<td class="px-6 py-4 text-sm">
+<span class="font-mono text-outline">KEY:</span> core_gateway_svc
+                                </td>
+<td class="px-6 py-4 text-right">
+<button class="p-2 hover:bg-primary/10 hover:text-primary rounded-lg transition-colors">
+<span class="material-symbols-outlined text-xl">code</span>
+</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- Pagination -->
+<div class="px-6 py-4 bg-surface-container-low border-t border-outline-variant/20 flex items-center justify-between">
+<div class="text-xs text-on-surface-variant font-medium">
+                        Showing <span class="text-on-surface">1-50</span> of 1,294 entries
+                    </div>
+<div class="flex items-center gap-1">
+<button class="p-1 hover:bg-surface-container-highest rounded-md disabled:opacity-30" disabled="">
+<span class="material-symbols-outlined text-xl">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-md bg-primary text-white text-xs font-bold">1</button>
+<button class="w-8 h-8 rounded-md hover:bg-surface-container-highest text-xs font-bold transition-colors">2</button>
+<button class="w-8 h-8 rounded-md hover:bg-surface-container-highest text-xs font-bold transition-colors">3</button>
+<span class="px-2 text-outline">...</span>
+<button class="w-8 h-8 rounded-md hover:bg-surface-container-highest text-xs font-bold transition-colors">26</button>
+<button class="p-1 hover:bg-surface-container-highest rounded-md">
+<span class="material-symbols-outlined text-xl">chevron_right</span>
+</button>
+</div>
+</div>
+</section>
+<!-- Bottom Insight Card (Asymmetric Layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-12">
+<div class="md:col-span-2 bg-gradient-to-br from-primary to-primary-container p-8 rounded-3xl text-white relative overflow-hidden group">
+<div class="relative z-10">
+<h3 class="text-2xl font-black tracking-tight mb-2">Automated Threat Detection</h3>
+<p class="text-primary-fixed max-w-md mb-6 opacity-90">Our AI monitors administrative logs 24/7. No anomalies were detected in the last 24 hours across the global infrastructure.</p>
+<div class="flex items-center gap-4">
+<div class="bg-white/20 backdrop-blur-md rounded-2xl p-4 flex-1">
+<p class="font-mono text-[10px] uppercase tracking-widest text-primary-fixed">Last Scan</p>
+<p class="text-xl font-bold">3 minutes ago</p>
+</div>
+<div class="bg-white/20 backdrop-blur-md rounded-2xl p-4 flex-1">
+<p class="font-mono text-[10px] uppercase tracking-widest text-primary-fixed">Alerts Flagged</p>
+<p class="text-xl font-bold">0 Active</p>
+</div>
+</div>
+</div>
+<div class="absolute -right-12 -bottom-12 w-64 h-64 bg-white/10 rounded-full blur-3xl group-hover:scale-110 transition-transform duration-700"></div>
+</div>
+<div class="bg-surface-container-highest p-8 rounded-3xl flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary text-4xl mb-4" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="text-xl font-bold text-on-surface mb-2">Log Integrity</h3>
+<p class="text-sm text-on-surface-variant">Logs are cryptographically signed and immutable. Verification of the current chain is active.</p>
+</div>
+<button class="mt-6 font-mono text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2 group">
+                        Verify Chain <span class="material-symbols-outlined text-sm transition-transform group-hover:translate-x-1">arrow_forward</span>
+</button>
+</div>
+</div>
+</div>
+</main>
+<!-- Floating AI Flux-Bar -->
+<div class="fixed bottom-6 left-1/2 -translate-x-1/2 w-full max-w-md px-4 z-50">
+<div class="bg-surface-container-lowest/80 backdrop-blur-xl rounded-full p-1 shadow-lg border border-white/20 flex items-center">
+<div class="flex-1 px-4 text-xs font-mono text-outline truncate">Scanning live system events...</div>
+<div class="h-6 w-32 bg-surface-container-high rounded-full overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary-fixed-dim to-primary animate-[shimmer_2s_infinite]" style="width: 200%; background-size: 50% 100%;"></div>
+</div>
+<style>
+                @keyframes shimmer {
+                    0% { transform: translateX(-100%); }
+                    100% { transform: translateX(0%); }
+                }
+            </style>
+</div>
+</div>
+</body></html>

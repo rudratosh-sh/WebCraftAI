@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>WebCraft AI - Component Library</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "error-container": "#ffdad6",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d3daea",
+                        "surface-tint": "#732ee4",
+                        "surface": "#f9f9ff",
+                        "secondary": "#6a4fa0",
+                        "inverse-surface": "#2a313d",
+                        "on-background": "#151c27",
+                        "surface-variant": "#dce2f3",
+                        "on-surface": "#151c27",
+                        "secondary-fixed": "#eaddff",
+                        "tertiary": "#7d3d00",
+                        "secondary-container": "#c4a7ff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "surface-container-highest": "#dce2f3",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#ede0ff",
+                        "on-surface-variant": "#4a4455",
+                        "background": "#f9f9ff",
+                        "tertiary-container": "#a15100",
+                        "on-tertiary-container": "#ffe0cd",
+                        "error": "#ba1a1a",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed": "#25005a",
+                        "surface-container-lowest": "#ffffff",
+                        "surface-container": "#e7eefe",
+                        "primary-container": "#7c3aed",
+                        "outline-variant": "#ccc3d8",
+                        "primary": "#630ed4",
+                        "on-error-container": "#93000a",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "primary-fixed": "#eaddff",
+                        "surface-container-low": "#f0f3ff",
+                        "primary-fixed-dim": "#d2bbff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-tertiary-fixed": "#301400",
+                        "on-primary": "#ffffff",
+                        "outline": "#7b7487",
+                        "on-secondary-container": "#523787",
+                        "surface-bright": "#f9f9ff",
+                        "inverse-primary": "#d2bbff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "on-secondary-fixed": "#25005a",
+                        "on-secondary-fixed-variant": "#523787"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["Inter"],
+                        "mono": ["JetBrains Mono"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1rem", "3xl": "1.5rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .masonry-grid {
+            column-count: 1;
+            column-gap: 1.5rem;
+        }
+        @media (min-width: 768px) { .masonry-grid { column-count: 2; } }
+        @media (min-width: 1280px) { .masonry-grid { column-count: 3; } }
+        .masonry-item {
+            break-inside: avoid;
+            margin-bottom: 1.5rem;
+        }
+    </style>
+</head>
+<body class="bg-surface text-on-surface font-body selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen">
+<!-- Sidebar Navigation (SideNavBar) -->
+<aside class="h-screen sticky left-0 w-72 flex flex-col bg-slate-50 dark:bg-slate-950 border-r border-slate-200/50 dark:border-slate-800/50 p-4 space-y-2 justify-between">
+<div class="space-y-6">
+<!-- Brand Header -->
+<div class="flex items-center gap-3 px-2 py-4">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">rocket_launch</span>
+</div>
+<div>
+<h1 class="text-lg font-black text-violet-600 dark:text-violet-400 font-headline leading-tight">WebCraft AI</h1>
+<p class="font-mono text-[11px] uppercase tracking-wider text-slate-500">Enterprise Tier</p>
+</div>
+</div>
+<!-- CTA -->
+<button class="w-full bg-primary text-white font-semibold py-3 px-4 rounded-xl flex items-center justify-center gap-2 shadow-lg shadow-primary/20 hover:bg-primary-container transition-all active:scale-[0.98]">
+<span class="material-symbols-outlined text-[20px]">add</span>
+<span>Create New Asset</span>
+</button>
+<!-- Navigation Tabs -->
+<nav class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white dark:hover:bg-slate-900 rounded-xl transition-colors duration-200 ease-in-out active:translate-x-1" href="#">
+<span class="material-symbols-outlined">rocket_launch</span>
+<span class="font-medium">Prototype Viewer</span>
+</a>
+<a class="flex items-center gap-3 bg-violet-50 dark:bg-violet-900/20 text-violet-700 dark:text-violet-300 font-semibold rounded-xl px-4 py-3 active:translate-x-1" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">widgets</span>
+<span class="font-medium">Component Library</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white dark:hover:bg-slate-900 rounded-xl transition-colors duration-200 ease-in-out active:translate-x-1" href="#">
+<span class="material-symbols-outlined">hub</span>
+<span class="font-medium">Team Management</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white dark:hover:bg-slate-900 rounded-xl transition-colors duration-200 ease-in-out active:translate-x-1" href="#">
+<span class="material-symbols-outlined">analytics</span>
+<span class="font-medium">Site Analytics</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white dark:hover:bg-slate-900 rounded-xl transition-colors duration-200 ease-in-out active:translate-x-1" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-medium">System Settings</span>
+</a>
+</nav>
+<!-- Categories -->
+<div class="pt-6 px-4">
+<span class="font-mono text-[10px] uppercase tracking-widest text-slate-400 font-bold">Categories</span>
+<div class="mt-4 space-y-3">
+<label class="flex items-center gap-3 cursor-pointer group">
+<input checked="" class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 group-hover:text-primary transition-colors">Hero Sections</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 group-hover:text-primary transition-colors">Feature Grids</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 group-hover:text-primary transition-colors">Pricing Tables</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 group-hover:text-primary transition-colors">Testimonials</span>
+</label>
+<label class="flex items-center gap-3 cursor-pointer group">
+<input class="w-4 h-4 rounded border-slate-300 text-primary focus:ring-primary" type="checkbox"/>
+<span class="text-sm text-slate-600 group-hover:text-primary transition-colors">Footers</span>
+</label>
+</div>
+</div>
+</div>
+<!-- Sidebar Footer -->
+<div class="space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white rounded-xl transition-colors text-sm" href="#">
+<span class="material-symbols-outlined">help</span>
+<span>Help Center</span>
+</a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-3 hover:bg-white rounded-xl transition-colors text-sm" href="#">
+<span class="material-symbols-outlined">description</span>
+<span>Documentation</span>
+</a>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Top Nav Header (TopNavBar) -->
+<header class="sticky top-0 w-full z-40 bg-white/80 dark:bg-slate-900/80 backdrop-blur-md shadow-sm dark:shadow-none">
+<div class="flex items-center justify-between px-8 py-4 w-full max-w-[1920px] mx-auto">
+<div class="flex items-center gap-8">
+<h2 class="text-xl font-black tracking-tight text-slate-900 dark:text-white font-headline">Library</h2>
+<div class="hidden md:flex items-center gap-6">
+<a class="text-violet-600 dark:text-violet-400 border-b-2 border-violet-600 pb-1 font-semibold text-sm" href="#">Dashboard</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all text-sm" href="#">Projects</a>
+<a class="text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100 transition-all text-sm" href="#">Gallery</a>
+</div>
+</div>
+<div class="flex-1 max-w-xl px-12">
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full bg-surface-container-low border-none rounded-2xl py-2.5 pl-12 pr-4 focus:ring-2 focus:ring-primary/20 text-sm placeholder:text-slate-400 transition-all" placeholder="Search components, styles, or tags..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-4">
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-rose-500 rounded-full border-2 border-white"></span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined">history_edu</span>
+</button>
+<div class="w-px h-6 bg-slate-200 mx-2"></div>
+<img alt="Lead Designer Profile" class="w-10 h-10 rounded-full object-cover ring-2 ring-white shadow-sm" data-alt="Professional headshot of a female designer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbNUp3Pvd8NJ8gIw6t4_wNW4RnDEzC0Fudv9MgaZjpASiKgpfEnP4pZYauaZOWrU2GxmdpcM04zNxmRY0RcSuZ2dtVP3_BjsRXXzZBBrGCvNoIKmQmQLI-8fnJ-oH9geggEEQ-GsbA6iXgmWmvElP-o3guU6R80d0lHWGLjPgD11R6uDgG8WymSpB97NeO-UGOC8XNmv4tBZa8_qYCSBNxG0Q3sjOc3SPOOVX-pJaE5IxdCTT8AdPO6lliHzkeLlgVznakTuKZZ54"/>
+</div>
+</div>
+</header>
+<!-- Main Scrollable Canvas -->
+<div class="p-8 overflow-y-auto">
+<!-- Header Actions & Filters -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+<div>
+<h3 class="text-3xl font-extrabold tracking-tight text-on-surface mb-2">Pre-built Elements</h3>
+<p class="text-slate-500 font-medium">Browse and inject high-fidelity components directly into your active workspace.</p>
+</div>
+<div class="flex items-center gap-2 p-1 bg-surface-container-low rounded-xl">
+<button class="px-6 py-2 text-sm font-semibold rounded-lg bg-white shadow-sm text-primary transition-all">Templates</button>
+<button class="px-6 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-all">Custom</button>
+<button class="px-6 py-2 text-sm font-medium text-slate-500 hover:text-slate-800 transition-all">Community</button>
+</div>
+</div>
+<!-- Masonry Grid -->
+<div class="masonry-grid">
+<!-- Card 1: Hero Section -->
+<div class="masonry-item group cursor-pointer">
+<div class="bg-surface-container-highest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-[4/3] bg-gradient-to-br from-violet-500 to-primary-container p-6 flex items-center justify-center">
+<img alt="Hero Component Preview" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-105 transition-transform duration-500" data-alt="Abstract violet and blue flowing 3D mesh" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQK4inf-LPdzNgh3vNHkvj6Zt-_enfm09WxeShcJtbX25eWFvMDTscJGSHe_sLnMDgndT6R0wcZuHZTq_IiqCFq0b1pbUrsV-NFbrUll3G5LnJgHopTr1LOeIGkrfXR0nToAXP1ubrT2_zyILdfTcCKHnL7nL03JKuAAHxecoALGwoJEx_KcJ8sOa3-KcFiq4AB1Y-iNrbQHjkYcfDShIX0sl96AQY07UIzbjr94BT_YJacloPy3rKL8tZUU-3Zkep02amE_q17nY"/>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg">Preview Live</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-on-surface">Gradient Hero 01</h4>
+<p class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Hero Section • 2 Variants</p>
+</div>
+<span class="bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded text-[10px] font-bold uppercase tracking-wider">New</span>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest text-primary border border-primary/10 font-bold rounded-xl hover:bg-primary hover:text-white transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add to project
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 2: Feature Grid -->
+<div class="masonry-item group cursor-pointer">
+<div class="bg-surface-container-highest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-video bg-slate-100 p-8">
+<div class="grid grid-cols-2 gap-4 h-full">
+<div class="bg-white rounded-lg shadow-sm"></div>
+<div class="bg-white rounded-lg shadow-sm"></div>
+<div class="bg-white rounded-lg shadow-sm"></div>
+<div class="bg-white rounded-lg shadow-sm"></div>
+</div>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg">Preview Live</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-on-surface">Bento Analytics Grid</h4>
+<p class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Features • Dynamic</p>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest text-primary border border-primary/10 font-bold rounded-xl hover:bg-primary hover:text-white transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add to project
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 3: Pricing Table -->
+<div class="masonry-item group cursor-pointer">
+<div class="bg-surface-container-highest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-square bg-surface-container-low p-6 flex flex-col items-center justify-center text-center">
+<div class="w-full max-w-[180px] bg-white rounded-2xl p-6 shadow-xl border border-slate-100">
+<div class="w-10 h-10 bg-violet-100 rounded-full mx-auto mb-4"></div>
+<div class="h-2 w-16 bg-slate-100 rounded mx-auto mb-2"></div>
+<div class="h-6 w-12 bg-slate-200 rounded mx-auto"></div>
+</div>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg">Preview Live</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-on-surface">SaaS Tiered Pricing</h4>
+<p class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Pricing • Responsive</p>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest text-primary border border-primary/10 font-bold rounded-xl hover:bg-primary hover:text-white transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add to project
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 4: Navigation Shell -->
+<div class="masonry-item group cursor-pointer">
+<div class="bg-surface-container-highest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative h-48 bg-slate-900 p-4">
+<div class="flex items-center justify-between bg-white/10 backdrop-blur-md rounded-lg p-3">
+<div class="w-8 h-2 bg-white/20 rounded"></div>
+<div class="flex gap-2">
+<div class="w-4 h-1 bg-white/20 rounded"></div>
+<div class="w-4 h-1 bg-white/20 rounded"></div>
+</div>
+</div>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg">Preview Live</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-on-surface">Glassmorphic Navbar</h4>
+<p class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Header • Fixed</p>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest text-primary border border-primary/10 font-bold rounded-xl hover:bg-primary hover:text-white transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add to project
+                                </button>
+</div>
+</div>
+</div>
+<!-- Card 5: Testimonial Wall -->
+<div class="masonry-item group cursor-pointer">
+<div class="bg-surface-container-highest rounded-3xl overflow-hidden shadow-sm hover:shadow-xl transition-all duration-300">
+<div class="relative aspect-video bg-emerald-50/50 p-6 flex items-center justify-center">
+<div class="space-y-2">
+<div class="flex gap-1 text-amber-400">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+</div>
+<div class="h-2 w-32 bg-emerald-200/50 rounded"></div>
+<div class="h-2 w-24 bg-emerald-200/50 rounded"></div>
+</div>
+<div class="absolute inset-0 bg-black/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-white text-primary px-4 py-2 rounded-full font-bold text-sm shadow-lg">Preview Live</span>
+</div>
+</div>
+<div class="p-6">
+<div class="flex justify-between items-start mb-4">
+<div>
+<h4 class="text-lg font-bold text-on-surface">Social Proof Wall</h4>
+<p class="font-mono text-[10px] text-slate-500 mt-1 uppercase">Feedback • 12 Cards</p>
+</div>
+</div>
+<button class="w-full py-3 bg-surface-container-lowest text-primary border border-primary/10 font-bold rounded-xl hover:bg-primary hover:text-white transition-all active:scale-95 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+                                    Add to project
+                                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- AI Flux-Bar (Floating Signature Component) -->
+<div class="fixed bottom-8 right-8 z-50">
+<div class="bg-surface-container-lowest shadow-2xl rounded-2xl p-4 flex items-center gap-4 border border-primary/10 backdrop-blur-xl">
+<div class="relative w-12 h-12 flex items-center justify-center">
+<div class="absolute inset-0 bg-primary/20 rounded-full animate-pulse"></div>
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">auto_awesome</span>
+</div>
+<div>
+<p class="text-[11px] font-mono uppercase font-bold text-primary mb-1">AI Generating</p>
+<div class="w-48 h-1.5 bg-surface-container-high rounded-full overflow-hidden">
+<div class="h-full bg-gradient-to-r from-primary to-primary-fixed-dim rounded-full w-[65%] shadow-[0_0_10px_rgba(99,14,212,0.4)]"></div>
+</div>
+</div>
+<button class="p-2 hover:bg-slate-100 rounded-lg transition-colors">
+<span class="material-symbols-outlined text-slate-400">close</span>
+</button>
+</div>
+</div>
+</body></html>

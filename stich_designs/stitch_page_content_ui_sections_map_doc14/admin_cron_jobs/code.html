@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "on-secondary": "#ffffff",
+                        "inverse-on-surface": "#ebf1ff",
+                        "surface-container-highest": "#dce2f3",
+                        "secondary": "#6a4fa0",
+                        "tertiary-fixed": "#ffdcc6",
+                        "surface": "#f9f9ff",
+                        "on-primary-fixed-variant": "#5a00c6",
+                        "outline-variant": "#ccc3d8",
+                        "inverse-surface": "#2a313d",
+                        "surface-bright": "#f9f9ff",
+                        "on-error": "#ffffff",
+                        "surface-dim": "#d3daea",
+                        "primary-container": "#7c3aed",
+                        "tertiary-container": "#a15100",
+                        "surface-tint": "#732ee4",
+                        "error-container": "#ffdad6",
+                        "secondary-fixed": "#eaddff",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-fixed": "#301400",
+                        "on-secondary-fixed-variant": "#523787",
+                        "background": "#f9f9ff",
+                        "on-surface": "#151c27",
+                        "primary-fixed": "#eaddff",
+                        "on-secondary-container": "#523787",
+                        "inverse-primary": "#d2bbff",
+                        "secondary-fixed-dim": "#d2bbff",
+                        "surface-container-low": "#f0f3ff",
+                        "tertiary-fixed-dim": "#ffb784",
+                        "on-tertiary-fixed-variant": "#713700",
+                        "on-tertiary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "on-background": "#151c27",
+                        "error": "#ba1a1a",
+                        "outline": "#7b7487",
+                        "tertiary": "#7d3d00",
+                        "on-primary-fixed": "#25005a",
+                        "primary-fixed-dim": "#d2bbff",
+                        "on-tertiary-container": "#ffe0cd",
+                        "secondary-container": "#c4a7ff",
+                        "surface-container-high": "#e2e8f8",
+                        "on-surface-variant": "#4a4455",
+                        "primary": "#630ed4",
+                        "surface-container": "#e7eefe",
+                        "on-primary": "#ffffff",
+                        "on-secondary-fixed": "#25005a",
+                        "surface-variant": "#dce2f3",
+                        "on-primary-container": "#ede0ff"
+                    },
+                    fontFamily: {
+                        "headline": ["Inter"],
+                        "body": ["Inter"],
+                        "label": ["JetBrains Mono"]
+                    },
+                    borderRadius: { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "2xl": "1.5rem", "full": "9999px" },
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+        }
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+    </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Sidebar Navigation (SideNavBar) -->
+<aside class="h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-slate-50 dark:bg-slate-900 z-50 flex flex-col gap-1 p-4">
+<div class="mb-8 px-4 py-2">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 bg-primary rounded-xl flex items-center justify-center text-white shadow-lg shadow-primary/20">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">construction</span>
+</div>
+<div>
+<h1 class="font-sans font-black text-violet-600 text-lg leading-tight">WebCraft AI</h1>
+<p class="font-mono text-[10px] uppercase tracking-widest text-slate-500">Admin Console</p>
+</div>
+</div>
+</div>
+<nav class="flex-1 space-y-1">
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">dashboard</span> Overview
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">group</span> Users
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">security</span> Roles
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">payments</span> Plans
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">autorenew</span> Subscriptions
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">receipt_long</span> Transactions
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">construction</span> Builders
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">cloud_done</span> Providers
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">dashboard_customize</span> Templates
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">settings</span> Settings
+            </a>
+<a class="flex items-center gap-3 bg-violet-100 dark:bg-violet-900/30 text-violet-700 dark:text-violet-300 rounded-lg px-4 py-2.5 font-bold shadow-sm font-mono text-xs uppercase tracking-widest" href="#">
+<span class="material-symbols-outlined">event_note</span> Logs
+            </a>
+<a class="flex items-center gap-3 text-slate-600 dark:text-slate-400 px-4 py-2.5 hover:translate-x-1 transition-transform font-mono text-xs uppercase tracking-widest hover:bg-slate-200/50" href="#">
+<span class="material-symbols-outlined">extension</span> Plugins
+            </a>
+</nav>
+<div class="mt-auto pt-6 border-t border-slate-200/50 dark:border-slate-800/50">
+<button class="w-full bg-primary text-white py-3 rounded-xl font-bold flex items-center justify-center gap-2 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">add</span> New Project
+            </button>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="ml-64 min-h-screen">
+<!-- TopNavBar -->
+<header class="w-full sticky top-0 z-40 bg-white/80 dark:bg-slate-950/80 backdrop-blur-md shadow-sm flex items-center justify-between px-6 py-3">
+<div class="flex items-center gap-4 flex-1">
+<div class="relative w-full max-w-md">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+<input class="w-full pl-10 pr-4 py-2 bg-slate-100/50 dark:bg-slate-800/50 border-none rounded-lg focus:ring-2 focus:ring-primary/20 font-sans text-sm tracking-tight outline-none transition-all" placeholder="Search logs, jobs or schedules..." type="text"/>
+</div>
+</div>
+<div class="flex items-center gap-2">
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">notifications</span>
+</button>
+<button class="p-2 text-slate-500 hover:bg-slate-50 dark:hover:bg-slate-900 rounded-full transition-colors active:scale-95">
+<span class="material-symbols-outlined">help_outline</span>
+</button>
+<div class="h-8 w-[1px] bg-slate-100/50 dark:bg-slate-800/50 mx-2"></div>
+<div class="flex items-center gap-3 pl-2 group cursor-pointer">
+<div class="text-right">
+<p class="text-xs font-bold text-on-surface">Alex Rivera</p>
+<p class="text-[10px] text-slate-500 font-mono uppercase tracking-tighter">System Admin</p>
+</div>
+<img alt="Admin Profile" class="w-9 h-9 rounded-full object-cover border-2 border-primary/10 group-hover:border-primary/40 transition-all" data-alt="Portrait of a professional man in spectacles" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCn2v-udu2G4KFEsUqYAHauItjV1mcPhLpUvX-ezArcF4fXJ2T0_oGUHETAOLGq91qc-UbP5dRyFZnITTdBloABaP8HgpwQxhLracufzEGWFpa8e-75ZKBXp1PJjzs9h4tkYhjIrVd3a9GM5xlm4OgWwS2kjES-7z_kWPxp6u3IGTXo4Rdv3L-z0wsNBcZR8HAU27dHOtVJC83ShGDegzdOPxTmGCmvQ6EjP7cT1KaiQzm62jKyZ670bISeEKpUy7FXI0i60-e8c0k"/>
+</div>
+</div>
+</header>
+<div class="p-8 max-w-7xl mx-auto">
+<!-- Header Section -->
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+<div>
+<h2 class="text-4xl font-extrabold tracking-tight text-on-surface mb-2">Cron Jobs</h2>
+<p class="text-slate-500 max-w-xl">Monitor and manage background automated tasks. Module 1.6.7 (DOC14).</p>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center gap-2 px-5 py-2.5 bg-surface-container-high rounded-xl font-semibold text-sm hover:bg-surface-container-highest transition-colors">
+<span class="material-symbols-outlined text-sm">refresh</span> Refresh System
+                    </button>
+<button class="flex items-center gap-2 px-5 py-2.5 bg-primary text-white rounded-xl font-bold text-sm shadow-lg shadow-primary/25 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-sm">add_task</span> Schedule New Job
+                    </button>
+</div>
+</div>
+<!-- Dashboard Stats -->
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-12">
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-1">Active Jobs</p>
+<p class="text-3xl font-black text-on-surface">24</p>
+<div class="mt-4 flex items-center gap-1 text-emerald-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-xs">trending_up</span> 100% HEALTHY
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-1">Total Executions</p>
+<p class="text-3xl font-black text-on-surface">1.2k</p>
+<p class="mt-4 text-[10px] font-bold text-slate-400">LAST 24 HOURS</p>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm border-l-4 border-rose-500">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-1">Failed Jobs</p>
+<p class="text-3xl font-black text-rose-600">3</p>
+<div class="mt-4 flex items-center gap-1 text-rose-600 text-[10px] font-bold">
+<span class="material-symbols-outlined text-xs">error</span> ATTENTION REQUIRED
+                    </div>
+</div>
+<div class="bg-surface-container-lowest p-6 rounded-2xl shadow-sm">
+<p class="text-xs font-mono uppercase tracking-widest text-slate-400 mb-1">Next Queue</p>
+<p class="text-3xl font-black text-primary">04:15</p>
+<p class="mt-4 text-[10px] font-bold text-slate-400">MINUTES REMAINING</p>
+</div>
+</div>
+<!-- Bento Filter Bar -->
+<div class="flex items-center justify-between mb-6">
+<div class="flex gap-2">
+<button class="px-4 py-1.5 bg-primary-container text-on-primary-container rounded-full text-xs font-bold">All Jobs</button>
+<button class="px-4 py-1.5 bg-surface-container-low text-slate-600 rounded-full text-xs font-medium hover:bg-surface-container-high transition-colors">Running</button>
+<button class="px-4 py-1.5 bg-surface-container-low text-slate-600 rounded-full text-xs font-medium hover:bg-surface-container-high transition-colors">Failed</button>
+</div>
+<div class="flex items-center gap-4">
+<span class="text-xs font-mono text-slate-400">SORT BY: LAST RUN</span>
+<button class="p-2 bg-surface-container-low rounded-lg text-slate-400">
+<span class="material-symbols-outlined text-sm">filter_list</span>
+</button>
+</div>
+</div>
+<!-- Cron Jobs List (The Canvas) -->
+<div class="space-y-4">
+<!-- Job Card Item 1: Running -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow duration-300">
+<div class="p-6 flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-violet-100 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">sync</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h3 class="font-bold text-on-surface">Database Index Optimizer</h3>
+<span class="px-2 py-0.5 bg-violet-100 text-primary text-[10px] font-black rounded uppercase">System</span>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span> 0 0 * * *</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> Daily at Midnight</span>
+</div>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end gap-2 mb-1">
+<span class="w-2 h-2 bg-primary rounded-full animate-pulse"></span>
+<span class="text-xs font-bold text-primary">RUNNING</span>
+</div>
+<p class="text-[10px] font-mono text-slate-400">STARTED 3m 42s AGO</p>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Job Card Item 2: Success (Expanded Accordion Example) -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border-l-4 border-emerald-500">
+<div class="p-6 flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-emerald-50 flex items-center justify-center text-emerald-600">
+<span class="material-symbols-outlined">mail</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h3 class="font-bold text-on-surface">Weekly Usage Digest Dispatcher</h3>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-black rounded uppercase">Marketing</span>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span> 0 9 * * 1</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> Every Monday 09:00</span>
+</div>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end gap-2 mb-1 text-emerald-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+<span class="text-xs font-bold">SUCCESS</span>
+</div>
+<p class="text-[10px] font-mono text-slate-400">LAST RUN: 2h 15m AGO</p>
+</div>
+<button class="p-2 bg-slate-100 rounded-lg transition-colors rotate-180">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+<!-- CronLogViewer (The Accordion Content) -->
+<div class="bg-slate-900 text-slate-300 p-6 mx-6 mb-6 rounded-xl font-mono text-[11px] leading-relaxed relative">
+<div class="absolute right-4 top-4 flex gap-2">
+<span class="text-[9px] bg-slate-800 px-2 py-1 rounded text-slate-500">LOG_ID: CRN-4421-X</span>
+<button class="material-symbols-outlined text-sm text-slate-500 hover:text-white transition-colors">content_copy</button>
+</div>
+<div class="space-y-1">
+<p><span class="text-slate-500">[2023-10-27 09:00:01]</span> <span class="text-emerald-400">INFO:</span> Job "Weekly Digest Dispatcher" initialized.</p>
+<p><span class="text-slate-500">[2023-10-27 09:00:03]</span> <span class="text-emerald-400">INFO:</span> Fetched 12,402 active subscribers.</p>
+<p><span class="text-slate-500">[2023-10-27 09:00:05]</span> <span class="text-emerald-400">INFO:</span> Connection to SMTP relay stable. Sending packets...</p>
+<p><span class="text-slate-500">[2023-10-27 09:04:12]</span> <span class="text-emerald-400">INFO:</span> Batch processing complete (12,398 sent, 4 bounced).</p>
+<p><span class="text-slate-500">[2023-10-27 09:04:15]</span> <span class="text-primary-container">DONE:</span> Task finished in 254.3s. Memory peak: 142MB.</p>
+</div>
+</div>
+</div>
+<!-- Job Card Item 3: Failed -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm border-l-4 border-rose-500">
+<div class="p-6 flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-rose-50 flex items-center justify-center text-rose-600">
+<span class="material-symbols-outlined">cloud_sync</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h3 class="font-bold text-on-surface">Cloud Provider Cache Sync</h3>
+<span class="px-2 py-0.5 bg-rose-100 text-rose-600 text-[10px] font-black rounded uppercase">Infrastructure</span>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span> */15 * * * *</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> Every 15 Minutes</span>
+</div>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end gap-2 mb-1 text-rose-600">
+<span class="material-symbols-outlined text-sm" style="font-variation-settings: 'FILL' 1;">error</span>
+<span class="text-xs font-bold">FAILED</span>
+</div>
+<p class="text-[10px] font-mono text-slate-400">LAST ATTEMPT: 12m AGO</p>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+<!-- Job Card Item 4: Idle -->
+<div class="bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm">
+<div class="p-6 flex items-center gap-6">
+<div class="w-12 h-12 rounded-xl bg-slate-100 flex items-center justify-center text-slate-400">
+<span class="material-symbols-outlined">cleaning_services</span>
+</div>
+<div class="flex-1">
+<div class="flex items-center gap-3 mb-1">
+<h3 class="font-bold text-on-surface">Log Rotator &amp; Archive</h3>
+<span class="px-2 py-0.5 bg-slate-100 text-slate-500 text-[10px] font-black rounded uppercase">Maintenance</span>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-slate-400">
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">schedule</span> 0 1 1 * *</span>
+<span class="flex items-center gap-1"><span class="material-symbols-outlined text-xs">history</span> 1st of every month</span>
+</div>
+</div>
+<div class="text-right">
+<div class="flex items-center justify-end gap-2 mb-1 text-slate-400">
+<span class="material-symbols-outlined text-sm">pause_circle</span>
+<span class="text-xs font-bold">IDLE</span>
+</div>
+<p class="text-[10px] font-mono text-slate-400">NEXT RUN: 4d 11h</p>
+</div>
+<button class="p-2 hover:bg-slate-50 rounded-lg transition-colors">
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Custom AI Flux-Bar (Signature Component) -->
+<div class="mt-12 bg-surface-container-low p-6 rounded-3xl relative overflow-hidden">
+<div class="flex items-center justify-between mb-4">
+<div class="flex items-center gap-3">
+<div class="w-2 h-2 bg-primary rounded-full animate-pulse"></div>
+<h4 class="text-sm font-black uppercase tracking-widest text-on-surface">Predictive Job Scaling</h4>
+</div>
+<span class="text-[10px] font-mono text-primary font-bold">AI OPTIMIZING RESOURCE ALLOCATION</span>
+</div>
+<!-- Signature Component: AI Flux-Bar -->
+<div class="h-1.5 w-full bg-slate-200/50 rounded-full overflow-hidden relative">
+<div class="absolute inset-0 bg-gradient-to-r from-primary via-primary-container to-primary-fixed-dim w-[65%] rounded-full shadow-[0_0_10px_rgba(99,14,212,0.5)]"></div>
+</div>
+<div class="mt-4 flex justify-between items-center text-[10px] text-slate-500 font-mono">
+<span>CPU LOAD: 42%</span>
+<span>OPTIMIZATION FACTOR: 1.2x</span>
+<span>QUEUE LATENCY: 12ms</span>
+</div>
+</div>
+</div>
+</main>
+</body></html>
