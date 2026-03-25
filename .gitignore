@@ -54,3 +54,6 @@ docs/
 
 # Structure dump
 structure.txt
+
+# Third-party reference packages (not our code)
+webby-104/
